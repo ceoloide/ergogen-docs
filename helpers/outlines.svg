@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1570" viewBox="0 0 880 1570">
-  <rect x="0" y="0" width="880" height="1570" fill="#f0f0f0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="2295" viewBox="0 0 880 2295">
+  <rect x="0" y="0" width="880" height="2295" fill="#f0f0f0"/>
   <!-- outlines_overview.png (800x270) -->
   <text x="40" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#333333">outlines_overview.png (800×270)</text>
   <g id="frame_overview" transform="translate(40,40)">
@@ -175,5 +175,133 @@
   <circle cx="681.54" cy="127.34" r="3.4" fill="#ff2626"/>
   <text x="657.50" y="182.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#000000">stack</text>
   <text x="657.50" y="202.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#555555">stacked (2 loops)</text>
+  </g>
+  <!-- outlines_bind_explicit.png (760x290) -->
+  <text x="40" y="1560" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#333333">outlines_bind_explicit.png (760×290)</text>
+  <g id="frame_bind_explicit" transform="translate(40,1570)">
+    <rect x="0" y="0" width="760" height="290" fill="#ffffff"/>
+    <rect x="18.00" y="18.00" width="232.00" height="204.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <line x1="26.00" y1="126.00" x2="242.00" y2="126.00" stroke="#e2e2e2" stroke-width="1"/>
+    <line x1="64.70" y1="40.00" x2="64.70" y2="204.00" stroke="#52b413" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="264.00" y="18.00" width="232.00" height="204.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <line x1="272.00" y1="126.00" x2="488.00" y2="126.00" stroke="#e2e2e2" stroke-width="1"/>
+    <line x1="310.70" y1="40.00" x2="310.70" y2="204.00" stroke="#52b413" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="510.00" y="18.00" width="232.00" height="204.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <line x1="518.00" y1="126.00" x2="734.00" y2="126.00" stroke="#e2e2e2" stroke-width="1"/>
+    <line x1="556.70" y1="78.00" x2="556.70" y2="204.00" stroke="#52b413" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="64.70" y="96.60" width="58.80" height="58.80" fill="#eef4f9" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <rect x="144.50" y="96.60" width="58.80" height="58.80" fill="#eef4f9" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <line x1="123.50" y1="77.90" x2="123.50" y2="94.60" stroke="#ff2626" stroke-width="1.1"/>
+    <line x1="144.50" y1="77.90" x2="144.50" y2="94.60" stroke="#ff2626" stroke-width="1.1"/>
+    <g stroke="#ff2626" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="124.50" y1="81.90" x2="143.50" y2="81.90"/><polyline points="139.30,84.21 143.50,81.90 139.30,79.59"/><polyline points="128.70,84.21 124.50,81.90 128.70,79.59"/></g>
+    <text x="134.00" y="73.90" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="600" fill="#d91e18">5 mm gap</text>
+    <g transform="translate(94.10,126.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.80" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <text x="94.10" y="171.40" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#555555">left</text>
+    <g transform="translate(173.90,126.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.80" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <text x="173.90" y="171.40" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#555555">right</text>
+    <text x="64.70" y="216.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#3a8a0a">x = -7</text>
+    <rect x="310.70" y="96.60" width="138.60" height="58.80" fill="#eef4f9" stroke="none"/>
+    <rect x="369.50" y="96.60" width="25.20" height="58.80" fill="#ff2626" fill-opacity="0.18" stroke="#ff2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <rect x="310.70" y="96.60" width="58.80" height="58.80" fill="none" stroke="#999999" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <rect x="390.50" y="96.60" width="58.80" height="58.80" fill="none" stroke="#999999" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <rect x="310.70" y="96.60" width="138.60" height="58.80" fill="none" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <g stroke="#d91e18" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="369.50" y1="126.00" x2="394.70" y2="126.00"/><polyline points="389.70,128.75 394.70,126.00 389.70,123.25"/></g>
+    <g transform="translate(340.10,126.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.80" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <g transform="translate(419.90,126.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.80" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <text x="340.10" y="87.60" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#555555">top: 0</text>
+    <text x="342.10" y="170.40" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#555555">bottom: 0</text>
+    <text x="305.70" y="122.00" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#555555">left:</text>
+    <text x="305.70" y="135.00" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#555555">0</text>
+    <text x="386.10" y="70.60" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="700" fill="#d91e18">right: 6</text>
+    <line x1="385.10" y1="74.60" x2="382.10" y2="94.60" stroke="#d91e18" stroke-width="1.1"/>
+    <text x="314.70" y="216.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#3a8a0a">fixed (-7)</text>
+    <text x="419.90" y="170.40" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#666666">bind: 0</text>
+    <rect x="544.10" y="84.00" width="163.80" height="84.00" fill="#ff2626" fill-opacity="0.14" stroke="none"/>
+    <rect x="556.70" y="96.60" width="138.60" height="58.80" fill="#eef4f9" stroke="none"/>
+    <rect x="556.70" y="96.60" width="58.80" height="58.80" fill="none" stroke="#999999" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <rect x="636.50" y="96.60" width="58.80" height="58.80" fill="none" stroke="#999999" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <rect x="544.10" y="84.00" width="163.80" height="84.00" fill="none" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <line x1="544.10" y1="170.00" x2="544.10" y2="204.00" stroke="#d91e18" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <g transform="translate(586.10,126.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.80" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <g transform="translate(665.90,126.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.80" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <g stroke="#d91e18" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="556.70" y1="126.00" x2="544.10" y2="126.00"/><polyline points="548.30,123.69 544.10,126.00 548.30,128.31"/></g>
+    <text x="540.10" y="129.50" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="700" fill="#d91e18">+3</text>
+    <g stroke="#d91e18" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="626.00" y1="96.60" x2="626.00" y2="84.00"/><polyline points="628.31,88.20 626.00,84.00 623.69,88.20"/></g>
+    <text x="626.00" y="72.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="600" fill="#d91e18">+3 mm on all outer edges</text>
+    <text x="544.10" y="216.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#d91e18">x = -10</text>
+    <text x="134.00" y="246.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#000000">unbound</text>
+    <text x="134.00" y="266.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#555555">size: 14 · 2 loops · 33 × 14 mm</text>
+    <text x="380.00" y="246.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#000000">bound</text>
+    <text x="380.00" y="266.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#555555">bind: [0, 6, 0, 0] · 1 loop · 33 × 14 mm</text>
+    <text x="626.00" y="246.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#000000">oversized</text>
+    <text x="626.00" y="266.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#555555">size: 20 · 1 loop · 39 × 20 mm</text>
+  </g>
+  <!-- outlines_bind_autobind.png (760x315) -->
+  <text x="40" y="1910" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#333333">outlines_bind_autobind.png (760×315)</text>
+  <g id="frame_bind_autobind" transform="translate(40,1920)">
+    <rect x="0" y="0" width="760" height="315" fill="#ffffff"/>
+    <rect x="18.00" y="18.00" width="232.00" height="228.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <rect x="264.00" y="18.00" width="232.00" height="228.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <rect x="510.00" y="18.00" width="232.00" height="228.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <line x1="26.00" y1="132.00" x2="242.00" y2="132.00" stroke="#e2e2e2" stroke-width="1"/>
+    <rect x="64.70" y="102.60" width="138.60" height="58.80" fill="#eef4f9" stroke="none"/>
+    <rect x="123.50" y="102.60" width="21.00" height="58.80" fill="#ff2626" fill-opacity="0.14" stroke="none"/>
+    <rect x="64.70" y="102.60" width="58.80" height="58.80" fill="none" stroke="#999999" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <rect x="144.50" y="102.60" width="58.80" height="58.80" fill="none" stroke="#999999" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <rect x="64.70" y="102.60" width="138.60" height="58.80" fill="none" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <g stroke="#d91e18" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="123.50" y1="121.08" x2="165.50" y2="121.08"/><polyline points="160.70,123.72 165.50,121.08 160.70,118.44"/></g>
+    <g stroke="#d91e18" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="144.50" y1="142.92" x2="102.50" y2="142.92"/><polyline points="107.30,140.28 102.50,142.92 107.30,145.56"/></g>
+    <g transform="translate(94.10,132.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.80" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <g transform="translate(173.90,132.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.80" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <text x="94.10" y="82.60" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="600" fill="#d91e18">[0, 10, 0, 0]</text>
+    <text x="94.10" y="94.60" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#555555">left → right</text>
+    <text x="173.90" y="179.40" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="600" fill="#d91e18">[0, 0, 0, 10]</text>
+    <text x="173.90" y="192.40" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#555555">right → left</text>
+    <g transform="translate(310.700,54.100) scale(4.2000)"><path d="M 0 39 L 0 6 L 19 6 L 19 0 L 33 0 L 33 33 L 14 33 L 14 39 L 0 39 Z" fill="#eef4f9" stroke="#000000" stroke-width="0.4762" stroke-linejoin="round"/></g>
+    <rect x="310.70" y="159.10" width="58.80" height="58.80" fill="none" stroke="#999999" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <rect x="310.70" y="79.30" width="58.80" height="58.80" fill="none" stroke="#999999" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <rect x="390.50" y="133.90" width="58.80" height="58.80" fill="none" stroke="#999999" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <rect x="390.50" y="54.10" width="58.80" height="58.80" fill="none" stroke="#999999" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <g stroke="#d91e18" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="333.38" y1="167.50" x2="333.38" y2="131.80"/><polyline points="335.69,136.00 333.38,131.80 331.07,136.00"/></g>
+    <g stroke="#d91e18" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="346.82" y1="129.70" x2="346.82" y2="165.40"/><polyline points="344.51,161.20 346.82,165.40 349.13,161.20"/></g>
+    <g stroke="#d91e18" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="361.10" y1="108.70" x2="396.80" y2="108.70"/><polyline points="392.60,111.01 396.80,108.70 392.60,106.39"/></g>
+    <g stroke="#d91e18" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="413.18" y1="142.30" x2="413.18" y2="106.60"/><polyline points="415.49,110.80 413.18,106.60 410.87,110.80"/></g>
+    <g stroke="#d91e18" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="398.90" y1="163.30" x2="363.20" y2="163.30"/><polyline points="367.40,160.99 363.20,163.30 367.40,165.61"/></g>
+    <g stroke="#d91e18" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="426.62" y1="104.50" x2="426.62" y2="140.20"/><polyline points="424.31,136.00 426.62,140.20 428.93,136.00"/></g>
+    <g transform="translate(340.10,188.50)"><circle cx="0" cy="0" r="3.40" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.00" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <g transform="translate(340.10,108.70)"><circle cx="0" cy="0" r="3.40" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.00" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <g transform="translate(419.90,163.30)"><circle cx="0" cy="0" r="3.40" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.00" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <g transform="translate(419.90,83.50)"><circle cx="0" cy="0" r="3.40" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-7.00" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <text x="338.10" y="60.30" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#555555">outer edges</text>
+    <text x="338.10" y="72.30" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#555555">stay flush</text>
+    <line x1="522.00" y1="138.00" x2="730.00" y2="138.00" stroke="#e2e2e2" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="626.00" y="40.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="600" fill="#333333">autobind: 10 (default)</text>
+    <rect x="536.00" y="66.80" width="86.40" height="50.40" fill="#eef4f9" stroke="none"/>
+    <rect x="629.60" y="66.80" width="86.40" height="50.40" fill="#eef4f9" stroke="none"/>
+    <rect x="586.40" y="66.80" width="36.00" height="50.40" fill="#ff2626" fill-opacity="0.14" stroke="none"/>
+    <rect x="629.60" y="66.80" width="36.00" height="50.40" fill="#ff2626" fill-opacity="0.14" stroke="none"/>
+    <rect x="536.00" y="66.80" width="50.40" height="50.40" fill="none" stroke="#999999" stroke-width="1.0" stroke-dasharray="3,2"/>
+    <rect x="665.60" y="66.80" width="50.40" height="50.40" fill="none" stroke="#999999" stroke-width="1.0" stroke-dasharray="3,2"/>
+    <rect x="536.00" y="66.80" width="86.40" height="50.40" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="629.60" y="66.80" width="86.40" height="50.40" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(561.20,92.00)"><circle cx="0" cy="0" r="3.20" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-6.40" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <g transform="translate(690.80,92.00)"><circle cx="0" cy="0" r="3.20" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-6.40" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <line x1="626.00" y1="63.80" x2="626.00" y2="120.20" stroke="#d91e18" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <text x="626.00" y="133.20" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d91e18">2 mm gap left (2 loops)</text>
+    <text x="626.00" y="156.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" font-weight="600" fill="#333333">autobind: 12</text>
+    <rect x="536.00" y="166.80" width="180.00" height="50.40" fill="#eef4f9" stroke="none"/>
+    <rect x="586.40" y="166.80" width="79.20" height="50.40" fill="#52b413" fill-opacity="0.14" stroke="none"/>
+    <rect x="536.00" y="166.80" width="50.40" height="50.40" fill="none" stroke="#999999" stroke-width="1.0" stroke-dasharray="3,2"/>
+    <rect x="665.60" y="166.80" width="50.40" height="50.40" fill="none" stroke="#999999" stroke-width="1.0" stroke-dasharray="3,2"/>
+    <rect x="536.00" y="166.80" width="180.00" height="50.40" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(561.20,192.00)"><circle cx="0" cy="0" r="3.20" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-6.40" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <g transform="translate(690.80,192.00)"><circle cx="0" cy="0" r="3.20" fill="#ffffff" stroke="#0589de" stroke-width="1.60"/><line x1="0" y1="0" x2="0" y2="-6.40" stroke="#0589de" stroke-width="1.60" stroke-linecap="round"/></g>
+    <text x="626.00" y="233.20" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3a8a0a">closed (1 loop · 50 × 14 mm)</text>
+    <text x="134.00" y="272.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#000000">pair_auto</text>
+    <text x="134.00" y="292.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#555555">default autobind: 10 · 33 × 14 mm</text>
+    <text x="380.00" y="272.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#000000">staggered_auto</text>
+    <text x="380.00" y="292.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#555555">Y-range neighbors · 33 × 39 mm</text>
+    <text x="626.00" y="272.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.8" font-weight="700" fill="#000000">wide_default / wide_bridged</text>
+    <text x="626.00" y="292.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#555555">spread: 36 (22 mm gap)</text>
   </g>
 </svg>

@@ -19,18 +19,6 @@ Once the raw points are available, we often want to turn them into solid, contin
 We do this by selecting an arbitrary subset of points and placing shapes there to form a part, and then use boolean operations (i.e., addition, subtraction, or intersection) to combine parts into a final outline to export.
 We'll get back to how an individual part looks soon &ndash; but first, we need to get familiar with binding and filtering.
 
-<br />
-
-
-
-
-
-
-
-
-
-
-
 ## Binding
 
 While the points are enough to place properly positioned and rotated shapes (most commonly, rectangles, representing the keys of the board), these usually won't combine into a contiguous shape since there won't be any overlap.
@@ -48,8 +36,46 @@ The fully customizable way to add binding to points is through the key-level att
 bind: num | [num_x, num_y] | [num_t, num_r, num_b, num_l] # defer to autobind by default
 ```
 
-To recap, key-level declaration means that `bind` should be specified in the `points` section, benefiting from the same extension process every key-level attribute does.
-Valid values follow CSS standards, so `num` applies to all directions, `num_x` horizontally, `num_y` vertically, and the `t`/`r`/`b`/`l` versions to top/right/bottom/left, respectively.
+Because `bind` is a key-level attribute, we declare it inside `points` and it follows the same zone, column, and row inheritance as any other key setting.
+All three forms expand to four sides in `[top, right, bottom, left]` order:
+
+- A single number `num` grows all four sides equally (`[num, num, num, num]`).
+- A two-value array `[num_x, num_y]` is **horizontal-first**: `num_x` applies to right and left, and `num_y` applies to top and bottom (`[num_y, num_x, num_y, num_x]`). This matches Ergogen's `[x, y]` convention, which is the opposite of CSS two-value shorthand (where vertical comes first).
+- A four-value array `[num_t, num_r, num_b, num_l]` follows clockwise top, right, bottom, left order like CSS. (Three-value arrays aren't accepted.)
+
+On mirrored points, Ergogen automatically swaps left and right bind values so both halves stay symmetric.
+
+Two `14` mm tiles on `19` mm centers leave a `5` mm gap. Swap the bind values to see which direction grows:
+
+```yaml
+points:
+  zones:
+    horiz:
+      key.bind: [6, 0]
+      columns:
+        left:
+        right:
+    vert:
+      anchor.shift: [0, 40]
+      key.bind: [0, 6]
+      columns:
+        left:
+        right:
+outlines:
+  horizontal_bind:
+    - what: rectangle
+      where: /^horiz_/
+      size: 14
+      bound: true
+  vertical_bind:
+    - what: rectangle
+      where: /^vert_/
+      size: 14
+      bound: true
+```
+
+In `horizontal_bind`, `bind: [6, 0]` expands to `[0, 6, 0, 6]`: both tiles grow `6` mm left and right, closing the `5` mm horizontal gap into one `45 × 14` mm loop (`x: [-13, 32]`, `y: [-7, 7]`) while leaving the height untouched.
+In `vertical_bind`, `bind: [0, 6]` expands to `[6, 0, 6, 0]`: both tiles grow `6` mm up and down (`y: [27, 53]`) while the `5` mm horizontal gap stays open, leaving two separate `14 × 26` mm loops.
 
 :::tip
 Don't recall seeing `bind` in the [Keys](./points.md#keys) section, where supposedly all key-level attributes were listed?
@@ -59,30 +85,60 @@ Apart from those, *anything* can be declared as a key-level attribute, and some 
 
 ### Automatic
 
-To spare us the `bind` declaration whenever possible, Ergogen offers an `autobind` key-level attribute as well.
-Its value is a single number (`10` by default), and the relevant directions are calculated automatically (by looking at intra- and inter-column bounding boxes).
-Basically, if we want bound shapes, we only need to say so (by setting `bound: true`, see [below](#common-attributes)) in most cases &ndash; or specify a larger `autobind` value once if `10` wasn't enough to bridge the gaps.
-And if autobinding fails for a more complex shape, we can always fall back to explicit `bind` declarations.
+To spare us from writing `bind` arrays on every column and row, Ergogen offers an `autobind` key-level attribute as well.
+Its value is a single number (`10` by default, from `$default_autobind`).
+Within each zone (and separately within mirrored halves), Ergogen inspects each column's vertical span and its neighboring columns: a key binds up or down toward other keys in its own column, and left or right toward an adjacent column whenever its `y` coordinate lies inside that neighbor column's `[min, max]` vertical range.
+Exterior edges that don't face another key in the same zone stay `0`.
+
+In most layouts, we only need to turn binding on for the outline part (`bound: true`, see [below](#common-attributes)), or raise `autobind` once if `10` mm isn't enough to cross a wide gap.
+Setting `autobind: 0` turns automatic binding off for those points, and any explicit `bind` overrides autobind whenever we need manual control (such as bridging across separate zones).
 
 ### Examples
 
 <details><summary>Explicit bind</summary>
 <p>
 
-explicit bind and how it's smaller than just placing larger tiles
+Suppose we have two neighboring keys at `pair_left` (`[0, 0]`) and `pair_right` (`[19, 0]`), spaced by the default `u = 19` mm.
+With `size: 14`, the two squares sit `5` mm apart (`x: [-7, 7]` and `x: [12, 26]`).
+We can compare three ways to handle that gap in one config:
+
+- `unbound` leaves `bound` off and exports two separate `14 × 14` mm loops spanning `33 × 14` mm overall (`x: [-7, 26]`, `y: [-7, 7]`).
+- `bound` enables `bound: true` with a one-sided inward `bind: [0, 6, 0, 0]` on `pair_left` (`top: 0`, `right: 6`, `bottom: 0`, `left: 0`) and `bind: 0` on `pair_right`. Only `pair_left`'s right side extends `6` mm inward to `x = 13` (overlapping `pair_right` by `1` mm), closing the `5` mm gap into one `33 × 14` mm loop while keeping the opposite outer edge fixed at `x = -7` (and the top, bottom, and right outer edges unchanged too).
+- `oversized` closes the same gap without binding by enlarging both squares to `size: 20` (`x: [-10, 10]` and `x: [9, 29]`, matching the `1` mm overlap). That produces one loop, but pushes every outer edge out by `3` mm to `39 × 20` mm (`x: [-10, 29]`, `y: [-10, 10]`).
+
+Check the Visualization tab to see the green `x = -7` reference line across all three panels: `bound` holds the outer margin steady while `oversized` grows outward to `x = -10`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    pair:
+      columns:
+        left.key.bind: [0, 6, 0, 0] # [top, right, bottom, left]
+        right.key.bind: 0
+outlines:
+  unbound:
+    - what: rectangle
+      where: true
+      size: 14
+  bound:
+    - what: rectangle
+      where: true
+      size: 14
+      bound: true
+  oversized:
+    - what: rectangle
+      where: true
+      size: 20
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Comparison of unbound tiles, one-sided inward explicit bind labeled top/right/bottom/left, and oversized tiles](./assets/outlines_bind_explicit.png)
 
 </div>
 </TabItem>
@@ -90,29 +146,76 @@ explicit bind and how it's smaller than just placing larger tiles
 
 </p>
 </details>
-
-
-
-
-
 
 <details><summary>Autobind</summary>
 <p>
 
-autobind explanation/illustration
+Running the same `14` mm tiles without any manual `bind` declarations shows how Ergogen picks inward directions automatically, and when we need to bump `autobind`:
+
+- `pair_auto` uses the same two columns at `[0, 0]` and `[19, 0]` as the explicit example above. Default `autobind: 10` computes `[0, 10, 0, 0]` on `pair_left` and `[0, 0, 0, 10]` on `pair_right`, closing the `5` mm gap into the exact same `33 × 14` mm exterior bounds (`x: [-7, 26]`, `y: [-7, 7]`) with zero manual `bind` lines.
+- `staggered_auto` adds a second row and lifts the right column by `stagger: 6` (`left` spans `y: [0, 19]`, `right` spans `y: [6, 25]`). Ergogen binds `left_bottom` up only (`[10, 0, 0, 0]`, since `y = 0` is below the right column), `left_top` right and down (`[0, 10, 10, 0]`), `right_bottom` up and left (`[10, 0, 0, 10]`), and `right_top` down only (`[0, 0, 10, 0]`). All four tiles merge into one stepped `33 × 39` mm loop (`x: [53, 86]`, `y: [-7, 32]`) whose outer corners stay flush.
+- `wide_default` and `wide_bridged` widen the spacing to `spread: 36` (a `22` mm gap between `14` mm tiles). With default `autobind: 10`, each side reaches `10` mm inward (`x: [-7, 17]` and `x: [19, 43]`), leaving a `2` mm split (`2` loops). Raising `autobind: 12` gives `24` mm of total reach across the gap, closing `wide_bridged` into one `50 × 14` mm loop (`x: [-7, 43]`, `y: [68, 82]`) with the same outer edges.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    pair:
+      columns:
+        left:
+        right:
+    staggered:
+      anchor.shift: [60, 0]
+      columns:
+        left:
+        right.key.stagger: 6
+      rows:
+        bottom:
+        top:
+    wide_default:
+      anchor.shift: [0, 50]
+      key.spread: 36
+      columns:
+        left:
+        right:
+    wide_bridged:
+      anchor.shift: [0, 75]
+      key:
+        spread: 36
+        autobind: 12
+      columns:
+        left:
+        right:
+outlines:
+  pair_auto:
+    - what: rectangle
+      where: /^pair_/
+      size: 14
+      bound: true
+  staggered_auto:
+    - what: rectangle
+      where: /^staggered_/
+      size: 14
+      bound: true
+  wide_default:
+    - what: rectangle
+      where: /^wide_default_/
+      size: 14
+      bound: true
+  wide_bridged:
+    - what: rectangle
+      where: /^wide_bridged_/
+      size: 14
+      bound: true
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Autobind on a two-key pair, a staggered 2x2 grid keeping outer corners flush, and a wide 36 mm spread bridged by raising autobind to 12](./assets/outlines_bind_autobind.png)
 
 </div>
 </TabItem>
@@ -120,20 +223,6 @@ autobind explanation/illustration
 
 </p>
 </details>
-
-<br />
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Filtering
 
