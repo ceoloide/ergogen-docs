@@ -558,12 +558,38 @@ These are the following:
   :::
 
 - **`width`** / **`height`**:
-  Helper values to signify the keycap width/height intended for the current position(s).
+  `width` and `height` set the keycap dimensions at each key position (both default to `u - 1`, or `18`, overrideable with `$default_width` and `$default_height`).
+  Ergogen uses these dimensions both for the debug `demo` visualization and when building an extended `hull` outline (`what: hull`, where `extend` defaults to `true`), wrapping each referenced key's rotated `width` × `height` rectangle rather than just its center.
+  Setting `extend: false` on a `hull` wraps only the key centers instead, ignoring `width`, `height`, and key rotation.
+  Other outline shapes like rectangles and circles still use their own explicit dimensions (see the [outlines section](./outlines.md)).
 
-  :::caution
-  These values only apply to the **demo** representation of the calculated key positions.
-  For actual outlines to be cut (or used as a basis for cases), see the [outlines section](./outlines.md).
-  :::
+  For example, widening an angled `2u` thumb key grows an extended hull around three keys, while a center-only hull stays fixed:
+
+  ```yaml
+  points:
+    zones:
+      bottom:
+      top:
+        anchor:
+          shift: [0, 20]
+      thumb:
+        anchor:
+          shift: [30, 0]
+          rotate: -30
+        key:
+          width: 2u
+  outlines:
+    around_keys:
+      - what: hull
+        points: [bottom, top, thumb]
+    around_centers:
+      - what: hull
+        extend: false
+        points: [bottom, top, thumb]
+  ```
+
+  With `thumb` at the default `18` × `18` size, `around_keys` spans `x: [-9, 42.294]` and `y: [-12.294, 29]`.
+  Widening `thumb` to `2u` (`38`) pushes its rotated corners outward so `around_keys` grows in both axes to `x: [-9, 50.954]` and `y: [-17.294, 29]`, while `around_centers` stays locked to the three centers at `x: [0, 30]` and `y: [0, 20]`.
 
 Other than these, any extra field can be specified, containing any value.
 These can become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
