@@ -2,6 +2,10 @@
 sidebar_position: 8
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # PCBs
 
 ## Overview
@@ -146,18 +150,52 @@ Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-p
 <details><summary>Simple Keys + MCU</summary>
 <p>
 
+Append this `pcbs` block to the five-column perimeter config under **Boolean operations** in [Outlines](./outlines.md#examples-2), or download the complete standalone example, <a href={useBaseUrl('/examples/pcbs_simple_keys_mcu.yaml')} download="pcbs_simple_keys_mcu.yaml"><code>pcbs_simple_keys_mcu.yaml</code></a>.
+
+Using `perimeter` instead of `plate` keeps `Edge.Cuts` a single closed loop with no switch cutouts. Two `mx` switches sit at `matrix_ring_home` (`S1`) and `matrix_middle_home` (`S2`), sharing `ROW_HOME` on pad 1 (`from`) while keeping separate column nets (`COL_RING` and `COL_MIDDLE`) on pad 2 (`to`). Shifting `promicro` (`MCU1`) by `[u/2, 0]` from `matrix_index_home` and rotating `-90°` centers it between the index and inner columns so the controller and its USB overhang stay inside the edge, and assigning the same net names to `P21` (pad 5), `P20` (pad 6), and `P19` (pad 7) links them to the switches.
+
+Open `pcbs/board.kicad_pcb` in KiCad to check `S1`, `S2`, and `MCU1` on silkscreen (enabled by `references: true`), highlight each net across its matching pads, and confirm the board is unrouted (showing ratsnest airwires for the three matrix nets plus `MCU1`'s three default `GND` pads). Check the **Visualization** tab for the board layout.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+pcbs:
+  board:
+    references: true
+    outlines:
+      edge:
+        outline: perimeter
+    footprints:
+      ring_home:
+        what: mx
+        where: matrix_ring_home
+        params:
+          from: ROW_HOME
+          to: COL_RING
+      middle_home:
+        what: mx
+        where: matrix_middle_home
+        params:
+          from: ROW_HOME
+          to: COL_MIDDLE
+      mcu:
+        what: promicro
+        where: matrix_index_home
+        adjust:
+          shift: [u/2, 0]
+          rotate: -90
+        params:
+          P21: ROW_HOME
+          P20: COL_MIDDLE
+          P19: COL_RING
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Unrouted KiCad board using the matrix perimeter on Edge.Cuts with MX switches S1 and S2 wired to Pro Micro MCU1 pins P21, P20, and P19](./assets/pcbs_simple_keys_mcu.png)
 
 </div>
 </TabItem>
