@@ -187,10 +187,11 @@ Arrays in YAML are denoted by using the dash (`-`) notation and an extra level o
 The first item is the same as above, meaning we're starting from the same situation as the basic example.
 Only now, the result of the basic example won't be the end, only the starting point of a second anchor component.
 
-Shifting with a positive `x` coordinate usually means "visually right", but remember that our starting point (resulting from the first sub-anchor) faces down, so positive `x` values here mean "visually left".
+Shifting with a positive `x` coordinate usually means "visually right", but remember that our starting point (resulting from the first sub-anchor) faces down, so positive `x` values here mean "visually left", landing at `[-0.293, 0.707]`.
 
-On top of this, we demonstrate how `rotate` (or `orient`) works when given a sub-anchor instead of a number, turning towards the center, automatically calculating the degrees of rotation it requires.
-Hopefully this demonstrates how easy it is to get to very non-obvious coordinates using nice "round" numbers only &ndash; no &pi; in sight!
+On top of this, passing a sub-anchor to `rotate` (or `orient`) instead of a number tells Ergogen to calculate the angle needed to turn towards that target point.
+Because a target sub-anchor inside a multi-anchor step starts from that step's starting point (here `[0.707, 0.707, 180°]`) rather than `[0, 0, 0°]`, we point `rotate` at an explicit `origin` zone at `[0, 0, 0°]` to aim back at the center.
+That reaches the diagonal heading using plain round numbers, with no manual trig or &pi;.
 For the record, the final result is a point at `[-0.293, 0.707, -157.5°]`.
 
 <Tabs>
@@ -202,7 +203,7 @@ anchor:
     shift: [1, 0]
     rotate: 135
   - shift: [1, 0]
-    rotate.shift: [0, 0]
+    rotate: origin
 ```
 
 </TabItem>
@@ -227,7 +228,7 @@ Aggregating without a `method` defaults to `average`, so what we get as our aggr
 Note that the rotation also got averaged, not just the `x`/`y` coordinates.
 
 From here on out, it's the same as if we `ref`erenced a single existing starting point, or left it empty for the default `[0, 0, 0°]`.
-We can perform any additional shifting or rotating, make this a part of a multi-anchor, whatever...
+Here, `shift: [1, 0]` moves one unit to the right (landing directly on `right` at `[1, 0]`) and `rotate: 180` flips it to face down, ending at `[1, 0, 180°]`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -292,15 +293,15 @@ anchor:
 <details><summary>Resisting</summary>
 <p>
 
-Let's take the same starting point we have in the Averaging example, only now the existing points are not separate, but mirror images of each other, named `left` at `[-1,0,-90°]` (green) and `mirror_left` at `[1,0,90°]` (blue).
+We start from the same setup as the Averaging example, except the existing points are mirror images of each other: `left` at `[-1, 0, -90°]` (green) and its mirrored twin `mirror_left` at `[1, 0, 90°]` (blue).
 Read more on [mirroring](#mirroring) later.
 
-So, if we do an ordinary right shift and some counter-clockwise (positive) rotation on a "normal" point, we get the normal result.
-Remember, though, that since `left` is facing towards the middle, a "rightward" shift from its perspective is going to be moving "visually down" (see 1).
+So, if we do an ordinary right shift and a counter-clockwise (positive) rotation on a "normal" point, we get the normal result.
+Remember, though, that since `left` faces towards the middle, a "rightward" shift from its perspective moves visually down, and `+45°` turns it counter-clockwise to `[-1, -1, -45°]` (see **1** in the Config and Visualization tabs).
 
-Now the interesting part: when we do the same "rightward" shift + positive rotation on a mirrored point, what actually happens is a seemingly leftward shift and a negative rotation, to keep the mirror image in sync with its source (see 2).
+When we run the same `shift: [1, 0]` and `rotate: 45` on the mirrored point `mirror_left`, Ergogen flips both the local X shift and the rotation direction to keep the mirror image symmetric with its source, landing at `[1, -1, 45°]` (see **2**).
 
-If we don't want this, we can specify the same with an additional `resist: true` and now the mirrored point will also do a rightward shift (from its perspective!) and counter-clockwise rotation (see 3).
+If we don't want that mirroring behavior, adding `resist: true` tells Ergogen to apply the literal rightward shift (visually up from `mirror_left`'s `90°` heading) and counter-clockwise rotation instead, landing at `[1, 1, 135°]` (see **3**).
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -314,13 +315,13 @@ anchor_1:
 
 # 2, default mirrored case
 anchor_2:
-  ref: left_mirror
+  ref: mirror_left
   shift: [1, 0]
   rotate: 45
 
 # 3, mirrored case with resistance
 anchor_3:
-  ref: left_mirror
+  ref: mirror_left
   shift: [1, 0]
   rotate: 45
   resist: true
