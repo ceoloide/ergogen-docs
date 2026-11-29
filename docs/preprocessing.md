@@ -45,7 +45,7 @@ This consists of the following steps:
   In this case, every occurrence of the value "placeholder" will be replaced with "3", which allows us to define it only once and still use it in multiple places (kind of like a pseudo-variable).
 
 
-- **Skipping**: the `$skip` key can be used anywhere to, well, skip (or "comment out" entire declarations). It can also be useful when combining inheritance and parameterization. For example:
+- **Skipping**: the `$skip` key can be used anywhere to skip (or "comment out") an entire declaration. It's especially handy when combining inheritance and parameterization:
 
     ```yaml
     grandparent:
@@ -58,14 +58,25 @@ This consists of the following steps:
         $skip: true
     child:
         $extends: parent
-        $args: [,value2]
+        $args: [null, value2]
+        $skip: $unset
     ```
 
-  Here, the grandparent defines two different parameters, but only the child knows both arguments that should be substituted. This would lead to an error at the parent's level, because it has two parameters, and only one argument. But, assuming that this is just an intermediary abstract declaration and we wouldn't want to use it anyway, we can just declare `$skip: true`.
+  Here, `grandparent` defines two parameters (and drops out automatically because it has no `$args`), while `parent` only supplies the first one. Without `$skip: true`, Ergogen would error at `parent` because its parameter and argument counts don't match. Because `child` inherits `$skip: true` from `parent`, it clears the flag with `$skip: $unset` so it isn't skipped too. Using `$unset` removes `$skip` completely, whereas `$skip: false` leaves the key behind where strict blocks like `points` or `outlines` reject it. In `$args`, `null` keeps the inherited `value1` slot and fills the second slot with `value2`. After preprocessing, `grandparent` and `parent` are absent from `source/canonical.yaml`, and `child` resolves to `{a: value1, b: value2}`.
 
-The result of the preprocessor is *almost* just a plain JSON object.
-The only semantic difference is how numbers are handled. For example, the value `3 * 2` would lead to a string type in JSON, but since it's a mathematical formula, it can also be interpreted as a number.
-Ergogen tries this interpretation for every string value, and if it succeeds, it calculates the results and converts them to JSON numbers.
-This syntax also works with variables, which we can use to define units (see below).
+The preprocessor outputs a plain object (`source/canonical.yaml`) without evaluating math formulas or converting strings into numbers.
+Instead, Ergogen evaluates formulas later, only when a field expects a number (such as a unit, coordinate, or dimension), and leaves text fields untouched.
+For example, putting the same `3 * 2` formula in a text field and a unit gives different results:
+
+```yaml
+meta:
+    note: 3 * 2
+units:
+    gap: 3 * 2
+```
+
+In `source/canonical.yaml`, both `meta.note` and `units.gap` stay the string `3 * 2`.
+Once Ergogen parses [`units`](./units.md), `gap` evaluates to the number `6` in `points/units.yaml`, while `meta.note` stays literal text.
+Numeric fields can also reference any variable defined in [`units`](./units.md).
 
 Otherwise, we can begin with the actual keyboard-related layout...
