@@ -29,7 +29,7 @@ pcbs:
       ...
     footprints:
       - where: <filter> # same as for outlines
-        asym: source | clone | both # same as for outlines, default = both
+        asym: source | clone | both # same as for outlines, default = source
         adjust: <anchor> # same as for outlines
         what: <footprint to use>
         params: <param object for the footprint>
@@ -50,7 +50,9 @@ Simply reference one of the previously defined outlines through the `outline` se
 Additionally, the section can also be used to send arbitrary marks to other silk or user defined layers, if its `layer` setting is specified.
 
 Then comes the meat of the pcb declaration: placing footprints.
-The `where`/`asym`/`adjust` keys do the exact same thing they did for [Outlines](./outlines.md#common-attributes), only now the points they produce will be used to place the footprint selected by the `what` key.
+The `where`/`asym`/`adjust` keys work the same way they do for [Outlines](./outlines.md#common-attributes), only now the points they produce place the footprint selected by `what`.
+Just like in outlines, `asym` defaults to `source`, so filtering by a single source name (or an anchor pointing at it) only places that half unless you set `asym: both` or `asym: clone`.
+Broad filters (like `where: true`, a regex such as `/key/`, or a shared tag) can still hit both halves under the default `asym: source`, because mirrored points already live in the points table under `mirror_<name>` with copied tags.
 For a list of built-in footprints available, please check the contents of [this folder](https://github.com/ergogen/ergogen/tree/master/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
 As for what parameters the chosen footprint can take, please refer to the footprint file's top comment (or the `params` section within the module exports).
 
@@ -84,6 +86,42 @@ After both outlines and footprints are placed, only some fine-tuning is left for
   - the version and author according to the top level `meta.version` and `meta.author` (see [Metadata](./metadata.md)).
 
 - Paste the calculated outlines and footprints into the correct PCB template (specified via `pcbs.<pcb_name>.template`).
+
+This config compares the default `asym: source` and `references: false` against `asym: both` and `references: true` on a mirrored point at nonzero Y:
+
+```yaml
+points:
+  zones:
+    key:
+      anchor:
+        shift: [10, 20]
+        rotate: 15
+  mirror:
+    ref: key
+    distance: 40
+pcbs:
+  source_hidden:
+    footprints:
+      - what: diode
+        where: key
+        params:
+          from: ROW
+          to: COL
+  both_shown:
+    references: true
+    footprints:
+      - what: diode
+        where: key
+        asym: both
+        params:
+          from: ROW
+          to: COL
+```
+
+Ergogen puts `key` at `[10, 20, 15°]` and `mirror_key` at `[50, 20, -15°]`.
+In `source_hidden`, `where: key` only matches `key` under the default `asym: source`, so Ergogen places a single diode (`D1`) at `(at 10 -20 15)` with `hide` on its `fp_text reference` line.
+In `both_shown`, `asym: both` places `D1` at `(at 10 -20 15)` and `D2` at `(at 50 -20 -15)`, and `references: true` drops `hide` so both silkscreen labels show.
+Every `at` clause negates Y because KiCAD's Y axis points downward while Ergogen's points upward, so an Ergogen point `[x, y, r]` lands in KiCAD as `(at x -y r)`.
 
 The result is an **un-routed** KiCAD PCB, meaning that while everything knows what it **should** connect to, nothing's actually connected yet.
 It's because the logistics (or, more like, the "topology") of potentially intersecting traces is not exactly trivial for a machine to automatically figure out.
@@ -189,7 +227,7 @@ Boolean, string, number, array and object parameters can be used intuitively (si
   - `index` - the numeric index of the net (sometimes KiCAD needs this info, too)
   - `str` - a string representation, containing both name and index, defined as `(net ${index} "${name}")` (and this is also the default string representation of the whole object, if printed directly).
 
-- `anchor` type parameters get points that have the expected `x`/`y`/`r` fields, plus the corresponding metadata of the point under the `meta` key.
+- `anchor` type parameters resolve to a point with `x`/`y`/`r` fields plus its `meta` object, with `y` negated (`-y`) for KiCAD's downward-positive Y axis (so an anchor shifted to `[10, 10]` arrives as `x: 10`, `y: -10`).
 
 :::tip
 If you're creating a custom Ergogen footprint, your best bet is looking at how an existing footprint incorporates the actual KiCAD footprint text and wraps it with its own minimal "infrastructure". From there, you can just A) make the positioning parametric, B) decouple a few parameters you want the users to be able to specify in their configs, and C) swap out the occurrences of those values in the footprint text for references to the corresponding parameter values.
@@ -202,14 +240,14 @@ If you're creating a custom Ergogen footprint, your best bet is looking at how a
 
 As you saw in the previous section, the `body` function of a footprint gets a `parsed_params` object from which it can use the pre-parsed, footprint-specific, and potentially overridden parameter values declared in its `params` section, plus a few other values/functions Ergogen uniformly provides for all footprints:
 
-- `ref`: The computed reference name of the component. Defined as the designator of the footprint plus a running index suffix. (So, for example, `D4` for the fourth diode, assuming `D` is the designator for diodes.)
+- `ref`: the computed reference name of the component, built from the footprint's `designator` plus a running index suffix (for example, `D4` for the fourth diode when `designator` is `D`).
 
-- `ref_hide`: a boolean flag indicating whether to show the above `ref` on the silkscreen of the PCB (derived from `pcbs.<pcb_name>.references`)
+- `ref_hide`: a KiCAD visibility string derived from `pcbs.<pcb_name>.references`, ready to drop straight into an `(fp_text reference ...)` clause. It's `'hide'` when `references` is `false` (the default) and `''` (an empty string) when `references` is `true`.
 
-- `x`/`y`/`r`/`rot`/`xy`/`at`: values to help position the footprint where it needs to go.
-  - `x`/`y`/`r` contain plain numbers with the appropriate values for the current point (`rot` being a deprecated synonym for `r`),
-  - `xy` is a string representation of `x` and `y` together, defined as `${x} ${y}`, and
-  - `at` is the full `at` positioning clause expected by KiCAD containing all three coordinates, defined as `(at ${x} ${y} ${r})`.
+- `x`/`y`/`r`/`rot`/`xy`/`at` (and `point`): positioning values for the footprint's placement point `[point.x, point.y, point.r]`. Because KiCAD's Y axis points downward while Ergogen's points upward, Ergogen negates `y` here (and on `anchor` parameters too):
+  - `x`/`y`/`r` are plain numbers equal to `point.x`, `-point.y`, and `point.r` (`rot` is a deprecated synonym for `r`, while `point` keeps the unflipped Ergogen point),
+  - `xy` is the string `${x} ${y}` (i.e., `${point.x} ${-point.y}`), and
+  - `at` is the full KiCAD positioning clause `(at ${x} ${y} ${r})` (i.e., `(at ${point.x} ${-point.y} ${point.r})`).
 
 - `isxy`, `iaxy`, `esxy`, `eaxy`: these functions help with positioning sub-elements inside and outside the main `module`/`footprint` context. See the next section for details.
 
