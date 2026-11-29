@@ -9,7 +9,11 @@ import TabItem from '@theme/TabItem';
 
 ## Overview
 
-TODO points -> outlines illustration
+<div style={{textAlign: 'center'}}>
+
+![Points bound into a solid perimeter and cut into a switch plate](./assets/outlines_overview.png)
+
+</div>
 
 Once the raw points are available, we often want to turn them into solid, continuous outlines.
 We do this by selecting an arbitrary subset of points and placing shapes there to form a part, and then use boolean operations (i.e., addition, subtraction, or intersection) to combine parts into a final outline to export.
@@ -631,18 +635,52 @@ Ergogen still exports `_`-prefixed outlines in debug mode (`-d` / `--debug`, or 
 <details><summary>Shapes</summary>
 <p>
 
+These four examples start at `[0, 0, 0°]`. The `origin` zone supplies the required `points` block.
+
+- `keycap` combines `bevel: 2` and `corner: 1` on a `24` by `16` mm `rectangle`. Both trims stay inside the requested `size`, so the finished outline still spans `x: [-12, 12]` and `y: [-8, 8]`.
+- `peg` places a `circle` of radius `6` and shifts it right by `[r, 0]` using its own shape unit, putting its left edge at `x = 0` and its center at `[6, 0]`.
+- `tab` traces a closed `polygon` from four chained anchor shifts through `[-10, -8]`, `[10, -8]`, `[6, 8]`, and `[-6, 8]`.
+- `shifted_keycap` reuses `keycap` via `what: outline` with `origin.shift: [-12, 0]`, moving the midpoint of its left edge onto `[0, 0]` so the shape spans `x: [0, 24]`.
+
+Look for the green `[0, 0]` marker in the Visualization tab to compare how each shape sits around the origin.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    origin: {}
+outlines:
+  keycap:
+    - what: rectangle
+      size: [24, 16]
+      bevel: 2
+      corner: 1
+  peg:
+    - what: circle
+      radius: 6
+      adjust:
+        shift: [r, 0]
+  tab:
+    - what: polygon
+      points:
+        - shift: [-10, -8]
+        - shift: [20, 0]
+        - shift: [-4, 16]
+        - shift: [-12, 0]
+  shifted_keycap:
+    - what: outline
+      name: keycap
+      origin:
+        shift: [-12, 0]
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Four shape primitives: beveled rounded rectangle, offset circle, trapezoid polygon, and reused outline with shifted origin](./assets/outlines_shapes.png)
 
 </div>
 </TabItem>
@@ -654,18 +692,113 @@ Ergogen still exports `_`-prefixed outlines in debug mode (`-d` / `--debug`, or 
 <details><summary>Boolean operations</summary>
 <p>
 
+Taking the exact five-column `matrix` zone from [Layout](./points.md#layout), we can turn its 15 key centers into two reusable outlines.
+First, `perimeter` places `18` mm squares at every point with `bound: true`, using default autobind to bridge the column gaps into a single closed exterior loop (`97.8 × 74.6` mm).
+Next, `plate` reuses `perimeter` (using `what: outline`, or `- perimeter` in shorthand) and subtracts `14` mm switch openings at every point, producing 16 closed loops: the same outer contour plus 15 square holes centered on the keys, with all three pinky cuts rotated `5°` and the other twelve upright.
+
+Keeping `perimeter` and `plate` under separate names lets later stages reuse the same config directly: [Cases](./cases.md) can extrude `plate`, while [PCBs](./pcbs.md) can feed the solid `perimeter` straight to `Edge.Cuts` without switch cutouts.
+In the Visualization tab, both panels share the same key centers so you can check how each opening lines up with its point.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
+points.zones.matrix:
+  # we skew left a bit by default
+  anchor.rotate: 5
+  columns:
+    pinky:
+    ring.key:
+      # inter-column splay resets subsequent columns to "upright"
+      splay: -5
+      stagger: 12
+      # hinge at the bottom left corner of the key
+      origin: [-u/2, -u/2]
+    middle.key.stagger: 5
+    index.key.stagger: -6
+    inner.key.stagger: -2
+  rows:
+    bottom:
+    home:
+    top:
 
+outlines:
+  perimeter:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  plate:
+    - what: outline
+      name: perimeter
+    - what: rectangle
+      where: true
+      size: 14
+      operation: subtract
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Bound matrix perimeter and switch plate with fifteen 14 mm cutouts aligned to the same key centers](./assets/outlines_plate.png)
+
+</div>
+</TabItem>
+</Tabs>
+
+To see all four operations side by side, especially `add` (union) versus `stack`, we can combine two overlapping helper outlines: a `20` mm `_square` centered at `[0, 0]` and a `_circle` of radius `9` shifted to `[10, 0]`.
+Because `_square` and `_circle` start with `_`, Ergogen omits them from normal exports and writes only the four combined outlines (`union`, `difference`, `overlap`, and `stacked`).
+In the Visualization tab, `add` merges the overlapping boundary into one continuous loop (`union`), whereas `stack` draws both complete paths right across each other (`stacked`, two loops crossing at `[10, 9]` and `[10, -9]`), which is handy when you want to inspect parts without boolean merging.
+(Using string shorthands, `+_circle`, `-_circle`, `~_circle`, and `^_circle` produce the exact same four results.)
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+points:
+  zones:
+    origin: {}
+outlines:
+  _square:
+    - what: rectangle
+      size: 20
+  _circle:
+    - what: circle
+      radius: 9
+      adjust:
+        shift: [10, 0]
+  union:
+    - what: outline
+      name: _square
+    - what: outline
+      name: _circle
+      operation: add
+  difference:
+    - what: outline
+      name: _square
+    - what: outline
+      name: _circle
+      operation: subtract
+  overlap:
+    - what: outline
+      name: _square
+    - what: outline
+      name: _circle
+      operation: intersect
+  stacked:
+    - what: outline
+      name: _square
+    - what: outline
+      name: _circle
+      operation: stack
+```
+
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+<div style={{textAlign: 'center'}}>
+
+![Comparison of add, subtract, intersect, and stack on an overlapping square and circle](./assets/outlines_boolean_ops.png)
 
 </div>
 </TabItem>
