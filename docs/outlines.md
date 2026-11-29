@@ -614,8 +614,8 @@ expand: 3
 joints: beveled
 ```
 
-Finally, "private" outlines: if we only want to use an outline as a building block for further outlines, we can start its name with an underscore (e.g., `_my_name`) to prevent it from being actually exported.
-(By convention, a starting underscore is kind of like a "private" marker.)
+Finally, "private" outlines: if we only want to use an outline as a building block for further outlines, we can start its name with an underscore (e.g., `_my_name`) to omit it from normal output.
+Ergogen still exports `_`-prefixed outlines in debug mode (`-d` / `--debug`, or when [auto-debug](./formats.md#output) kicks in because there are no public outputs), so we can inspect helper shapes whenever we need to.
 
 
 
