@@ -956,18 +956,63 @@ outlines:
 <details><summary>Asymmetry</summary>
 <p>
 
+To see `asym` pick between halves on a split layout, we start with one rotated source point `pad` at `[0, 0, 20°]` and mirror it across `x = 20` (`distance: 40`), placing `mirror_pad` at `[40, 0, -20°]`.
+We then place an asymmetric `12 × 12` mm notched `polygon` (with a `6` mm chamfer across its top-right corner, from `[6, 0]` to `[0, 6]`) using the exact point name `where: pad` across all three `asym` modes:
+
+- `source_only` uses the default `asym: source` and places one polygon on `pad` (`[0, 0, 20°]`), tilted `20°` counterclockwise with its chamfer on the top-right (`x: [-7.690, 7.690]`, `y: [-7.690, 5.638]`).
+- `clone_only` sets `asym: clone`, switching to `mirror_pad` (`[40, 0, -20°]`, tilted `20°` clockwise). Because Ergogen evaluates polygon vertices as anchors carrying the target point's mirror state, the local-X shifts flip automatically, putting the chamfer on the clone's inward top-left corner (`x: [32.310, 47.690]`, `y: [-7.690, 5.638]`).
+- `both_halves` sets `asym: both` and places both loops symmetrically across `x = 20`.
+
+Naming the source point in `where: pad` is what lets `asym` separate the halves here. A broad filter such as `where: true` already matches `mirror_pad` on its own, so `asym: source` would still include both points. (Note also that `what: polygon` mirrors its vertex shifts on clones, whereas reusing a prebuilt asymmetric shape through `what: outline` copies the finished outline without flipping its geometry.)
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    pad:
+      anchor.rotate: 20
+  mirror:
+    ref: pad
+    distance: 40
+outlines:
+  source_only:
+    - what: polygon
+      where: pad
+      points:
+        - shift: [-6, -6]
+        - shift: [12, 0]
+        - shift: [0, 6]
+        - shift: [-6, 6]
+        - shift: [-6, 0]
+  clone_only:
+    - what: polygon
+      where: pad
+      asym: clone
+      points:
+        - shift: [-6, -6]
+        - shift: [12, 0]
+        - shift: [0, 6]
+        - shift: [-6, 6]
+        - shift: [-6, 0]
+  both_halves:
+    - what: polygon
+      where: pad
+      asym: both
+      points:
+        - shift: [-6, -6]
+        - shift: [12, 0]
+        - shift: [0, 6]
+        - shift: [-6, 6]
+        - shift: [-6, 0]
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Asymmetric notched polygon placed on pad and mirror_pad across asym source, clone, and both](./assets/outlines_asymmetry.png)
 
 </div>
 </TabItem>
@@ -979,18 +1024,68 @@ outlines:
 <details><summary>Adjustments</summary>
 <p>
 
+When `adjust` is set on a part, Ergogen selects the matching `where` points first and then runs the `adjust` anchor independently on each matched point before placing the shape.
+Here we place the same notched `polygon` on two mirrored source pairs across `x = 25` (`distance: 50`): an `upright` pair at `y = 0` (`0°` / `0°`) and a `tilted` pair at `y = 30` (`30°` / `-30°`).
+`base` places the polygon directly at the four selected points, while `shifted` adds `adjust.shift: [10, 0]`:
+
+| Point | Selected `[x, y, r]` | Displacement (`[Δx, Δy]`) | Final `[x, y, r]` |
+| --- | --- | --- | --- |
+| `upright` | `[0, 0, 0°]` | `[+10, 0]` | `[10, 0, 0°]` |
+| `mirror_upright` | `[50, 0, 0°]` | `[-10, 0]` | `[40, 0, 0°]` |
+| `tilted` | `[0, 30, 30°]` | `[+8.660, +5]` | `[8.660, 35, 30°]` |
+| `mirror_tilted` | `[50, 30, -30°]` | `[-8.660, +5]` | `[41.340, 35, -30°]` |
+
+Because `adjust` shifts in each point's own local frame (and flips local X on mirrored clones), positive `shift: [10, 0]` moves both halves inward in opposite world-X directions while keeping every heading unchanged.
+On `tilted`, local `+X` tilts `30°` counterclockwise from horizontal, moving the shape `[+8.660, +5]` to `[8.660, 35, 30°]`.
+On `mirror_tilted`, Ergogen negates local X to `[-10, 0]` before rotating by `-30°`, moving the clone `[-8.660, +5]` to `[41.340, 35, -30°]` so both halves lift by the same `+5` mm and stay symmetric across `x = 25`.
+
+Because `adjust` is a full [anchor](./points.md#anchors), it also accepts `orient`, `rotate`, shape units such as `sx` or `r`, and `resist: true` to keep the sign of a local X shift or numeric rotation on a mirrored point. The point's heading still determines the direction of the shift.
+In the Visualization tab, blue markers show the selected `where` points (with dashed `base` outlines) and red rings with black ticks show the shifted final placements and unchanged headings.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    upright: {}
+    tilted:
+      anchor:
+        shift: [0, 30]
+        rotate: 30
+  mirror:
+    ref: upright
+    distance: 50
+outlines:
+  base:
+    - what: polygon
+      where: [upright, tilted]
+      asym: both
+      points:
+        - shift: [-6, -6]
+        - shift: [12, 0]
+        - shift: [0, 6]
+        - shift: [-6, 6]
+        - shift: [-6, 0]
+  shifted:
+    - what: polygon
+      where: [upright, tilted]
+      asym: both
+      adjust:
+        shift: [10, 0]
+      points:
+        - shift: [-6, -6]
+        - shift: [12, 0]
+        - shift: [0, 6]
+        - shift: [-6, 6]
+        - shift: [-6, 0]
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Selected versus shifted asymmetric polygons on upright and 30 degree rotated mirrored pairs showing opposite local-X displacements and headings](./assets/outlines_adjustments.png)
 
 </div>
 </TabItem>

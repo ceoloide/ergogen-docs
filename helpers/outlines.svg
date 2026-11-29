@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="2295" viewBox="0 0 880 2295">
-  <rect x="0" y="0" width="880" height="2295" fill="#f0f0f0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="3025" viewBox="0 0 880 3025">
+  <rect x="0" y="0" width="880" height="3025" fill="#f0f0f0"/>
   <!-- outlines_overview.png (800x270) -->
   <text x="40" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#333333">outlines_overview.png (800×270)</text>
   <g id="frame_overview" transform="translate(40,40)">
@@ -303,5 +303,118 @@
     <text x="380.00" y="292.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#555555">Y-range neighbors · 33 × 39 mm</text>
     <text x="626.00" y="272.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.8" font-weight="700" fill="#000000">wide_default / wide_bridged</text>
     <text x="626.00" y="292.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#555555">spread: 36 (22 mm gap)</text>
+  </g>
+  <!-- outlines_asymmetry.png (760x285) -->
+  <text x="40" y="2285" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#333333">outlines_asymmetry.png (760×285)</text>
+  <g id="frame_asymmetry" transform="translate(40,2295)">
+    <rect x="0" y="0" width="760" height="285" fill="#ffffff"/>
+    <rect x="18.00" y="18.00" width="232.00" height="200.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <line x1="28.00" y1="114.00" x2="240.00" y2="114.00" stroke="#e2e2e2" stroke-width="1"/>
+    <line x1="134.00" y1="38.00" x2="134.00" y2="196.00" stroke="#52b413" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="134.00" y="210.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#3a8a0a">x = 20</text>
+    <path d="M 38.47 101.63 L 52.63 140.53 L 91.53 126.37 L 84.45 106.92 L 57.92 94.55 Z" fill="#eef4f9" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <path d="M 229.53 101.63 L 215.37 140.53 L 176.47 126.37 L 183.55 106.92 L 210.08 94.55 Z" fill="none" stroke="#c8c8c8" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <g transform="translate(65.00,114.00) rotate(-20.00)"><circle cx="0" cy="0" r="3.60" fill="#ffffff" stroke="#0589de" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.20" stroke="#0589de" stroke-width="1.70" stroke-linecap="round"/></g>
+    <g transform="translate(203.00,114.00) rotate(20.00)"><circle cx="0" cy="0" r="3.60" fill="#ffffff" stroke="#b5b5b5" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.20" stroke="#b5b5b5" stroke-width="1.70" stroke-linecap="round"/></g>
+    <text x="65.00" y="159.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" font-weight="600" fill="#0589de">pad</text>
+    <text x="65.00" y="172.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.0" fill="#555555">[0, 0, 20°]</text>
+    <text x="203.00" y="159.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" font-weight="400" fill="#999999">mirror_pad</text>
+    <text x="203.00" y="172.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.0" fill="#aaaaaa">[40, 0, -20°]</text>
+    <text x="67.00" y="66.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#555555">top-right</text>
+    <text x="67.00" y="78.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#555555">chamfer</text>
+    <text x="134.00" y="242.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#000000">source_only</text>
+    <text x="134.00" y="262.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" fill="#555555">asym: source (default) · 1 loop</text>
+    <rect x="264.00" y="18.00" width="232.00" height="200.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <line x1="274.00" y1="114.00" x2="486.00" y2="114.00" stroke="#e2e2e2" stroke-width="1"/>
+    <line x1="380.00" y1="38.00" x2="380.00" y2="196.00" stroke="#52b413" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="380.00" y="210.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#3a8a0a">x = 20</text>
+    <path d="M 284.47 101.63 L 298.63 140.53 L 337.53 126.37 L 330.45 106.92 L 303.92 94.55 Z" fill="none" stroke="#c8c8c8" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <path d="M 475.53 101.63 L 461.37 140.53 L 422.47 126.37 L 429.55 106.92 L 456.08 94.55 Z" fill="#eef4f9" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <g transform="translate(311.00,114.00) rotate(-20.00)"><circle cx="0" cy="0" r="3.60" fill="#ffffff" stroke="#b5b5b5" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.20" stroke="#b5b5b5" stroke-width="1.70" stroke-linecap="round"/></g>
+    <g transform="translate(449.00,114.00) rotate(20.00)"><circle cx="0" cy="0" r="3.60" fill="#ffffff" stroke="#0589de" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.20" stroke="#0589de" stroke-width="1.70" stroke-linecap="round"/></g>
+    <text x="311.00" y="159.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" font-weight="400" fill="#999999">pad</text>
+    <text x="311.00" y="172.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.0" fill="#aaaaaa">[0, 0, 20°]</text>
+    <text x="449.00" y="159.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" font-weight="600" fill="#0589de">mirror_pad</text>
+    <text x="449.00" y="172.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.0" fill="#555555">[40, 0, -20°]</text>
+    <text x="447.00" y="66.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#555555">mirrored to</text>
+    <text x="447.00" y="78.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#555555">top-left</text>
+    <text x="380.00" y="242.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#000000">clone_only</text>
+    <text x="380.00" y="262.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" fill="#555555">asym: clone · 1 mirrored loop</text>
+    <rect x="510.00" y="18.00" width="232.00" height="200.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <line x1="520.00" y1="114.00" x2="732.00" y2="114.00" stroke="#e2e2e2" stroke-width="1"/>
+    <line x1="626.00" y1="38.00" x2="626.00" y2="196.00" stroke="#52b413" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="626.00" y="210.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" fill="#3a8a0a">x = 20</text>
+    <path d="M 530.47 101.63 L 544.63 140.53 L 583.53 126.37 L 576.45 106.92 L 549.92 94.55 Z" fill="#eef4f9" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <path d="M 721.53 101.63 L 707.37 140.53 L 668.47 126.37 L 675.55 106.92 L 702.08 94.55 Z" fill="#eef4f9" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <g transform="translate(557.00,114.00) rotate(-20.00)"><circle cx="0" cy="0" r="3.60" fill="#ffffff" stroke="#0589de" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.20" stroke="#0589de" stroke-width="1.70" stroke-linecap="round"/></g>
+    <g transform="translate(695.00,114.00) rotate(20.00)"><circle cx="0" cy="0" r="3.60" fill="#ffffff" stroke="#0589de" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.20" stroke="#0589de" stroke-width="1.70" stroke-linecap="round"/></g>
+    <text x="557.00" y="159.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" font-weight="600" fill="#0589de">pad</text>
+    <text x="557.00" y="172.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.0" fill="#555555">[0, 0, 20°]</text>
+    <text x="695.00" y="159.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.8" font-weight="600" fill="#0589de">mirror_pad</text>
+    <text x="695.00" y="172.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.0" fill="#555555">[40, 0, -20°]</text>
+    <text x="626.00" y="34.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#3a8a0a">mirror axis</text>
+    <text x="626.00" y="242.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#000000">both_halves</text>
+    <text x="626.00" y="262.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" fill="#555555">asym: both · 2 symmetric loops</text>
+  </g>
+  <!-- outlines_adjustments.png (760x325) -->
+  <text x="40" y="2630" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#333333">outlines_adjustments.png (760×325)</text>
+  <g id="frame_adjustments" transform="translate(40,2640)">
+    <rect x="0" y="0" width="760" height="325" fill="#ffffff"/>
+    <rect x="18.00" y="18.00" width="354.00" height="234.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <line x1="30.00" y1="136.00" x2="360.00" y2="136.00" stroke="#e2e2e2" stroke-width="1"/>
+    <line x1="195.00" y1="42.00" x2="195.00" y2="202.00" stroke="#52b413" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="195.00" y="34.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#3a8a0a">mirror axis x = 25</text>
+    <path d="M 57.05 109.30 L 57.05 162.70 L 110.45 162.70 L 110.45 136.00 L 83.75 109.30 Z" fill="none" stroke="#aaaaaa" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <path d="M 332.95 109.30 L 332.95 162.70 L 279.55 162.70 L 279.55 136.00 L 306.25 109.30 Z" fill="none" stroke="#aaaaaa" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <path d="M 101.55 109.30 L 101.55 162.70 L 154.95 162.70 L 154.95 136.00 L 128.25 109.30 Z" fill="#eef4f9" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <path d="M 288.45 109.30 L 288.45 162.70 L 235.05 162.70 L 235.05 136.00 L 261.75 109.30 Z" fill="#eef4f9" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <g stroke="#d91e18" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="88.25" y1="136.00" x2="123.05" y2="136.00"/><polyline points="117.55,138.86 123.05,136.00 117.55,133.14"/></g>
+    <g stroke="#d91e18" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="301.75" y1="136.00" x2="266.95" y2="136.00"/><polyline points="272.45,133.14 266.95,136.00 272.45,138.86"/></g>
+    <g transform="translate(83.75,136.00) rotate(0.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.50" stroke="#0589de" stroke-width="1.70" stroke-linecap="round"/></g>
+    <g transform="translate(306.25,136.00) rotate(0.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.50" stroke="#0589de" stroke-width="1.70" stroke-linecap="round"/></g>
+    <g transform="translate(128.25,136.00) rotate(0.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#ff2626" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.50" stroke="#000000" stroke-width="1.70" stroke-linecap="round"/></g>
+    <g transform="translate(261.75,136.00) rotate(0.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#ff2626" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.50" stroke="#000000" stroke-width="1.70" stroke-linecap="round"/></g>
+    <text x="106.00" y="98.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.2" font-weight="700" fill="#d91e18">Δx = +10</text>
+    <text x="284.00" y="98.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.2" font-weight="700" fill="#d91e18">Δx = -10</text>
+    <text x="77.75" y="182.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.3" font-weight="600" fill="#0589de">upright</text>
+    <text x="77.75" y="195.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.8" fill="#555555">[0, 0, 0°]</text>
+    <text x="136.25" y="218.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.0" font-weight="600" fill="#d91e18">final [10, 0, 0°]</text>
+    <line x1="128.25" y1="165.00" x2="132.25" y2="205.00" stroke="#d91e18" stroke-width="0.9" stroke-dasharray="2,2"/>
+    <text x="310.25" y="182.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.3" font-weight="600" fill="#0589de">mirror_upright</text>
+    <text x="310.25" y="195.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.8" fill="#555555">[50, 0, 0°]</text>
+    <text x="253.75" y="218.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.0" font-weight="600" fill="#d91e18">final [40, 0, 0°]</text>
+    <line x1="261.75" y1="165.00" x2="257.75" y2="205.00" stroke="#d91e18" stroke-width="0.9" stroke-dasharray="2,2"/>
+    <g transform="translate(34.00,62.00) rotate(0.00)"><circle cx="0" cy="0" r="3.20" fill="#ffffff" stroke="#0589de" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-7.00" stroke="#0589de" stroke-width="1.70" stroke-linecap="round"/></g>
+    <text x="43.00" y="65.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#444444">selected</text>
+    <g transform="translate(100.00,62.00) rotate(0.00)"><circle cx="0" cy="0" r="3.20" fill="#ffffff" stroke="#ff2626" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-7.00" stroke="#000000" stroke-width="1.70" stroke-linecap="round"/></g>
+    <text x="109.00" y="65.00" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#444444">final (shifted)</text>
+    <text x="195.00" y="276.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#000000">upright pair (0° / 0°)</text>
+    <text x="195.00" y="296.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#555555">adjust.shift: [10, 0] moves inward in opposite world X</text>
+    <rect x="388.00" y="18.00" width="354.00" height="234.00" rx="4" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+    <line x1="400.00" y1="148.00" x2="730.00" y2="148.00" stroke="#e2e2e2" stroke-width="1"/>
+    <line x1="565.00" y1="42.00" x2="565.00" y2="202.00" stroke="#52b413" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="565.00" y="34.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" fill="#3a8a0a">mirror axis x = 25</text>
+    <path d="M 417.28 138.23 L 443.98 184.47 L 490.22 157.77 L 476.87 134.65 L 440.40 124.88 Z" fill="none" stroke="#aaaaaa" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <path d="M 712.72 138.23 L 686.02 184.47 L 639.78 157.77 L 653.13 134.65 L 689.60 124.88 Z" fill="none" stroke="#aaaaaa" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <path d="M 455.82 115.98 L 482.52 162.22 L 528.76 135.52 L 515.41 112.40 L 478.94 102.63 Z" fill="#eef4f9" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <path d="M 674.18 115.98 L 647.48 162.22 L 601.24 135.52 L 614.59 112.40 L 651.06 102.63 Z" fill="#eef4f9" stroke="#000000" stroke-width="2.0" stroke-linejoin="round"/>
+    <g stroke="#d91e18" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="457.65" y1="145.75" x2="487.78" y2="128.35"/><polyline points="484.45,133.58 487.78,128.35 481.59,128.62"/></g>
+    <g stroke="#d91e18" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="672.35" y1="145.75" x2="642.22" y2="128.35"/><polyline points="648.41,128.62 642.22,128.35 645.55,133.58"/></g>
+    <g transform="translate(453.75,148.00) rotate(-30.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.50" stroke="#0589de" stroke-width="1.70" stroke-linecap="round"/></g>
+    <g transform="translate(676.25,148.00) rotate(30.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#0589de" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.50" stroke="#0589de" stroke-width="1.70" stroke-linecap="round"/></g>
+    <g transform="translate(492.29,125.75) rotate(-30.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#ff2626" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.50" stroke="#000000" stroke-width="1.70" stroke-linecap="round"/></g>
+    <g transform="translate(637.71,125.75) rotate(30.00)"><circle cx="0" cy="0" r="3.80" fill="#ffffff" stroke="#ff2626" stroke-width="1.70"/><line x1="0" y1="0" x2="0" y2="-8.50" stroke="#000000" stroke-width="1.70" stroke-linecap="round"/></g>
+    <text x="486.29" y="74.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.6" font-weight="700" fill="#d91e18">Δ = [+8.66, +5]</text>
+    <text x="643.71" y="74.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.6" font-weight="700" fill="#d91e18">Δ = [-8.66, +5]</text>
+    <text x="449.75" y="198.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.3" font-weight="600" fill="#0589de">tilted</text>
+    <text x="449.75" y="211.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.8" fill="#555555">[0, 30, 30°]</text>
+    <text x="490.29" y="236.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.8" font-weight="600" fill="#d91e18">final [8.66, 35, 30°]</text>
+    <line x1="494.29" y1="164.00" x2="494.29" y2="223.00" stroke="#d91e18" stroke-width="0.9" stroke-dasharray="2,2"/>
+    <text x="680.25" y="198.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="9.3" font-weight="600" fill="#0589de">mirror_tilted</text>
+    <text x="680.25" y="211.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.8" fill="#555555">[50, 30, -30°]</text>
+    <text x="639.71" y="236.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="8.8" font-weight="600" fill="#d91e18">final [41.34, 35, -30°]</text>
+    <line x1="635.71" y1="164.00" x2="635.71" y2="223.00" stroke="#d91e18" stroke-width="0.9" stroke-dasharray="2,2"/>
+    <text x="565.00" y="276.00" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#000000">tilted pair (30° / -30°)</text>
+    <text x="565.00" y="296.00" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#555555">local X follows each heading, lifting both +5 in Y</text>
   </g>
 </svg>
