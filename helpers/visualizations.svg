@@ -922,29 +922,6 @@
        inkscape:export-xdpi="104.9274"
        inkscape:export-ydpi="104.9274" />
     <g
-       id="g1241-1-9"
-       transform="matrix(0.00292155,0.46914779,0.46914779,-0.00292155,51.688348,371.58742)"
-       inkscape:export-filename="/home/zealot/zed/ergogen-docs/docs/assets/anchor_average.png"
-       inkscape:export-xdpi="104.9274"
-       inkscape:export-ydpi="104.9274"
-       inkscape:transform-center-x="0.02872298"
-       inkscape:transform-center-y="0.53129212"
-       style="fill:none;fill-opacity:1;stroke:#ff2626;stroke-opacity:1">
-      <circle
-         style="fill:none;fill-opacity:1;stroke:#ff2626;stroke-width:1.6;stroke-linecap:round;stroke-opacity:1"
-         id="path1053-1-9"
-         cx="64.985443"
-         cy="37.208195"
-         r="5.1319785" />
-      <rect
-         style="fill:none;fill-opacity:1;stroke:#ff2626;stroke-width:1.6;stroke-linecap:round;stroke-opacity:1"
-         id="rect1157-0-60"
-         width="4.4659085"
-         height="0.63357967"
-         x="67.849419"
-         y="36.891403" />
-    </g>
-    <g
        id="g1241-1-0-27"
        transform="matrix(0.46915201,-0.00213915,0.00213915,0.46915201,19.606782,403.14457)"
        inkscape:export-filename="/home/zealot/zed/ergogen-docs/docs/assets/anchor_average.png"
@@ -985,6 +962,29 @@
       <rect
          style="fill:none;fill-opacity:1;stroke:#0589de;stroke-width:1.6;stroke-linecap:round;stroke-opacity:1"
          id="rect1157-0-6-7-5"
+         width="4.4659085"
+         height="0.63357967"
+         x="67.849419"
+         y="36.891403" />
+    </g>
+    <g
+       id="g1241-1-9"
+       transform="matrix(0,0.469157,-0.469157,0,105.994485,389.987124)"
+       inkscape:export-filename="/home/zealot/zed/ergogen-docs/docs/assets/anchor_average.png"
+       inkscape:export-xdpi="104.9274"
+       inkscape:export-ydpi="104.9274"
+       inkscape:transform-center-x="0.02872298"
+       inkscape:transform-center-y="0.53129212"
+       style="fill:none;fill-opacity:1;stroke:#ff2626;stroke-opacity:1">
+      <circle
+         style="fill:none;fill-opacity:1;stroke:#ff2626;stroke-width:1.6;stroke-linecap:round;stroke-opacity:1"
+         id="path1053-1-9"
+         cx="64.985443"
+         cy="37.208195"
+         r="5.1319785" />
+      <rect
+         style="fill:none;fill-opacity:1;stroke:#ff2626;stroke-width:1.6;stroke-linecap:round;stroke-opacity:1"
+         id="rect1157-0-60"
          width="4.4659085"
          height="0.63357967"
          x="67.849419"
