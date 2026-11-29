@@ -490,11 +490,26 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
   - **`radius`**: The radius of the circle to place. Mandatory. Introduces `r` as a unit.
 
-- **`poly`**: A custom polygon.
+- **`polygon`**: A custom polygon, closed automatically from the last point back to the first.
 
-  - **`points`**: Mandatory array of anchors, representing the points of the polygon.
-    Each item of the array is a regular anchor &ndash; the only difference is that if its `ref` is unspecified, the polygon's previous point will be assumed (to simulate a continuous chain).
-    For the first point, `[0, 0, 0°]` is assumed to be the starting point by default (as the polygon will be placed using a `[0, 0]` origin anyway).
+  - **`points`**: Mandatory array of anchors representing the vertices of the polygon.
+    Each item is a regular anchor, except that omitting `ref` continues from the previous vertex instead of restarting at the origin.
+    The first vertex starts from `[0, 0, 0°]` by default, and Ergogen positions the finished polygon at each matched `where` point afterward:
+
+    ```yaml
+    points:
+      zones:
+        matrix: {}
+    outlines:
+      triangle:
+        - what: polygon
+          points:
+            - shift: [0, 20]
+            - shift: [20, -40]
+            - shift: [-40, 0]
+    ```
+
+    Here, the chained shifts visit `[0, 20]`, `[20, -20]`, and `[-20, -20]`, and Ergogen closes the third edge from `[-20, -20]` back to `[0, 20]`.
   
 - **`outline`**: Allows reuse of an already existing outline as a primitive for further outlines.
 
@@ -527,10 +542,43 @@ More specifically, `~something` is equivalent to:
 
 ```yaml
 what: outline
-where: undefined # meaning [0, 0, 0°], so just placing the outline where it is
 name: something
 operation: intersect
 ```
+
+Because `where` is omitted, Ergogen places the reused outline at `[0, 0, 0°]`, right where it already sits.
+Don't write literal `where: undefined` in YAML. YAML reads `undefined` as the plain string `"undefined"`, so Ergogen runs it as a string filter (matching any point whose `tags` are unset) instead of placing the outline at the origin.
+
+Here, both `shorthand` and `expanded` intersect a shifted square with an origin-centered `square` while an untagged `marker` point sits at `[20, 0]`:
+
+```yaml
+points:
+  zones:
+    marker:
+      anchor:
+        shift: [20, 0]
+outlines:
+  square:
+    - what: rectangle
+      size: 20
+  shorthand:
+    - what: rectangle
+      size: 20
+      adjust:
+        shift: [10, 0]
+    - ~square
+  expanded:
+    - what: rectangle
+      size: 20
+      adjust:
+        shift: [10, 0]
+    - what: outline
+      name: square
+      operation: intersect
+```
+
+Both `shorthand` and `expanded` produce the same 10 × 20 mm overlap (`x` from `0` to `10`, `y` from `-10` to `10`), unaffected by `marker`.
+(If we added a literal `where: undefined` when placing `square`, that string filter would match the untagged `marker` point and move `square` to `[20, 0]`.)
 
 If the symbol prefix is missing, addition is assumed &ndash; so simply naming outlines as parts works, too.
 
