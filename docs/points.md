@@ -1160,24 +1160,29 @@ This should be generic enough to describe any ergo layout, yet hopefully easy en
 <details><summary>Zone-level adjustment</summary>
 <p>
 
-arst neio
-
-<Tabs>
-<TabItem value="config" label="Config" default>
+Setting `rotate` on one zone turns only that zone's keys around `[0, 0]`, leaving any other zones in place.
+In a unibody split, we can tilt a compact `matrix` clockwise by `15°` while keeping an upright `encoder` to its left:
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      rotate: -15
+      columns:
+        pinky:
+        ring:
+      rows:
+        bottom:
+        home:
+    encoder:
+      anchor.shift: [-25, 0]
 ```
 
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
-
-<!-- ![name](./assets/file.png) -->
-
-</div>
-</TabItem>
-</Tabs>
+Before `rotate: -15` runs, `matrix_pinky_bottom` sits at `[0, 0, 0°]` and `matrix_ring_bottom` sits at `[19, 0, 0°]` (with `matrix_pinky_home` at `[0, 19, 0°]` and `matrix_ring_home` at `[19, 19, 0°]`).
+Because zone-level `rotate` always pivots around `[0, 0]`, `matrix_pinky_bottom` keeps its center at `[0, 0]` and only turns its heading to `[0, 0, -15°]`.
+Every off-origin key in `matrix` swings around `[0, 0]` and turns by `-15°`, moving `matrix_ring_bottom` to `[18.353, -4.918, -15°]`, `matrix_pinky_home` to `[4.918, 18.353, -15°]`, and `matrix_ring_home` to `[23.27, 13.435, -15°]`.
+Because `rotate` is scoped to `matrix`, `encoder` stays untouched at `[-25, 0, 0°]`.
+Zone-level `mirror` works the same way: it mirrors only that zone's points right away and marks them as already mirrored so a later global `points.mirror` skips them.
 
 </p>
 </details>
@@ -1185,24 +1190,56 @@ arst neio
 <details><summary>Post-adjustment zones</summary>
 <p>
 
-arst neio
-
-<Tabs>
-<TabItem value="config" label="Config" default>
+Ergogen applies a zone's own `rotate` and `mirror` as soon as that zone finishes, before evaluating any zones declared after it.
+That means a later zone referencing an earlier rotated zone sees its rotated positions and headings.
+Here `thumb` copies `matrix_ring_bottom`'s `[x, y]` position with `affect: [x, y]` (keeping its heading upright at `0°`) and shifts straight down `19` mm:
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      rotate: -15
+      columns:
+        pinky:
+        ring:
+      rows:
+        bottom:
+        home:
+    thumb:
+      anchor:
+        ref: matrix_ring_bottom
+        affect: [x, y]
+      key:
+        shift: [0, -19]
 ```
 
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
+`matrix` lays out `matrix_ring_bottom` at `[19, 0, 0°]` and immediately rotates it around `[0, 0]` to `[18.353, -4.918, -15°]`.
+When `thumb` runs next, it reads that rotated center `[18.353, -4.918]`, drops the `-15°` heading, and shifts `19` mm straight down to land upright at `[18.353, -23.918, 0°]`.
 
-<!-- ![name](./assets/file.png) -->
+Move `rotate: -15` up to `points.rotate` instead, and Ergogen waits until every zone is placed before rotating all points together:
 
-</div>
-</TabItem>
-</Tabs>
+```yaml
+points:
+  rotate: -15
+  zones:
+    matrix:
+      columns:
+        pinky:
+        ring:
+      rows:
+        bottom:
+        home:
+    thumb:
+      anchor:
+        ref: matrix_ring_bottom
+        affect: [x, y]
+      key:
+        shift: [0, -19]
+```
+
+Before global rotation runs, `matrix_ring_bottom` is at `[19, 0, 0°]` and `thumb` lands straight beneath it at `[19, -19, 0°]`.
+Global `points.rotate: -15` then rotates both zones around `[0, 0]`: `matrix_ring_bottom` still ends up at `[18.353, -4.918, -15°]`, while `thumb` swings to `[13.435, -23.27, -15°]`, changing both its center and its heading.
+The same ordering applies to zone-level `mirror`: mirroring `matrix` at the zone level lets a later zone reference `mirror_` points (for example, averaging a left key and its mirrored twin to place a centered controller), whereas global `points.mirror` hasn't created those clones yet when later zones resolve their anchors.
 
 </p>
 </details>
@@ -1210,25 +1247,40 @@ arst neio
 <details><summary>Asymmetry</summary>
 <p>
 
-arst neio
-- don't forget a key-level mirror example here, too
-
-<Tabs>
-<TabItem value="config" label="Config" default>
+Most split halves share the bulk of their keys while differing on a few outer modifiers or labels.
+We can mix `asym: source` (left only), `asym: clone` (mirrored side only), and the default `asym: both` (paired on both sides) in the same zone, and use a key-level `mirror` block to override metadata on a mirrored key:
 
 ```yaml
-
+points:
+  mirror:
+    ref: matrix_ring_bottom
+    distance: 2u
+  zones:
+    matrix:
+      columns:
+        pinky:
+          rows:
+            bottom.asym: source
+            home.asym: clone
+        ring:
+          rows:
+            home:
+              label: Tab
+              mirror.label: Bksp
+      rows:
+        bottom:
+        home:
 ```
 
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
+`matrix_ring_bottom` sits at `x = 19`, so `distance: 2u` (`38` mm) places the mirror axis halfway across the gap at `x = 38`.
+Running this config produces six points in `points/points.yaml`, all facing `0°`:
 
-<!-- ![name](./assets/file.png) -->
+- `matrix_pinky_bottom` at `[0, 0, 0°]` (`asym: source` skips mirroring, so no `mirror_matrix_pinky_bottom` is created).
+- `mirror_matrix_pinky_home` at `[76, 19, 0°]` (`asym: clone` creates the clone and marks the original `matrix_pinky_home` with `skip: true`, so only the mirrored key remains).
+- `matrix_ring_bottom` at `[19, 0, 0°]` and `mirror_matrix_ring_bottom` at `[57, 0, 0°]` (default `asym: both` keeps the pair).
+- `matrix_ring_home` at `[19, 19, 0°]` with `meta.label: Tab`, and `mirror_matrix_ring_home` at `[57, 19, 0°]` where the key-level `mirror.label` override changes `meta.label` to `Bksp`.
 
-</div>
-</TabItem>
-</Tabs>
+Ergogen always keeps its own `mirror_` prefix on `meta.name` and `meta.colrow` (and sets `meta.mirrored: true`), while any other key-level metadata field (like `label` here, or a PCB `column_net`) picks up the override on the clone without changing the source.
 
 </p>
 </details>
