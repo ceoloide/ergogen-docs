@@ -876,37 +876,71 @@ We create the new column anchor by `spread`ing/`stagger`ing/`splay`ing the old o
 </TabItem>
 </Tabs>
 
-<hr/>
-
-
-
-Once we have an existing zone (`matrix`), we can anchor further zones to it &ndash; like, say, a thumbfan.
+Once `matrix` is in place, we can anchor a `thumbfan` zone directly to `matrix_inner_bottom` (`[75.746, 9.818, 0°]`).
+Append `points.zones.thumbfan` right below the `matrix` block above to add three thumb keys (`thumbfan_near`, `thumbfan_home`, and `thumbfan_far`) on an arc with a `65` mm radius around a shared pivot.
+Because `thumbfan` omits `rows`, each column gets one `default` row and Ergogen trims `_default` from the key names.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones.thumbfan:
+  # place the first thumb key relative to matrix_inner_bottom
+  anchor:
+    ref: matrix_inner_bottom
+    shift: [-7, -20]
+  key:
+    # hold the column anchor still so splayed columns share one pivot
+    spread: 0
+    origin: [0, -65]
+  columns:
+    near:
+    home.key.splay: -20
+    far.key.splay: -20
 ```
 
 </TabItem>
 <TabItem value="1" label="1">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![Thumbfan - step 1](./assets/thumbfan_1.png) -->
+![Thumbfan layout step 1: zone anchor shifted from matrix_inner_bottom](./assets/thumbfan_1.png)
 
 </div>
 
-**Step 1**: 
+**Step 1**: Ergogen resolves `anchor` from `matrix_inner_bottom` (`[75.746, 9.818, 0°]`, marked green) and shifts `[-7, -20]` in its upright frame, landing the zone's blue column anchor at `[68.746, -10.182, 0°]`.
+
+</TabItem>
+<TabItem value="2" label="2">
+<div style={{textAlign: 'center'}}>
+
+![Thumbfan layout step 2: first thumb key thumbfan_near and shared pivot origin](./assets/thumbfan_2.png)
+
+</div>
+
+**Step 2**: The first column (`near`) has no `splay`, so Ergogen places `thumbfan_near` upright at `[68.746, -10.182, 0°]`. With `spread: 0` inherited across the zone, the unrotated column anchor stays here for the next columns, which puts their `origin: [0, -65]` pivot directly below at `[68.746, -75.182]` (green ring).
+
+</TabItem>
+<TabItem value="3" label="3">
+<div style={{textAlign: 'center'}}>
+
+![Thumbfan layout step 3: second column thumbfan_home splayed minus 20 degrees around the shared pivot](./assets/thumbfan_3.png)
+
+</div>
+
+**Step 3**: Moving to `home`, `spread: 0` leaves the unrotated column anchor at `[68.746, -10.182]`, and `splay: -20` swings it `20°` clockwise around `[68.746, -75.182]`. That places `thumbfan_home` at `[90.977, -14.102, -20°]`, still `65` mm from the pivot and `22.574` mm from `thumbfan_near`.
+
+</TabItem>
+<TabItem value="4" label="4">
+<div style={{textAlign: 'center'}}>
+
+![Thumbfan layout step 4: third column thumbfan_far with cumulative minus 40 degree splay around the same pivot](./assets/thumbfan_4.png)
+
+</div>
+
+**Step 4**: For `far`, `spread: 0` again starts from `[68.746, -10.182]`, so its `origin: [0, -65]` lands on the exact same pivot `[68.746, -75.182]` even after `home`'s rotation is applied. Applying `splay: -20` cumulatively turns `far` another `20°` clockwise to `[110.527, -25.389, -40°]`, completing an `18`-key layout (15 matrix keys plus `thumbfan_near` at `0°`, `thumbfan_home` at `-20°`, and `thumbfan_far` at `-40°`).
 
 </TabItem>
 </Tabs>
-
-<hr/>
-
-
-
-
 
 ### Examples
 
@@ -963,20 +997,55 @@ arst neio
 <details><summary>Column arcs</summary>
 <p>
 
-arst neio
+To arrange columns along a true circular arc rather than hinging each column around its own corner, set `spread: 0` and a zone-level `origin: [0, -radius]`, then apply the same `splay` to each subsequent column.
+Because `spread: 0` keeps every column's unrotated anchor at the first key's center, each column's `origin` maps to the exact same world pivot, so every key stays `radius` mm from that point with equal center-to-center chord spacing.
+
+The complete `matrix` + `thumbfan` config below reuses the finished walkthrough from [Layout](#layout).
+Running it puts `thumbfan_near` at `[68.746, -10.182, 0°]`, `thumbfan_home` at `[90.977, -14.102, -20°]`, and `thumbfan_far` at `[110.527, -25.389, -40°]`, all `65` mm from the shared pivot at `[68.746, -75.182]` (`22.574` mm between neighboring centers).
+Setting both `splay` values to `0` gives all three thumb keys the same `0°` heading and collapses them onto `[68.746, -10.182, 0°]`, confirming that the spacing comes purely from pivoting `splay` around `origin`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      # we skew left a bit by default
+      anchor.rotate: 5
+      columns:
+        pinky:
+        ring.key:
+          # inter-column splay resets subsequent columns to "upright"
+          splay: -5
+          stagger: 12
+          # hinge at the bottom left corner of the key
+          origin: [-u/2, -u/2]
+        middle.key.stagger: 5
+        index.key.stagger: -6
+        inner.key.stagger: -2
+      rows:
+        bottom:
+        home:
+        top:
+    thumbfan:
+      anchor:
+        ref: matrix_inner_bottom
+        shift: [-7, -20]
+      key:
+        spread: 0
+        origin: [0, -65]
+      columns:
+        near:
+        home.key.splay: -20
+        far.key.splay: -20
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Column arc thumbfan showing three thumb keys spaced along a 65 mm radius around one shared pivot](./assets/thumbfan_4.png)
 
 </div>
 </TabItem>
