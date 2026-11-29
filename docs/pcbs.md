@@ -35,7 +35,7 @@ pcbs:
         params: <param object for the footprint>
       ...
     references: <boolean, whether to show component references on the pcb> # default = false
-    template: <string> # name of the PCB template to use, default = kicad5
+    template: <string> # built-in kicad5 (default), kicad8, or a custom template
     params: <anything, pcb-level custom parameters passed to the template>
   ...
 ```
@@ -53,7 +53,7 @@ Then comes the meat of the pcb declaration: placing footprints.
 The `where`/`asym`/`adjust` keys work the same way they do for [Outlines](./outlines.md#common-attributes), only now the points they produce place the footprint selected by `what`.
 Just like in outlines, `asym` defaults to `source`, so filtering by a single source name (or an anchor pointing at it) only places that half unless you set `asym: both` or `asym: clone`.
 Broad filters (like `where: true`, a regex such as `/key/`, or a shared tag) can still hit both halves under the default `asym: source`, because mirrored points already live in the points table under `mirror_<name>` with copied tags.
-For a list of built-in footprints available, please check the contents of [this folder](https://github.com/ergogen/ergogen/tree/master/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
+To see the built-in footprints, check [this folder](https://github.com/ceoloide/ergogen/tree/568d7ae684ca914f8d200dd773b7fc26373a546e/src/footprints). Each file's basename is the name we pass to `what`.
 As for what parameters the chosen footprint can take, please refer to the footprint file's top comment (or the `params` section within the module exports).
 
 Footprint parameters can be simple values like booleans/numbers/strings, aggregate values like arrays/objects, or custom Ergogen-specific values like "net" or "anchor".
@@ -179,7 +179,7 @@ Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-p
 
 ## Footprints
 
-Ergogen provides a set of default, built-in footprints for the most common use-cases (again, found and documented in [this folder](https://github.com/ergogen/ergogen/tree/master/src/footprints)), designers might want to (or need to) extend this set with custom footprints.
+Ergogen ships built-in footprints for common parts (documented in [this folder](https://github.com/ceoloide/ergogen/tree/568d7ae684ca914f8d200dd773b7fc26373a546e/src/footprints)), though designers often need custom ones too.
 And while they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), they do need to provide an "Ergogen-ized" version of the raw KiCAD footprint file.
 <!-- Note auto-parse option here once it's available -->
 
@@ -288,35 +288,141 @@ All four of these are used in the form `[i/e][s/a]xy(x, y)` - so, a function cal
 
 ## Templates
 
-Besides footprints, Ergogen also provides a set of default, built-in templates for different KiCAD versions (found in [this folder](https://github.com/ergogen/ergogen/tree/master/src/templates)). But, again, designers might want a custom template. And, again, they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), only supply a `.js` file that looks something like the following:
+Ergogen ships two built-in PCB templates in [this folder](https://github.com/ceoloide/ergogen/tree/568d7ae684ca914f8d200dd773b7fc26373a546e/src/templates) to wrap converted outlines and footprints into a complete `.kicad_pcb` file:
+
+- **`kicad5`** (default): used whenever you omit `template`. It emits a KiCad 5 header (`version 20171130`), `(page A3)`, and a `Default` `net_class` block listing every net.
+- **`kicad8`**: enabled with `template: kicad8`. It writes a KiCad 8 header (`version 20240108`, `(generator "ergogen")`, and `(paper "A3")`), quotes names in the `layers` table, uses `(stroke (width 0.15) (type default))` and three-point `gr_arc` segments on outlines, and drops the legacy `net_class` block.
+
+Set `template: kicad8` on a PCB entry to target KiCad 8:
+
+```yaml
+points:
+  zones:
+    key:
+outlines:
+  board:
+    - what: rectangle
+      where: true
+      size: [24, 24]
+      fillet: 1
+pcbs:
+  main:
+    template: kicad8
+    outlines:
+      edge:
+        outline: board
+    footprints:
+      switch:
+        what: mx
+        params:
+          from: ROW
+          to: COL
+```
+
+Ergogen writes `pcbs/main.kicad_pcb` with `(version 20240108)`, nets `0` (`""`), `1` (`"ROW"`), and `2` (`"COL"`), the `S1` switch footprint, and four `gr_line` plus four three-point `gr_arc` segments on `Edge.Cuts` around the filleted 24 × 24 mm border.
+
+When you want custom board headers, layer setups, or another output format altogether, add a `.js` file under a bundle's `templates/` folder (see [bundles](./formats.md#bundles)). A template module can `require('makerjs')` and `require('package.json')` (for Ergogen's version), and exports two functions: `convert_outline` and `body`.
+
+Ergogen runs `convert_outline(model, layer)` once for each entry in `pcbs.<pcb_name>.outlines`, passing that outline's MakerJS `model` and target `layer` (defaulting to `'Edge.Cuts'`). Return the graphics text for that layer, flipping Y to `-y` for KiCad's downward-positive Y axis.
+
+Next, Ergogen calls `body(parts)` to assemble the file. The `parts` object contains:
+
+- `name`: the `<pcb_name>` from your config.
+- `version`: `meta.version` from the [`meta` block](./metadata.md), defaulting to `'v1.0.0'`.
+- `author`: `meta.author` from the [`meta` block](./metadata.md), defaulting to `'Unknown'`.
+- `nets`: an array of net objects starting with net `0` (`""`), followed by each unique net referenced by footprints. Each entry has `name`, `index`, and `str` (formatted as `(net ${index} "${name}")`, which `toString()` also returns so `parts.nets.join('\n')` works directly).
+- `footprints`: an array of footprint strings returned by each footprint's `body` (see [Footprints](#footprints)).
+- `outlines`: an object mapping each outline entry name (or `'0'`, `'1'`, and so on for array entries) to the text returned by `convert_outline`.
+- `custom`: whatever value you pass under `pcbs.<pcb_name>.params`, or `undefined` when omitted.
+
+Place `config.yaml` and `templates/mini_pcb.js` in a folder such as `mini_board/` for a minimal KiCad 8 template that handles straight outline segments and reads `parts.nets` and `parts.custom`:
+
+```yaml
+# mini_board/config.yaml
+points:
+  zones:
+    key:
+outlines:
+  board:
+    - what: rectangle
+      where: true
+      size: [20, 20]
+pcbs:
+  demo:
+    template: mini_pcb
+    params:
+      note: prototype
+    outlines:
+      edge:
+        outline: board
+    footprints:
+      diode:
+        what: diode
+        where: key
+        params:
+          from: ROW
+          to: COL
+```
 
 ```js
+// mini_board/templates/mini_pcb.js
+const m = require('makerjs')
+
 module.exports = {
-  // convert MakerJS shapes into KiCAD shapes
+  // Straight-line converter only; built-in templates also convert arcs and circles.
   convert_outline: (model, layer) => {
-    // ...
+    const lines = []
+    const xy = (pt, offset) => {
+      const [x, y] = m.point.add(pt, offset)
+      return `${x} ${-y}`
+    }
+    m.model.walk(model, {
+      onPath: ({ pathContext: p, offset }) => {
+        if (p.type !== 'line') return
+        lines.push(`  (gr_line (start ${xy(p.origin, offset)}) (end ${xy(p.end, offset)}) (layer "${layer}") (stroke (width 0.15) (type default)))`)
+      }
+    })
+    return lines.join('\n')
   },
-  // create the final KiCAD PCB from the precomputed parts
   body: parts => {
-    // ...
+    const nets = parts.nets.map(net => `  ${net.str}`).join('\n')
+    const named = parts.nets.filter(net => net.index > 0).map(net => net.name).join(', ')
+    const edges = Object.values(parts.outlines).join('\n')
+    const note = (parts.custom && parts.custom.note) || ''
+    return `(kicad_pcb
+  (version 20240108)
+  (generator "ergogen")
+  (general (thickness 1.6))
+  (paper "A4")
+  (title_block
+    (title "${parts.name}")
+    (rev "${parts.version}")
+    (company "${parts.author}")
+    (comment 1 "${note}")
+    (comment 2 "Nets: ${named}")
+  )
+  (layers
+    (0 "F.Cu" signal)
+    (31 "B.Cu" signal)
+    (34 "B.Paste" user)
+    (35 "F.Paste" user)
+    (36 "B.SilkS" user "B.Silkscreen")
+    (37 "F.SilkS" user "F.Silkscreen")
+    (38 "B.Mask" user)
+    (39 "F.Mask" user)
+    (44 "Edge.Cuts" user)
+  )
+${nets}
+${parts.footprints.join('\n')}
+${edges}
+)
+`
   }
 }
 ```
 
-This stuff is really technical, but if you're this deep, you probably (need to) know that Ergogen relies on MakerJS for its 2D geometry. It's the template's job to convert these shapes to a format that KiCAD can understand for the Edge.Cuts (or any other silkscreen markings). It's also the template's job to take these converted shapes, along with the already prepared footprints, nets and other metadata, and combine them into a single text representation that is KiCAD's `.kicad_pcb` file. Or something else, if you're targeting another format...
-
-`convert_outline` gets the shape in MakerJS format as `model` plus the `layer` onto which this shape needs to print, and returns a text representation of the shape in the PCB's language.
-
-`body` creates the final PCB using the `parts` object that contains the following:
-
-- `name`: the name of the PCB, based on the config,
-- `version`: the version of the PCB, based on the [`meta` block](./metadata.md),
-- `author`: the author of the PCB, based on the [`meta` block](./metadata.md),
-- `nets`: an object containing all nets present in the PCB, formatted as `{name: index, ...}`,
-- `footprints`: an array of all precomputed footprints, already in their final text form (see [Footprints](#footprints) above),
-- `outlines`: an object of all precomputed shapes from `convert_outlines`, formatted as `{name: text, ...}`,
-- `custom`: any other custom user-supplied parameters from `pcbs.<pcb_name>.params`.
+Run Ergogen on the folder with `ergogen mini_board -o output` (or `node "$ENGINE/src/cli.js" mini_board -o output` from a local checkout). Opening `output/pcbs/demo.kicad_pcb` in KiCad shows diode `D1` centered inside the 20 × 20 mm `Edge.Cuts` square, pads assigned to nets `ROW` and `COL`, and title block comments `(comment 1 "prototype")` and `(comment 2 "Nets: ROW, COL")`.
 
 :::tip
-As with footprints, your best bet is looking at [existing PCB templates](https://github.com/ergogen/ergogen/tree/master/src/templates) when creating your own. There you will see how a conversion from MakerJS happens, and how the final PCB is laid out (both of which you can then modify according to the new format you're targeting).
+Starting from the [built-in PCB templates](https://github.com/ceoloide/ergogen/tree/568d7ae684ca914f8d200dd773b7fc26373a546e/src/templates) saves boilerplate when writing your own. They include full `convert_outline` handlers for MakerJS lines, arcs, and circles along with standard KiCad layer and plot settings.
 :::
