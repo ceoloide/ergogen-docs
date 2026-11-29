@@ -300,140 +300,196 @@ So, for example, writing `[something, other]` would mean that all points are ret
 
 ### Examples
 
+All five examples below share one six-key layout: a 2 × 2 `matrix` zone using object-form `tags` (so row overrides inherit `alpha: true` cleanly) and a two-key `thumb` zone using array-form `tags`, plus a custom `switch` metadata field (`mx` vs. `choc`).
+To test any example below, copy this `points` block once, append the example's `outlines` block, and run Ergogen with `-d`. Each outline places a circle of radius `2` mm on every matched key so you can verify the circle centers against `points/points.yaml`.
+
+```yaml
+points:
+  zones:
+    matrix:
+      key:
+        tags:
+          alpha: true
+        switch: mx
+      columns:
+        pinky:
+          rows.bottom.tags.mod: true
+        index:
+          rows.home.tags.homing: true
+      rows:
+        bottom:
+        home:
+    thumb:
+      anchor.shift: [19, -22]
+      key:
+        tags: [thumb]
+        switch: choc
+      columns:
+        inner:
+        outer:
+          key.tags: [thumb, mod]
+```
+
+Running this layout produces six keys in `points/points.yaml`:
+
+| Point | Center | `tags` | `switch` |
+| --- | --- | --- | --- |
+| `matrix_pinky_bottom` | `[0, 0]` | `{ alpha: true, mod: true }` | `mx` |
+| `matrix_pinky_home` | `[0, 19]` | `{ alpha: true }` | `mx` |
+| `matrix_index_bottom` | `[19, 0]` | `{ alpha: true }` | `mx` |
+| `matrix_index_home` | `[19, 19]` | `{ alpha: true, homing: true }` | `mx` |
+| `thumb_inner` | `[19, -22]` | `[thumb]` | `choc` |
+| `thumb_outer` | `[38, -22]` | `[thumb, mod]` | `choc` |
+
 <details><summary>Tags</summary>
 <p>
 
-<Tabs>
-<TabItem value="config" label="Config" default>
+Append these outlines to the shared `points` block to select subsets by exact tag name.
+Ergogen checks object tag keys (`matrix`) and array tag entries (`thumb`) the same way, so one tag filter can span both zones:
 
 ```yaml
-
+outlines:
+  alpha_keys:
+    - what: circle
+      where: alpha
+      radius: 2
+  thumb_keys:
+    - what: circle
+      where: thumb
+      radius: 2
+  mod_keys:
+    - what: circle
+      where: mod
+      radius: 2
 ```
 
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
-
-<!-- ![name](./assets/file.png) -->
-
-</div>
-</TabItem>
-</Tabs>
+- `alpha` (`alpha_keys`): `matrix_pinky_bottom`, `matrix_pinky_home`, `matrix_index_bottom`, `matrix_index_home`
+- `thumb` (`thumb_keys`): `thumb_inner`, `thumb_outer`
+- `mod` (`mod_keys`): `matrix_pinky_bottom`, `thumb_outer` (matches the object key `mod: true` on `matrix` and the array entry `mod` on `thumb`)
 
 </p>
 </details>
-
-
-
 
 <details><summary>Regexes</summary>
 <p>
 
-<Tabs>
-<TabItem value="config" label="Config" default>
+Use `/pattern/flags` in `where` to match patterns across both `meta.name` and `meta.tags`.
+Adding this `outlines` block to the shared `points` layout tests a zone prefix, a case-insensitive suffix, and a tag alternation:
 
 ```yaml
-
+outlines:
+  matrix_keys:
+    - what: circle
+      where: /^matrix_/
+      radius: 2
+  home_row:
+    - what: circle
+      where: /_HOME$/i
+      radius: 2
+  special_tags:
+    - what: circle
+      where: /mod|homing/
+      radius: 2
 ```
 
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
-
-<!-- ![name](./assets/file.png) -->
-
-</div>
-</TabItem>
-</Tabs>
+- `/^matrix_/` (`matrix_keys`): `matrix_pinky_bottom`, `matrix_pinky_home`, `matrix_index_bottom`, `matrix_index_home`
+- `/_HOME$/i` (`home_row`): `matrix_pinky_home`, `matrix_index_home` (case-insensitive `/i` flag)
+- `/mod|homing/` (`special_tags`): `matrix_pinky_bottom`, `matrix_index_home`, `thumb_outer`
 
 </p>
 </details>
-
-
-
 
 <details><summary>Negation</summary>
 <p>
 
-<Tabs>
-<TabItem value="config" label="Config" default>
+Prefix an exact name, tag, or regex with `-` to exclude matches.
+With these outlines appended to the shared `points` block, Ergogen keeps a point only when none of its searched fields (`meta.name` or `meta.tags`) match:
 
 ```yaml
-
+outlines:
+  except_bottom_pinky:
+    - what: circle
+      where: -matrix_pinky_bottom
+      radius: 2
+  non_mods:
+    - what: circle
+      where: -mod
+      radius: 2
+  non_pinky:
+    - what: circle
+      where: -/pinky/
+      radius: 2
 ```
 
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
-
-<!-- ![name](./assets/file.png) -->
-
-</div>
-</TabItem>
-</Tabs>
+- `-matrix_pinky_bottom` (`except_bottom_pinky`): `matrix_pinky_home`, `matrix_index_bottom`, `matrix_index_home`, `thumb_inner`, `thumb_outer`
+- `-mod` (`non_mods`): `matrix_pinky_home`, `matrix_index_bottom`, `matrix_index_home`, `thumb_inner`
+- `-/pinky/` (`non_pinky`): `matrix_index_bottom`, `matrix_index_home`, `thumb_inner`, `thumb_outer`
 
 </p>
 </details>
-
-
-
 
 <details><summary>Full filters</summary>
 <p>
 
-<Tabs>
-<TabItem value="config" label="Config" default>
+Write `<fields> ~ <value>` to target explicit `meta.*` attributes instead of the default `meta.name,meta.tags`.
+Pairing this `outlines` block with the shared `points` layout queries our custom `meta.switch` field, restricts a regex to `meta.tags`, and searches two comma-separated fields at once (with no spaces around the comma):
 
 ```yaml
-
+outlines:
+  choc_switches:
+    - what: circle
+      where: meta.switch ~ choc
+      radius: 2
+  mx_switches:
+    - what: circle
+      where: meta.switch ~ -choc
+      radius: 2
+  homing_tag_only:
+    - what: circle
+      where: meta.tags ~ /hom/
+      radius: 2
+  choc_or_homing:
+    - what: circle
+      where: meta.switch,meta.tags ~ /choc|homing/
+      radius: 2
 ```
 
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
-
-<!-- ![name](./assets/file.png) -->
-
-</div>
-</TabItem>
-</Tabs>
+- `meta.switch ~ choc` (`choc_switches`): `thumb_inner`, `thumb_outer` (queries the custom `switch` field)
+- `meta.switch ~ -choc` (`mx_switches`): `matrix_pinky_bottom`, `matrix_pinky_home`, `matrix_index_bottom`, `matrix_index_home` (negation goes right after `~`)
+- `meta.tags ~ /hom/` (`homing_tag_only`): `matrix_index_home` (skips `matrix_pinky_home`, whose name contains `hom` but whose `tags` do not)
+- `meta.switch,meta.tags ~ /choc|homing/` (`choc_or_homing`): `matrix_index_home`, `thumb_inner`, `thumb_outer`
 
 </p>
 </details>
-
-
-
 
 <details><summary>Combination</summary>
 <p>
 
-<Tabs>
-<TabItem value="config" label="Config" default>
+Nest filter strings in arrays to combine conditions: odd levels (starting at the top level) act as OR, and even levels act as AND.
+Append these outlines to the shared `points` block to compare OR against AND on `alpha` and `mod`, then nest an OR inside an AND:
 
 ```yaml
-
+outlines:
+  alpha_or_mod:
+    - what: circle
+      where: [alpha, mod]
+      radius: 2
+  alpha_and_mod:
+    - what: circle
+      where: [[alpha, mod]]
+      radius: 2
+  alpha_special:
+    - what: circle
+      where: [[[homing, mod], alpha]]
+      radius: 2
 ```
 
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
-
-<!-- ![name](./assets/file.png) -->
-
-</div>
-</TabItem>
-</Tabs>
+- `[alpha, mod]` (`alpha_or_mod`, OR): `matrix_pinky_bottom`, `matrix_pinky_home`, `matrix_index_bottom`, `matrix_index_home`, `thumb_outer` (includes keys matching only `alpha` or only `mod`)
+- `[[alpha, mod]]` (`alpha_and_mod`, AND): `matrix_pinky_bottom` (keeps only the key matching both `alpha` and `mod`)
+- `[[[homing, mod], alpha]]` (`alpha_special`, `(homing OR mod) AND alpha`): `matrix_pinky_bottom`, `matrix_index_home` (drops `thumb_outer`, which has `mod` but not `alpha`)
 
 </p>
 </details>
-
-<br />
-
-
-
-
-
-
 
 ## Parts
 
