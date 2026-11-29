@@ -431,25 +431,49 @@ If `true`, the corresponding binding rectangles are added to each relevant side 
   This field makes it possible to place shapes not only **at** certain filtered points, but also **below** or **next to** those points.
   :::
 
-- **`scale`**: an optional multiplier by which to scale the resulting shape.
-  The default is `1` for no scaling.
+- **`scale`**: scales the accumulated outline around `[0, 0]` by this multiplier (default `1`, no scaling).
 
-- **`expand`**: a number in mm's by which to expand (or shrink, if the number is negative) the current outline.
-  Differs from `scale`ing because it draws and external (or internal) "outline" for the starting shape, thereby usually changing the shape itself, too, not just its size.
-  For more info, see the relevant [Maker.JS docs](https://maker.js.org/docs/advanced-drawing/#Expanding%20paths).
+- **`expand`**: offsets the accumulated outline outward in millimeters, or shrinks it when negative (default `0`).
+  Unlike `scale`, offsetting traces a parallel external or internal path rather than resizing coordinates around the origin (see the [Maker.JS docs](https://maker.js.org/docs/advanced-drawing/#Expanding%20paths)).
 
-- **`joints`**: a companion to `expand`, specifying which type of treatment to apply to the joints during expansion/shrinking.
+- **`joints`**: sets how `expand` treats corners:
 
-  - `0` or `round` means the corners will be rounded (thereby having **zero** joints);
-  - `1` or `pointy` means the corners will stay (thereby still having **one** joint); and
-  - `2` or `beveled` means the corners will get beveled (thereby having **two** joints).
+  - `0` or `round` (default) rounds corners (**zero** joints);
+  - `1` or `pointy` keeps sharp corners (**one** joint); and
+  - `2` or `beveled` bevels corners (**two** joints).
 
-- **`fillet`**: this number (if greater than the default zero) triggers a filleting operation on the (almost-)completed part and rounds its corners with the given radius.
-  If the radius is larger than either of the corner's neighboring line segments, that corner is skipped.
+- **`fillet`**: rounds corners on the accumulated outline using this radius (default `0`).
+  Any corner whose neighboring line segments are shorter than the radius is skipped.
 
   :::tip
-  Once a corner is filleted, it won't be filleted again, so it's safe to apply a `fillet` with increasingly smaller radii to catch every sharp corner if desired.
+  Once a corner is filleted, it won't be filleted again, so you can apply `fillet` with progressively smaller radii in later steps to catch tighter corners.
   :::
+
+For each part, Ergogen places the shape at every matched `where` point (applying `adjust` and `bound`) and combines those shapes with the previous geometry using `operation`.
+Only then does it apply `scale`, `expand`, and `fillet` (in that order) to the entire accumulated outline, not just the current part.
+
+Here is what happens when `scale: 2` sits on the second of two 10 mm squares centered at `x = 0` and `x = 20`:
+
+```yaml
+points:
+  zones:
+    left: {}
+    right:
+      anchor:
+        shift: [20, 0]
+outlines:
+  scaled_pair:
+    - what: rectangle
+      where: left
+      size: 10
+    - what: rectangle
+      where: right
+      size: 10
+      scale: 2
+```
+
+Because `scale: 2` runs after both squares are combined, it doubles the entire outline around `[0, 0]`: both `left` and `right` become 20 mm wide, and `right` moves from `x = 20` to `x = 40` (centers 40 mm apart).
+To scale, expand, or fillet a single part on its own, build it as a separate outline first and reuse it with `what: outline`.
 
 
 
