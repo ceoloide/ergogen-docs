@@ -947,24 +947,29 @@ points.zones.thumbfan:
 <details><summary>Choc spacing</summary>
 <p>
 
-arst neio
-
-<Tabs>
-<TabItem value="config" label="Config" default>
+Ergogen defaults to `19` mm square MX spacing (`u`), while Kailh Choc switches sit closer together at `18` mm across and `17` mm up.
+Instead of typing those dimensions everywhere, we can reuse the built-in [`cx` and `cy`](./units.md) units in a zone's `key` block so every column and row in `matrix` inherits them:
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key:
+        spread: cx
+        padding: cy
+      columns:
+        pinky:
+        ring:
+        middle:
+      rows:
+        bottom:
+        home:
+        top:
 ```
 
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
-
-<!-- ![name](./assets/file.png) -->
-
-</div>
-</TabItem>
-</Tabs>
+Running this upright variant puts `matrix_pinky_bottom` at `[0, 0, 0°]`, `matrix_ring_bottom` `18` mm across at `[18, 0, 0°]`, and `matrix_pinky_home` `17` mm up at `[0, 17, 0°]` (continuing to `matrix_middle_top` at `[36, 34, 0°]`).
+To apply Choc pitch across every zone at once, move `spread` and `padding` up to `points.key` or override `$default_spread: cx` and `$default_padding: cy` under [`units`](./units.md).
+`width` and `height` still default to `u - 1` (`18` mm), so override those too (or `$default_width` and `$default_height` under `units`) if you want debug `demo` previews or extended `hull` outlines to match Choc keycap sizes.
 
 </p>
 </details>
@@ -972,24 +977,27 @@ arst neio
 <details><summary>Row overrides</summary>
 <p>
 
-arst neio
-
-<Tabs>
-<TabItem value="config" label="Config" default>
+Columns inherit the zone's `rows` block by default, and any column can customize its own `rows` to drop an inherited row with `$unset` or append an extra one.
+Because `rows.<row_name>` is already a key-level block (no `.key` wrapper), `$unset` goes right on the row entry, as on `pinky` below:
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        pinky.rows.top: $unset
+        ring:
+        middle.rows.num:
+      rows:
+        bottom:
+        home:
+        top:
 ```
 
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
-
-<!-- ![name](./assets/file.png) -->
-
-</div>
-</TabItem>
-</Tabs>
+In `points/points.yaml`, `matrix_pinky_top` is absent (leaving `matrix_pinky_bottom` at `[0, 0, 0°]` and `matrix_pinky_home` at `[0, 19, 0°]`), while `matrix_ring_top` stays present at `[19, 38, 0°]`.
+`middle` keeps all three inherited rows and appends `matrix_middle_num` above `top` at `[38, 57, 0°]`.
+Write `$unset` rather than leaving the row empty or `null`, since empty row entries stay active and inherit zone defaults (the same way `middle.rows.num:` adds a new row).
+If you unset the first row (`bottom`) instead of `top`, Ergogen starts the column at `home`, so add a vertical `shift` on `home` (or `stagger` if it's the last column) to keep it aligned with neighboring home keys.
 
 </p>
 </details>
