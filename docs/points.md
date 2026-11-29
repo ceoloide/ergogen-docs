@@ -460,16 +460,18 @@ Keys can contain any metadata as attributes (which may become useful later down 
 These are the following:
 
 - **`stagger`**:
-  Column staggering means an extra vertical shift to the starting point of a whole column compared to the previous one (initially `0`, cumulative afterwards).
+  `stagger` shifts a column's starting point vertically relative to the previous column, cumulatively across the zone (so it applies even on the first column if you set it there).
+  Ergogen reads `stagger` (along with `spread`, `splay`, and `origin`) from the incoming column's **first key**, usually set in that column's `key` block or on its first row.
   Its default value is `0` (also overrideable with the `$default_stagger` internal variable).
 
 - **`spread`**:
-  Once a column has been laid out, `spread` (the horizontal space between this column and the next) is applied before the layout of the next column begins.
+  `spread` sets the horizontal step from the previous column to the incoming column, read from the incoming column's first key before that column's layout begins.
+  Because Ergogen skips `spread` on a zone's first column, changing `spread` on the second column widens the gap before it while the first column stays put.
   Its default value is `u` (also overrideable with the `$default_spread` internal variable).
 
-- **`splay`**:
-  As a kind of companion to `spread`, `splay` applies a rotation (around an optional **`origin`**) to the starting point of a new column.
-  Its default value is `0` (also overrideable with the `$default_splay` internal variable), and it rotates around the default origin of `[0, 0]` (meaning the center of where the first key in the column would go).
+- **`splay`** / **`origin`**:
+  `splay` applies a cumulative rotation to the incoming column's starting point (and every column after it), also read from the incoming column's first key.
+  Its default value is `0` (also overrideable with the `$default_splay` internal variable), pivoting around **`origin`** (default `[0, 0]`, the center where that column's first key sits before splay).
 
 - **`padding`**:
   Once a point within a column is determined, `padding` represents the vertical gap between it and the next row.
@@ -536,7 +538,7 @@ Basic **templating** is supported to make reusing existing key-level attributes 
 Anything within double curly braces (`{{` and `}}`) inside a string is interpreted as a reference to, and is replaced by the key-level attribute of the same name.
 This is how `{{col.name}}_{{row}}` automatically expands to something like `pinky_home` in the case of `colrow`, or how `{{zone.name}}_{{colrow}}` expands to something like `keywell_pinky_home` in the case of `name`.
 
-For example, a simple one point config (**1**) creates the following internal representation with all key-level attributes filled out (**2**) &ndash; and of course, specifying custom key-level attributes in a config (**3**) reflects in the metadata as well (**4**):
+For example, a simple one-point config (**1**) produces the full point entry written to `points/points.yaml` under `-d` (shown as JSON in **2**), and specifying custom key-level attributes (**3**) carries straight through into the metadata as well (**4**):
 
 <Tabs>
 <TabItem value="config1" label="Simple Config (1)" default>
@@ -549,37 +551,46 @@ points.zones.matrix:
 <TabItem value="metadata2" label="Simple Metadata (2)">
 
 ```json
-"matrix": {
-  "x": 0,
-  "y": 0,
-  "r": 0,
-  "meta": {
-    "stagger": 0,
-    "spread": 19,
-    "splay": 0,
-    "origin": [0, 0],
-    "orient": 0,
-    "shift": [0, 0],
-    "rotate": 0,
-    "adjust": {},
-    "width": 18,
-    "height": 18,
-    "padding": 19,
-    "autobind": 10,
-    "skip": false,
-    "asym": "both",
-    "colrow": "default_default",
-    "name": "matrix",
-    "zone": {
-      "name": "matrix"
-    },
-    "col": {
-      "rows": {},
-      "key": {},
-      "name": "default"
-    },
-    "row": "default",
-    "bind": [0, 0, 0, 0]
+{
+  "matrix": {
+    "x": 0,
+    "y": 0,
+    "r": 0,
+    "meta": {
+      "stagger": 0,
+      "spread": 19,
+      "splay": 0,
+      "origin": [0, 0],
+      "orient": 0,
+      "shift": [0, 0],
+      "rotate": 0,
+      "adjust": {},
+      "width": 18,
+      "height": 18,
+      "padding": 19,
+      "autobind": 10,
+      "skip": false,
+      "asym": "both",
+      "colrow": "default_default",
+      "name": "matrix",
+      "zone": {
+        "columns": {
+          "default": {
+            "rows": {},
+            "key": {},
+            "name": "default"
+          }
+        },
+        "name": "matrix"
+      },
+      "col": {
+        "rows": {},
+        "key": {},
+        "name": "default"
+      },
+      "row": "default",
+      "bind": [0, 0, 0, 0]
+    }
   }
 }
 ```
@@ -597,47 +608,56 @@ points.zones.matrix.key:
 <TabItem value="metadata4" label="Custom Metadata (4)">
 
 ```json
-"matrix": {
-  "x": 0,
-  "y": 0,
-  "r": 0,
-  "meta": {
-    "stagger": 0,
-    "spread": 19,
-    "splay": 0,
-    "origin": [0, 0],
-    "orient": 0,
-    "shift": [0, 0],
-    "rotate": 0,
-    "adjust": {},
-    "width": 18,
-    "height": 18,
-    "padding": 19,
-    "autobind": 10,
-    "skip": false,
-    "asym": "both",
-    "colrow": "default_default",
-    "name": "matrix",
-    // highlight-start
-    "foo": "bar",
-    "answer": 42,
-    // highlight-end
-    "zone": {
+{
+  "matrix": {
+    "x": 0,
+    "y": 0,
+    "r": 0,
+    "meta": {
+      "stagger": 0,
+      "spread": 19,
+      "splay": 0,
+      "origin": [0, 0],
+      "orient": 0,
+      "shift": [0, 0],
+      "rotate": 0,
+      "adjust": {},
+      "width": 18,
+      "height": 18,
+      "padding": 19,
+      "autobind": 10,
+      "skip": false,
+      "asym": "both",
+      "colrow": "default_default",
+      "name": "matrix",
       // highlight-start
-      "key": {
-        "foo": "bar",
-        "answer": 42
-      },
+      "foo": "bar",
+      "answer": 42,
       // highlight-end
-      "name": "matrix"
-    },
-    "col": {
-      "rows": {},
-      "key": {},
-      "name": "default"
-    },
-    "row": "default",
-    "bind": [0, 0, 0, 0],
+      "zone": {
+        // highlight-start
+        "key": {
+          "foo": "bar",
+          "answer": 42
+        },
+        // highlight-end
+        "columns": {
+          "default": {
+            "rows": {},
+            "key": {},
+            "name": "default"
+          }
+        },
+        "name": "matrix"
+      },
+      "col": {
+        "rows": {},
+        "key": {},
+        "name": "default"
+      },
+      "row": "default",
+      "bind": [0, 0, 0, 0]
+    }
   }
 }
 ```
@@ -737,7 +757,7 @@ They're *not* the squares themselves, as we don't always necessarily want to put
 
 </div>
 
-**Step 6**: Once the current column is done, we move on to the next column by applying `spread` (to move horizontally) and `stagger` (to move vertically).
+**Step 6**: Once the current column is done, we move to the next column using the first key of `ring`: its `spread` (default `1u` = `19`) steps horizontally and its `stagger` (`12`) steps vertically along the column's current angle.
 Note that the column anchor is still "skewed" at the original 5° rotation.
 
 </TabItem>
@@ -748,11 +768,9 @@ Note that the column anchor is still "skewed" at the original 5° rotation.
 
 </div>
 
-**Step 7**: After `spread`ing and `stagger`ing, inter-column `splay` is applied &ndash; again, cumulatively.
-By default, `splay`ing happens "around" the point itself, so it doesn't affect its x/y position, only its rotation.
-But we can change this with an optional `origin` to rotate around.
-In this case, it's used so that the column hinges around the first key's bottom left corner (so that the rotation doesn't accidentally make that exact corner overlap the first column, as it would during sufficient rotation around the key's center).
-Note that this `splay` takes us back to 0° (upright) rotation.
+**Step 7**: After `spread` and `stagger`, Ergogen applies the incoming column's `splay` (`-5°`) cumulatively around its `origin` (`[-u/2, -u/2]`, the bottom-left corner of the `1u` key footprint).
+By default, `origin` is `[0, 0]`, so `splay` rotates the column anchor in place without changing its x/y position.
+Hinging at the bottom-left corner instead keeps that corner from swinging into the pinky column during the clockwise turn, nudging the ring anchor slightly right and down to `[18.746, 12.818, 0°]` and bringing this column (and the ones after it) back to an upright `0°` heading.
 
 </TabItem>
 <TabItem value="8" label="8">
@@ -793,7 +811,7 @@ We create the new column anchor by `spread`ing/`stagger`ing/`splay`ing the old o
 
 </div>
 
-**Step 11**: Once more for the inner column, and we're done with this zone.
+**Step 11**: Once more for the `inner` column (`stagger: -2`), and we're done with this zone. That gives 15 keys in all, from `matrix_pinky_bottom` (`[0, 0, 5°]`) across the upright `ring`, `middle`, `index`, and `inner` columns (`[75.746, 9.818, 0°]` at `matrix_inner_bottom`).
 
 </TabItem>
 </Tabs>
