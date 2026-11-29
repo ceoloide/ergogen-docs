@@ -93,18 +93,63 @@ cases:
 <details><summary>Unibody Case</summary>
 <p>
 
+This tray follows the five-column matrix and leaves room for the PCB. The `_cavity` outline joins the 18 mm key tiles. Expanding its perimeter by 3 mm gives the outer wall outline, `_shell`.
+
+Extrude `_shell` to 6 mm for the body. For the cutter, extrude `_cavity` to 4 mm and raise it by 2 mm. Subtracting the cutter leaves a 2 mm floor under the cavity. Open `cases/unibody.jscad` in a JSCAD v1-compatible viewer. The **Visualization** tab shows the section at `Y = 28` mm. Add `-d` when running Ergogen to export the private body and cutter separately.
+
+The outline and cutter are both named `_cavity`. The shorthand `"-_cavity"` looks for a previously defined case first, so it subtracts the raised cutter. To choose the outline explicitly, use an object with `what: outline`, `name: _cavity`, and the desired `extrude` height.
+
+If you tilt the tray, Ergogen rotates the part about the center of its XY bounds at `Z = 0`. For this tray the pivot is `[35.85, 27.54, 0]` mm. Ergogen then applies `shift` along the world axes, so a shift along Z still lifts a tilted tray vertically.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
+points.zones.matrix:
+  anchor.rotate: 5
+  columns:
+    pinky:
+    ring.key:
+      splay: -5
+      stagger: 12
+      origin: [-u/2, -u/2]
+    middle.key.stagger: 5
+    index.key.stagger: -6
+    inner.key.stagger: -2
+  rows:
+    bottom:
+    home:
+    top:
 
+outlines:
+  _cavity:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  _shell:
+    - what: outline
+      name: _cavity
+      expand: 3
+
+cases:
+  _body:
+    - name: _shell
+      extrude: 6
+  _cavity:
+    - name: _cavity # outline _cavity, raised 2 mm
+      extrude: 4
+      shift: [0, 0, 2]
+  unibody:
+    - _body
+    - "-_cavity" # matches case _cavity before outline _cavity
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Plan view, 3D isometric solid, and Y = 28 mm cross-section of the unibody case showing the 6 mm body, 4 mm raised cavity cut, 2 mm solid floor, 3 mm outer walls, and XY bounds-center pivot](./assets/cases_unibody.png)
 
 </div>
 </TabItem>
