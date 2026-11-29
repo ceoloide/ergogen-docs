@@ -2,11 +2,19 @@
 sidebar_position: 7
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 # Cases
 
 ## Overview
 
-TODO -> outline to case illustration
+<div style={{textAlign: 'center'}}>
+
+![2D plate outline on the XY plane extruded 3 mm along +Z into a 3D base solid with 15 through-openings](./assets/cases_overview.png)
+
+</div>
 
 Cases add a pretty basic and minimal 3D aspect to the generation process.
 In this phase, we take different outlines (defined in the previous section, even the "private" ones), extrude and position them in space, and combine them into one 3D-printable object.
@@ -52,18 +60,28 @@ Stacking is omitted as it makes no sense here.
 <details><summary>Simple Extrusion</summary>
 <p>
 
+Append this block to the five-column plate config under **Boolean operations** in [Outlines](./outlines.md#examples-2), or download the complete example, <a href={useBaseUrl('/examples/cases_simple_extrusion.yaml')} download="cases_simple_extrusion.yaml"><code>cases_simple_extrusion.yaml</code></a>.
+
+Open the generated `cases/base.jscad` in a JSCAD v1-compatible viewer. The bottom face lies on the XY plane at `Z = 0`, and the top face is 3 mm above it. The fifteen 14 mm switch openings pass through both faces. The three pinky openings retain their 5° rotation.
+
+The **Visualization** tab shows the flat plate beside the solid and a cross-section through the inner column.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+cases:
+  base:
+    - what: outline
+      name: plate
+      extrude: 3
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![2D plate outline on the original Z = 0 XY plane compared with the 3 mm extruded base solid and an enlarged inner-column cross-section showing through-openings](./assets/cases_simple_extrusion.png)
 
 </div>
 </TabItem>
