@@ -10,39 +10,44 @@ TODO
 
 ## CLI
 
-### For end users
-
 :::info
-Requires node v14.4.0+ with npm v6.14.5+ to be installed.
+Ergogen v4.3.0 requires Node.js 24 or newer (`node >=24`).
 :::
 
-If command line is more your thing, you can install the latest ergogen release by issuing:
+### Published npm release
+
+If you want the latest upstream release published to npm rather than the `ceoloide/ergogen` `v4.3.0` branch, install the global CLI with:
 
 ```shell
 npm i -g ergogen
 ```
 
-After this, you will be able to use the `ergogen` command - for example, by specifying an input config and an output folder like so:
+That gives you the `ergogen` command anywhere on your machine. Pass it a config file (or bundle) and an optional output folder (if you omit `-o`, Ergogen writes to `./output` in your current working directory):
 
 ```shell
 ergogen input.yaml -o output_folder
 ```
 
-For the full set command line options available, see `ergogen --help`.
+For the full set of command line options, run `ergogen --help`.
 
-### For development
+### Running v4.3.0 from a checkout
 
-If you want to sneak a peek of the features being developed on the cutting edge, or would like to contribute stuff, you can clone the repo locally by:
+To use `ceoloide/ergogen` `v4.3.0` features, preview in-development changes, or contribute code, clone the `v4.3.0` branch, install its lockfile dependencies, and record its path:
 
 ```shell
-git clone https://github.com/ergogen/ergogen.git
+git clone --branch v4.3.0 https://github.com/ceoloide/ergogen.git
 cd ergogen
-npm install
+npm ci --allow-git=all
+export ENGINE="$PWD"
 ```
 
-To use this local copy, you would call `node src/cli.js` instead of the global `ergogen` command.
-So the above example would change to:
+Pass `--allow-git=all` on npm 12 or newer because `package.json` pulls GitHub dependencies (plain `npm ci` also works on earlier npm releases).
+
+From any directory outside the checkout, run `node "$ENGINE/src/cli.js"` instead of the global `ergogen` command (in a new shell, set `ENGINE` to the checkout path or write the path directly). Relative input and output paths still resolve against your current working directory:
 
 ```shell
-node src/cli.js input.yaml -o output_folder
+cd ..
+node "$ENGINE/src/cli.js" "$ENGINE/test/fixtures/medium.yaml" -o output_folder
 ```
+
+That smoke test writes an 18 mm square outline to `output_folder/outlines/export.dxf` and an empty board scaffold to `output_folder/pcbs/export.kicad_pcb`. For your own keyboard config, replace `"$ENGINE/test/fixtures/medium.yaml"` with your local `input.yaml` (or bundle path). Add `-d` (`--debug`) when you also want intermediate files like `points/points.yaml`, and run `node "$ENGINE/src/cli.js" --help` to see all available flags.
