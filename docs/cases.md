@@ -40,7 +40,7 @@ Use whichever is more convenient.
 When the `what` is `outline`, `name` specifies which outline to import onto the xy plane, while `extrude` specifies how much it should be extruded along the z axis.
 When the `what` is `case`, `name` specifies which previously defined case to use.
 After having established our base 3D object, it is (relatively!) `rotate`d, `shift`ed, and combined with what we have so far according to `operation`.
-If we only want to use an object as a building block for further objects, we can employ the same "start with an underscore" trick we learned at the outlines section to make it "private".
+If we only want to use a case as a building block for further cases, we can start its name with an underscore (e.g., `_my_case`), just like in [outlines](./outlines.md#syntactic-sugar), to omit it from normal output. Ergogen still exports `_`-prefixed cases in debug mode (`-d` / `--debug`, or [auto-debug](./formats.md#output) when no public outputs exist).
 
 Individual case parts can again be listed as an object instead of an array, if that's more comfortable for inheritance/reuse (just like for outlines).
 And speaking of outline similarities, the `[+, -, ~]` plus name shorthand is available again.
