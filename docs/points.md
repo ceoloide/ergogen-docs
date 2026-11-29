@@ -82,18 +82,51 @@ In a full, object anchor declaration, the following fields can be used:
   This field is parsed as an anchor itself, recursively.
   So in its easiest form, it can be a string to designate an existing starting point by name (more on names [later](#keys)), but it can also be a full nested anchor if so desired.
 
-- **`aggregate`** is an alternative to `ref` when the combination of several locations is required as the starting point for further adjustment.
-  They're mutually exclusive, so we can use either `ref` or `aggregate` in any given anchor.
-  The aggregate field is always an object, containing:
+- **`aggregate`** is an alternative to `ref` when you want to combine multiple locations into one starting point for further adjustment.
+  They're mutually exclusive, so an anchor can use either `ref` or `aggregate`, not both.
+  The `aggregate` field is always an object with:
 
-  - a `parts` array containing the sub-anchors we want to aggregate, and 
-  - a `method` string to indicate *how* we want to aggregate them.
+  - `parts`: an array of sub-anchors to combine, and
+  - `method`: how Ergogen combines them, either `average` (the default, so you can omit `method` when averaging) or `intersect`.
 
-  The only method implemented so far is `average`, which is the default anyway, so the `method` can be omitted for now.
+  `average` takes the mean of `x`, `y`, and `r` across all `parts` (returning `[0, 0, 0°]` if `parts` is empty).
 
-  :::note
-  Averaging applies to both the `x`/`y` coordinates *and* the `r` rotation.
-  :::
+  `intersect` takes **exactly two** `parts`, handy for finding where two angled columns or board edges meet without doing the trig by hand.
+  For each part, Ergogen projects a line along that point's rotated local Y axis (the direction it faces, extended 1000 units forward and backward) and places the new point where the two lines cross.
+  Unlike `average`, `intersect` always sets the heading to `0°` (you can still `orient` or `rotate` the anchor afterward).
+  For example, `o` at `[0, 0, 0°]` faces up along `x = 0` and `five` at `[5, 5, 90°]` faces left along `y = 5`, so `crossing` lands at `[0, 5, 0°]`:
+
+  ```yaml
+  points:
+    zones:
+      o:
+      five:
+        anchor:
+          shift: [5, 5]
+          rotate: 90
+      crossing:
+        anchor:
+          aggregate:
+            method: intersect
+            parts: [o, five]
+  ```
+
+  If the two local Y axes are parallel (including overlapping axes on the same line) or don't cross within that 1000-unit reach, Ergogen stops with an error instead of guessing.
+  Replacing `five` with an unrotated `five_o` at `[5, 0, 0°]` leaves both axes pointing straight up, so Ergogen fails with `The points under "points.zones.crossing.anchor.aggregate.parts" do not intersect!`:
+
+  ```yaml
+  points:
+    zones:
+      o:
+      five_o:
+        anchor:
+          shift: [5, 0]
+      crossing:
+        anchor:
+          aggregate:
+            method: intersect
+            parts: [o, five_o]
+  ```
 
 - **`orient`** is a kind of pre-rotation, meaning it happens before any shifting is done.
   The value can be:
