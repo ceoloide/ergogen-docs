@@ -333,7 +333,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Two panels showing the eight keys of the layout as grey squares. In the top panel, captioned where: meta.row ~ home, the three home-row keys matrix_pinky_home, matrix_ring_home, and matrix_index_home are filled pale red with red borders. In the bottom panel, captioned where: meta.col.name ~ /^(ring|index)$/, the four keys of the ring and index columns are filled pale red with red borders. The other keys, including both thumb keys, keep grey outlines](./assets/outlines_filter_full.png)
+![Two panels showing the eight keys of the layout as gray squares. In the top panel, captioned where: meta.row ~ home, the three home-row keys matrix_pinky_home, matrix_ring_home, and matrix_index_home are filled pale red with red borders. In the bottom panel, captioned where: meta.col.name ~ /^(ring|index)$/, the four keys of the ring and index columns are filled pale red with red borders. The other keys, including both thumb keys, keep gray outlines](./assets/outlines_filter_full.png)
 
 </div>
 </TabItem>
