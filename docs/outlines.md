@@ -1117,18 +1117,64 @@ outlines:
 <details>
 <summary>Adjustments</summary>
 
+We nudge a small rectangle off its key with `adjust`, then use `expand`, `fillet`, and `scale` on one bound block of keys for a plate edge, rounded corners, and a half-size preview.
+Each attribute gets its own outline, since `scale`, `expand`, and `fillet` act on [everything built so far](#common-attributes) in an outline.
+`0.5 sx` is half the rectangle's own width, so `adjust` moves it 5 millimeters to the right of `matrix_pinky_bottom` and one `u` down.
+The 56×44 millimeter `_keys` block grows to 62×50 in `expanded`, with round joints from the [`3)` shorthand](#syntactic-sugar), and shrinks to 28×22 in `half`.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  _keys:
+    - what: rectangle
+      where: /^matrix_/
+      size: 18
+      bound: true
+  adjusted:
+    - what: rectangle
+      where: matrix_pinky_bottom
+      size: [10, 6]
+      adjust.shift: [0.5 sx, -u]
+  expanded:
+    - what: outline
+      name: _keys
+      expand: 3)
+  filleted:
+    - what: outline
+      name: _keys
+      fillet: 2
+  half:
+    - what: outline
+      name: _keys
+      scale: 0.5
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Four panels with originals in gray and results in black: adjust shifts a rectangle along a red arrow, expand adds a 3 millimeter margin around the key block, fillet rounds most of its corners, and scale halves it toward the origin](./assets/outlines_adjust.png)
 
 </div>
 </TabItem>
