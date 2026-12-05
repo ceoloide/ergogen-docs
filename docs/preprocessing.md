@@ -2,6 +2,9 @@
 sidebar_position: 2
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Preprocessing
 
 Ergogen does a separate preprocessor pass on the config before starting to interpret it.
@@ -198,5 +201,43 @@ The result of the preprocessor is *almost* just a plain JSON object.
 The only semantic difference is how numbers are handled. For example, the value `3 * 2` would lead to a string type in JSON, but since it's a mathematical formula, it can also be interpreted as a number.
 The formula stays a string through preprocessing.
 When a field expects a number, Ergogen evaluates the formula using the [units](./units.md) defined so far as variables.
+
+To see what the preprocessor actually did, run Ergogen in debug mode (`ergogen config.yaml -d`).
+Next to the usual outputs, it writes two files into the `source` folder.
+`raw.txt` holds the input exactly as given, and `canonical.yaml` holds the config after all the preprocessing steps.
+Here's the inheritance example from above, with a points clause added so it runs:
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+top.parent:
+    a: 1
+    b: 2
+child:
+    $extends: top.parent
+    c: 3
+points.zones.matrix:
+```
+
+</TabItem>
+<TabItem value="canonical" label="canonical.yaml">
+
+```yaml
+top:
+    parent:
+        a: 1
+        b: 2
+child:
+    a: 1
+    b: 2
+    c: 3
+points:
+    zones:
+        matrix: null
+```
+
+</TabItem>
+</Tabs>
 
 Otherwise, we can begin with the actual keyboard-related layout...
