@@ -1039,18 +1039,70 @@ outlines:
 <details>
 <summary>Asymmetry</summary>
 
+With `asym`, we choose which half of a split board gets a shape, such as a reset-button hole on one side only.
+We mirror the layout from the Tags example and place the same two parts in three outlines, one per `asym` value.
+The circle's `where` matches only `matrix_pinky_home`, so the circle follows `asym`: the original half with the default `source`, the mirrored half with `clone`, and both halves with `both`.
+The squares use `where: thumb`, a tag the mirrored thumb keys carry too, so with `source` Ergogen already places them on both halves, and with `clone` only on the mirrored pair.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+  mirror:
+    ref: matrix_index_bottom
+    distance: 4u
+outlines:
+  source:
+    - what: circle
+      where: matrix_pinky_home
+      radius: 5
+    - what: rectangle
+      where: thumb
+      size: 14
+  clone:
+    - what: circle
+      where: matrix_pinky_home
+      radius: 5
+      asym: clone
+    - what: rectangle
+      where: thumb
+      size: 14
+      asym: clone
+  both:
+    - what: circle
+      where: matrix_pinky_home
+      radius: 5
+      asym: both
+    - what: rectangle
+      where: thumb
+      size: 14
+      asym: both
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Three stacked panels labeled source, clone, and both, each showing both halves of the mirrored layout as gray key squares around a dashed mirror axis with the outline's shapes in pale red with red borders: source has a circle on the left pinky home key and squares on the thumb keys of both halves, clone has a circle on the right pinky home key and squares on the right thumb keys only, and both has circles on both pinky home keys and squares on all four thumb keys](./assets/outlines_asym.png)
 
 </div>
 </TabItem>
