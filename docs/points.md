@@ -835,20 +835,39 @@ Once we have an existing zone (`matrix`), we can anchor further zones to it &nda
 <details><summary>Choc spacing</summary>
 <p>
 
-arst neio
+Choc keycaps are smaller than MX ones, so Choc boards often use a tighter grid.
+The predefined `cx` and `cy` units give us 18 mm between columns and 17 mm between rows.
+Instead of setting `spread`, `padding`, `width`, and `height` on every key, we override their `$default_*` [internal variables](./units.md) once.
+Every key in every zone then inherits the tighter spacing.
+On the default 19 mm MX grid, `matrix_ring_home` would sit at `[19, 19, 0°]`.
+With Choc spacing, it lands at `[18, 17, 0°]`, and the demo keycaps shrink to 17 by 16 mm.
+The Visualization tab shows the MX grid faintly behind the keycaps.
+Setting `spread: cx`, `padding: cy`, `width: cx - 1`, and `height: cy - 1` under the global `points.key` gives the same points, so use whichever is more convenient.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+units:
+  $default_spread: cx
+  $default_padding: cy
+  $default_width: cx - 1
+  $default_height: cy - 1
+points.zones.matrix:
+  columns:
+    pinky:
+    ring:
+    middle:
+  rows:
+    bottom:
+    home:
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Six 17 by 16 mm keycaps with columns 18 mm apart and rows 17 mm apart, over a faint 19 mm MX grid](./assets/points_choc.png)
 
 </div>
 </TabItem>
