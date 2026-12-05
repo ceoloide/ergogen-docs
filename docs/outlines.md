@@ -236,11 +236,10 @@ So, for example, writing `[something, other]` would mean that all points are ret
 <details><summary>Regexes</summary>
 <p>
 
-Since key names follow the `zone_column_row` pattern, a regex can pick out a whole row without tagging it first.
-On the same layout as the Tags example, we select the home row of the `matrix` zone with `where: /^matrix_.*_home$/`.
+Using the same layout as the Tags example, we can select the `matrix` home row without adding a tag by setting `where: /^matrix_.*_home$/`.
 Here `^matrix_` means the name starts with the zone, `.*` stands for any column, and `_home$` means the name ends with the row.
 Ergogen places a 14 mm square on each of the three matching keys: `matrix_pinky_home`, `matrix_ring_home`, and `matrix_index_home`.
-Flags go after the closing slash, so `/HOME$/i` selects the same three keys while ignoring case.
+With `/HOME$/i`, we can match the same three keys regardless of case.
 Without the `i`, `/HOME$/` selects nothing.
 
 <Tabs>
