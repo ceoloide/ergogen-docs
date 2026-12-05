@@ -205,39 +205,88 @@ When a field expects a number, Ergogen evaluates the formula using the [units](.
 To see what the preprocessor actually did, run Ergogen in debug mode (`ergogen config.yaml -d`).
 Next to the usual outputs, it writes two files into the `source` folder.
 `raw.txt` holds the input exactly as given, and `canonical.yaml` holds the config after all the preprocessing steps.
-We can try it on the inheritance example from above, with a `points.zones.matrix` entry added so it runs:
+We can try it on a small two-key board.
+Through `$extends`, the switches and diodes land on the same keys and share the `{{colrow}}` net, which joins each switch to its diode.
+`$concat` builds `meta.version`, which Ergogen writes into the KiCAD title block as the board's revision:
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-top.parent:
-    a: 1
-    b: 2
-child:
-    $extends: top.parent
-    c: 3
+meta:
+    name: tiny
+    revision: 2
+    version: $concat(meta.name, ' rev ', meta.revision)
 points.zones.matrix:
+    columns.pinky:
+    columns.ring:
+    rows.home:
+templates.per_key:
+    where: true
+    params.from: "{{colrow}}"
+pcbs.tiny.footprints:
+    switch:
+        $extends: templates.per_key
+        what: mx
+        params.to: "{{col.name}}"
+    diode:
+        $extends: templates.per_key
+        what: diode
+        adjust.shift: [0, -5]
+        params.to: "{{row}}"
 ```
 
 </TabItem>
 <TabItem value="canonical" label="canonical.yaml">
 
 ```yaml
-top:
-    parent:
-        a: 1
-        b: 2
-child:
-    a: 1
-    b: 2
-    c: 3
+meta:
+    name: tiny
+    revision: 2
+    version: tiny rev 2
 points:
     zones:
-        matrix: null
+        matrix:
+            columns:
+                pinky: null
+                ring: null
+            rows:
+                home: null
+templates:
+    per_key:
+        where: true
+        params:
+            from: '{{colrow}}'
+pcbs:
+    tiny:
+        footprints:
+            switch:
+                where: true
+                params:
+                    from: '{{colrow}}'
+                    to: '{{col.name}}'
+                what: mx
+            diode:
+                where: true
+                params:
+                    from: '{{colrow}}'
+                    to: '{{row}}'
+                what: diode
+                adjust:
+                    shift:
+                        - 0
+                        - -5
 ```
 
 </TabItem>
 </Tabs>
+
+In `canonical.yaml`, the dotted keys are nested, and `switch` and `diode` each have their own `where` and `params.from`.
+`meta.version` reads `tiny rev 2`.
+
+We keep the shared settings under a top-level `templates` key.
+Ergogen ignores top-level keys it doesn't know, so `templates` stays in `canonical.yaml` without adding anything to the board.
+Under `footprints`, the template would need `$skip: true` from step 2, but `switch` and `diode` would inherit the key.
+Ergogen rejects a footprint with any `$skip` key, even `$skip: false`.
 
 Otherwise, we can begin with the actual keyboard-related layout...
