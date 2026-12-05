@@ -582,18 +582,70 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 <details><summary>Boolean operations</summary>
 <p>
 
+We combine the same bound block of `matrix` keys with a second shape once per `operation`, to see side by side what each one does.
+The block is the private `_keys` outline, pulled in by name with the [string shorthand](#syntactic-sugar).
+The second shape changes size from one outline to the next: the small circle that cuts a hole in `subtract` would vanish inside the block in `add`.
+Note that `stack` keeps the six smaller squares as separate shapes on top of the block instead of merging them, which is handy for checking where parts land.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  _keys:
+    - what: rectangle
+      where: /^matrix_/
+      size: 18
+      bound: true
+  add:
+    - _keys
+    - what: circle
+      where: matrix_ring_home
+      radius: 16
+  subtract:
+    - _keys
+    - what: circle
+      where: matrix_ring_home
+      radius: 6
+      operation: subtract
+  intersect:
+    - _keys
+    - what: circle
+      where: matrix_ring_home
+      radius: 24
+      operation: intersect
+  stack:
+    - _keys
+    - what: rectangle
+      where: /^matrix_/
+      size: 14
+      operation: stack
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Four panels labeled add, subtract, intersect, and stack, each showing the bound key block outline in gray and the second shape in blue under the result in black with a pale gray fill: add bulges where a circle pokes out of the top, subtract has a round hole, intersect keeps only the part of the block inside a larger circle, and stack keeps six smaller squares as separate outlines inside the block](./assets/outlines_boolean.png)
 
 </div>
 </TabItem>
