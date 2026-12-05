@@ -272,15 +272,15 @@ Ergogen's outlines are made of MakerJS `line`, `arc`, and `circle` paths (fillet
 
 `body` creates the final PCB using the `parts` object that contains the following:
 
-- `name`: the name of the PCB, based on the config,
-- `version`: the version of the PCB, based on the [`meta` block](./metadata.md) (`v1.0.0` by default),
-- `author`: the author of the PCB, based on the [`meta` block](./metadata.md) (`Unknown` by default),
+- `name`: Ergogen takes the PCB name from the config.
+- `version`: Ergogen takes the PCB version from the [`meta` block](./metadata.md) (`v1.0.0` by default).
+- `author`: Ergogen takes the PCB author from the [`meta` block](./metadata.md) (`Unknown` by default).
 - `nets`: This array holds every net on the PCB, using the same net objects that footprints get for their `net` parameters.
   The empty net `""` comes first at index `0`.
   Use `parts.nets.join('\n')` to get one `(net ...)` line per net.
-- `footprints`: an array of all precomputed footprints, already in their final text form (see [Footprints](#footprints) above),
-- `outlines`: an object of all precomputed shapes from `convert_outline`, formatted as `{name: text, ...}`,
-- `custom`: any other custom user-supplied parameters from `pcbs.<pcb_name>.params`.
+- `footprints`: This array holds every precomputed footprint in its final text form (see [Footprints](#footprints) above).
+- `outlines`: This object holds every precomputed shape from `convert_outline`, formatted as `{name: text, ...}`.
+- `custom`: This field holds any other parameters you set in `pcbs.<pcb_name>.params`.
 
 A bundled template with the name of a built-in one replaces it, so a `templates/kicad5.js` in your bundle also applies to PCBs that don't set `template` (since `kicad5` is the default).
 
