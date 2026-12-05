@@ -14,11 +14,7 @@
   <rect id="key-middle_home" x="196.98" y="222.48" width="138.10" height="90.39" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
   <rect id="key-pinky_top-unset" x="30.00" y="112.00" width="90.39" height="90.39" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:round;stroke-dasharray:6.57,3.28" />
   <path id="ghost-cross" d="M 66.20,148.20 L 84.20,166.20 M 84.20,148.20 L 66.20,166.20" style="fill:none;stroke:#ffcccc;stroke-width:4.36;stroke-linecap:round" />
-  <path id="extension-home" d="M 266.03,267.68 H 365.08" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
-  <path id="extension-top" d="M 266.03,157.20 H 365.08" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
-  <path id="dimension-padding" d="M 357.08,265.68 V 159.20" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
-  <path id="dimension-head-top" d="M 366.93,165.89 L 357.08,158.20 L 347.23,165.89" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
-  <path id="dimension-head-home" d="M 347.23,258.98 L 357.08,266.68 L 366.93,258.98" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="guide-padding" d="M 266.03,267.68 H 357.08 V 157.20 H 266.03" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt;stroke-linejoin:miter" />
   <g id="point-pinky_bottom"><circle cx="75.20" cy="363.09" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="72.15" y="340.92" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
   <g id="point-pinky_home"><circle cx="75.20" cy="267.68" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="72.15" y="245.50" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
   <g id="point-ring_bottom"><circle cx="170.61" cy="363.09" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="167.57" y="340.92" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
