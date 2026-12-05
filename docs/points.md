@@ -886,7 +886,7 @@ arst neio
 <p>
 
 To bend a column into an arc, we give every key `orient: -8`.
-Key-level [`orient`](#keys) adds up within a column, so every key turns 8° further than the one below it.
+Key-level [`orient`, `shift`, and `rotate`](#keys) all add up within a column, so every key turns 8° further than the one below it.
 Then `padding` carries us up along that new heading.
 A negative angle turns clockwise, so the column curves to the right as it climbs.
 That puts `left` at `[0, 0, -8°]`, `[2.64, 18.82, -16°]`, and `[7.88, 37.08, -24°]`.
