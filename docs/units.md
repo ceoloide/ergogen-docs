@@ -55,7 +55,7 @@ The columns sit `cx` apart and the rows sit `cy` apart.
 We make the keycaps 1 mm smaller than the spacing in each direction to leave a gap in the layout preview.
 
 To see the layout this config produces, check the "Choc spacing" example under [zones](./points.md#zones).
-The second tab shows the resolved values that Ergogen writes to `points/units.yaml` in debug mode (`-d`):
+The Config tab shows how we set the defaults, and the Resolved units tab shows what Ergogen writes to `points/units.yaml` in debug mode (`-d`):
 
 <Tabs>
 <TabItem value="config" label="Config" default>
