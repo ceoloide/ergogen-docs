@@ -31,8 +31,7 @@ pcbs: <pcb config...> # optional
 ```
 
 You can keep reusable blocks under top-level keys of your own and pull them in elsewhere with `$extends` (see [preprocessing](./preprocessing.md)).
-Ergogen doesn't reject top-level keys it doesn't know.
-It just leaves them alone.
+Ergogen accepts extra top-level keys and leaves them alone.
 
 ### [`meta`](./metadata.md)
 Provides a place to declare metadata about the board, the author, the required Ergogen version, etc.
