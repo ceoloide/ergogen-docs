@@ -249,7 +249,7 @@ Inside the inset, the dashed lines show what will connect when we route the boar
 
 To make the board work, we first give each half its own column nets, like `left_pinky` and `right_pinky`.
 With shared column nets, both pinky home keys connect `pinky` to `home`, so the controller can't tell them apart.
-We can use two switch entries and give each one its own column nets.
+We can do that with two switch entries.
 Set `where: /^matrix_/` on the first entry to pick the left keys.
 Use the same filter with `asym: clone` on the second entry to pick their mirror images.
 
