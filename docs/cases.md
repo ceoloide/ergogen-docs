@@ -43,7 +43,7 @@ When the `what` is `outline`, `name` specifies which outline to import onto the 
 
 When the `what` is `case`, `name` specifies which case to reuse.
 Ergogen builds cases from top to bottom, so that case has to appear earlier in the config.
-It already has its height, so the part takes no `extrude`.
+The part keeps the height of the case it reuses.
 
 Once we have our base 3D object, Ergogen first `rotate`s it, then `shift`s it, and finally combines it with what we have so far according to `operation`.
 The rotation is relative: the part turns around the center of its own bounding box in x and y, at z = 0.
