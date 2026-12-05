@@ -257,13 +257,14 @@ anchor:
 <details><summary>Affecting</summary>
 <p>
 
-Let's say we have an existing point at `[-1, 0, 45°]`, fittingly named `existing`, and we want a new point "facing the other way".
+Let's say we have an existing point at `[-1, 0, -45°]`, fittingly named `existing`, and we want a new point "facing the other way".
 It would be easy to add 180° to its rotation, if we knew it &ndash; but as we saw in previous examples, some coordinate values are not exactly round numbers and using them would be easier through calculation.
 Fortunately, we don't have to recalculate it, either.
 We can just `ref`erence the existing point, and then pick-and-choose what we want to reuse from it using `affect`.
 
 So we get a multi-anchor going by first shifting our point to where we want it to be on the x/y plane, then adding a second part that `ref`s the existing point and make some further adjustments.
 Normally, specifying a `ref` would overwrite all progress we've made so far, but `affect` to the rescue.
+Only the rotation carries over, so we end up at `[0, 1, 135°]`, facing the opposite way from `existing`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
