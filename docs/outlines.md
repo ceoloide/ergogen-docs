@@ -172,7 +172,7 @@ Use whichever form makes sense.
 
 :::note
 `tags` leaves the layout unchanged.
-Only filters read it, when building outlines or placing PCB footprints.
+Ergogen reads it only when filtering points to build outlines or place PCB footprints.
 :::
 
 By default, string filters consider not only the name of each key but their tags, too.
