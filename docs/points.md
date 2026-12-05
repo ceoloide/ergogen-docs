@@ -556,12 +556,14 @@ These are the following:
 
 - **`mirror`**:
   Provides a way to override any key-level attributes for mirrored keys (see [Mirroring](#mirroring)).
-  Ergogen merges the override onto the mirrored copy after placing it, so the copy stays where it is.
-  You can change `width`, `height`, or custom fields this way.
-  Formulas like `1.5u` work for `width` and `height`.
-  You can rename the mirrored copy's zone or column by setting a field like `zone.name`.
-  Autobind needs the fields inside `zone` and `col`, so Ergogen reports an error if you replace either with a plain value.
+  Ergogen applies the override after placing the mirrored copy, so the copy stays where it is.
+  You can set custom fields or change `width` and `height` this way, with formulas like `1.5u` if you like.
   Empty by default.
+
+  :::caution
+  You can rename the copy's zone or column with a field like `zone.name`.
+  But autobind needs the fields inside `zone` and `col`, so replacing either with a plain value is an error.
+  :::
 
 - **`colrow`**:
   Built-in convenience variable to store a concatenated name of the column and the row, uniquely identifying a key **within a zone**.
@@ -595,7 +597,7 @@ And when a `mirror` covers a key, the key and its mirrored copy both get a `mirr
 
 Basic **templating** is supported to make reusing existing key-level attributes easier.
 In a string attribute, wrap a key-level attribute's path in double curly braces (`{{` and `}}`), using dots to reach nested fields.
-Ergogen replaces it with the value found there.
+Ergogen replaces the braces and everything inside them with that field's value.
 This is how `{{col.name}}_{{row}}` automatically expands to something like `pinky_home` in the case of `colrow`, or how `{{zone.name}}_{{colrow}}` expands to something like `keywell_pinky_home` in the case of `name`.
 Numbers and booleans come through as text, `0` and `false` included, while an unknown path becomes empty text.
 
