@@ -980,9 +980,9 @@ And since the default direction in Ergogen is left-to-right, this usually means 
 But there's usually two sides to a board, so to save us the work of replicating everything on the right, Ergogen offers a way to mirror "source" points automatically along an axis.
 
 The mirror axis is always vertical.
-If the `mirror` field is a number, it will be used as the x coordinate of the axis to mirror along.
-This can also be a formula with units, so `mirror: 4u` puts the axis at `x = 4u`.
-Otherwise, it's going to be treated as an anchor with an additional `distance` field, where the anchor defines an arbitrary reference point and `distance` defines how far away it should be from its eventual mirror image.
+When we set `mirror` to a number or a formula with units, Ergogen uses the result as the x coordinate of the axis.
+For example, `mirror: 4u` puts the axis at `x = 4u`.
+If we give an anchor instead, it sets a reference point, and an extra `distance` field sets how far that point is from its mirror image.
 So the axis lands at the anchor's x plus half the `distance` (which defaults to `0`), and the anchor's y doesn't matter.
 
 Each mirrored copy is named after its source with a `mirror_` prefix, so `matrix_pinky_home` becomes `mirror_matrix_pinky_home`.
