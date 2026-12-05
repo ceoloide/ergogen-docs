@@ -210,18 +210,45 @@ So, for example, writing `[something, other]` would mean that all points are ret
 <details><summary>Tags</summary>
 <p>
 
+We'll use one small layout for these filter examples: a 3×2 `matrix` zone with every key tagged `alpha`, and two thumb keys tagged `thumb` below the index column.
+We set the `thumb` tag only once, in the `thumbs` zone's `key.tags`, and both thumb keys inherit it.
+So with `where: thumb`, Ergogen places a 14 mm square on `thumbs_tucky` and `thumbs_reachy`, and nothing on the `alpha` keys.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  tags:
+    - what: rectangle
+      where: thumb
+      size: 14
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![The eight keys of the layout drawn as grey squares, with the two thumb keys thumbs_tucky and thumbs_reachy filled pale red because the filter where: thumb selects them](./assets/outlines_filter_tags.png)
 
 </div>
 </TabItem>
