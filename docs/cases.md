@@ -48,7 +48,7 @@ It already has its height, so the part takes no `extrude`.
 Once we have our base 3D object, Ergogen first `rotate`s it, then `shift`s it, and finally combines it with what we have so far according to `operation`.
 The rotation is relative: the part turns around the center of its own bounding box in x and y, at z = 0.
 So `rotate: [0, 0, 90]` spins a part in place instead of swinging it around the origin.
-Both `rotate` and `shift` accept formulas and units, so `shift: [1u, 0, 2]` moves the part one `u` (19 mm by default) along x and 2 mm up.
+Both `rotate` and `shift` accept formulas and units, so `shift: [1u, 0, 2]` slides a wall one `u` (19 mm by default) along x and lifts it 2 mm.
 Ergogen ignores the first part's `operation`, since there's nothing to combine it with yet.
 That part simply becomes the starting solid.
 
@@ -60,7 +60,7 @@ First it will try to look up cases, and then outlines by the name given.
 Stacking is omitted as it makes no sense here.
 
 Ergogen treats `extrude: 0` as if you left `extrude` out.
-If `name` doesn't match any outline, Ergogen stops with `Field "cases.<case_name>.<part>.name" does not name a valid outline!`.
+If a `what: outline` part's `name` doesn't match any outline, Ergogen stops with `Field "cases.<case_name>.<part>.name" does not name a valid outline!`.
 If you set `extrude` on a `what: case` part, Ergogen stops with `Field "cases.<case_name>.<part>.extrude" should not be used when what=case!`.
 If a part has an unrecognized key, Ergogen stops with an `Unexpected key` error.
 
