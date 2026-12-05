@@ -10,12 +10,14 @@ This consists of four steps, run in order, each working on the result of the one
 1. **Unnesting**: any object key containing dots (as in, `.`s) will be unnested. This allows the use of the so called "dot notation". For example, `nested.key.definition: value` will turn into `{nested: {key: {definition: value}}}` in the preprocessed config object.
 
 
-2. **Inheritance**: the `$extends` key can be used in any declaration to inherit values from another declaration. Extension happens according to the following rules:
-    - if the new value is `undefined`, the old value will be used as a default;
-    - if both values are defined (and have the same type), the new one will override the old;
-    - if both values have different types, the new value will take precedence;
-    - if the new value is `$unset`, the resulting value will be `undefined`, regardless of previous type;
-    - for arrays or objects, extension is called for each child element recursively.
+2. **Inheritance**: the `$extends` key can be used in any declaration to inherit values from another declaration.
+   Extension happens according to the following rules, checked in this order:
+    1. If the new value is missing or `null`, the old value is kept (an empty YAML value like `key:` is `null`, so it doesn't erase anything).
+    2. If the new value is `$unset`, the key is removed, whatever the old value was.
+    3. If the two values have different types, the new value replaces the old one.
+    4. If both values are objects, Ergogen applies these same rules to each key.
+    5. If both values are arrays, Ergogen applies these same rules to each index, so a `null` element keeps the old element in its slot.
+    6. If both values are plain values of the same type (two numbers, say), the new one wins.
 
    The actual value of the `$extends` key should be the full absolute path of the declaration we wish to inherit from (using the above mentioned, nested "dot notation" if necessary). For example:
 
@@ -30,6 +32,19 @@ This consists of four steps, run in order, each working on the result of the one
     ```
 
    This declaration will lead to `child` containing all three letter keys: `{a: 1, b: 2, c: 3}`.
+
+   Suppose a child sets a shorter list than its parent:
+
+    ```yaml
+    parent:
+        list: [a, b, c]
+    child:
+        $extends: parent
+        list: [x]
+    ```
+
+   `child.list` ends up as `[x, b, c]`.
+   Ergogen never appends items when merging arrays.
 
 
 3. **Parameterization**: allows regex replacements within declarations. Take the following declaration as a starting point:
