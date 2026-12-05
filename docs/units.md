@@ -82,21 +82,15 @@ points:
         spread: 0
         origin: [0, -radius]
       columns:
-        inner: {}
+        inner:
         home.key.splay: -step
         outer.key.splay: -step
 ```
 
 `step` comes out at about `15.08`, and each thumb key center lands exactly one `pitch` from the next.
-The upstream [`solvers.yaml`](https://github.com/ergogen/ergogen/blob/v4.3.0/test/outlines/solvers.yaml) test config uses the same functions for a gusset with three known sides and a V notch with `75°` base angles, next to this thumb fan.
 
 Both functions take exactly three positive, finite numbers.
-If the arguments break those rules or can't form a triangle, Ergogen stops with one of these errors:
-
-- `Function "triangle_sss" expects 3 arguments, got 2!` if the count is off, as in `triangle_sss(3, 4)`,
-- `Argument "opposite_side" of "triangle_sss" must be a positive finite number!` for a zero, negative, or infinite argument, as in `triangle_sss(0, 4, 5)` (the message names the argument at fault),
-- `Sides in "triangle_sss" must form a numerically resolvable non-degenerate triangle!` if one side is at least as long as the other two together, as in `triangle_sss(1, 2, 3)`, or
-- `Angles in "triangle_asa" must form a numerically resolvable triangle with a sum below 180 degrees!` if the two angles add up to `180°` or more, as in `triangle_asa(90, 10, 90)`.
+If the arguments break those rules or can't form a triangle, Ergogen stops with an error.
 
 :::caution
 Inside a YAML flow array (`[...]`), commas separate the items, so quote any formula that has commas of its own: `shift: ["triangle_asa(75, 30, 75)", 0]`.
