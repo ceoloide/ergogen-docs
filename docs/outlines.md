@@ -74,7 +74,7 @@ We then place shapes on the same two points three ways:
 - `larger_tiles` grows the squares to 30 mm so they touch.
   That does give one shape, but it's 60×30 mm, with 8 mm of margin around the keys on every side.
 - `bound` places a 14 mm square on each key and sets `bound: true`.
-  Following its `bind` values, each square grows 8 mm towards the other, so they meet halfway across the 16 mm gap.
+  Following each key's `bind`, the squares grow 8 mm towards each other, so they meet halfway across the 16 mm gap.
   The result is one 44×14 mm shape with no extra margin around the keys.
 
 <Tabs>
