@@ -32,8 +32,9 @@ This consists of four steps, run in order, each working on the result of the one
     ```
 
    This declaration will lead to `child` containing all three letter keys: `{a: 1, b: 2, c: 3}`.
-   The parent stays where it is, so `top.parent` is still part of the config afterwards.
-   If a parent is only meant as a template, give it `$skip: true` (and give its children `$skip: false`, since they inherit that key like any other).
+   `top.parent` stays in the config, too.
+   If you only use a parent as a template, give it `$skip: true`.
+   Its children inherit `$skip` like any other key, so set `$skip: false` on the ones you want to keep.
 
    Suppose a child sets a shorter list than its parent:
 
@@ -48,19 +49,18 @@ This consists of four steps, run in order, each working on the result of the one
    `child.list` ends up as `[x, b, c]`.
    Ergogen never appends items when merging arrays.
 
-   `$extends` can also take a list of targets.
-   Ergogen applies them from left to right, so a later target overrides an earlier one, and the declaration's own fields go on top of both:
+   `$extends` can take a list of targets, so we can layer thumb-key settings over a set of key defaults.
+   Ergogen applies the targets from left to right, so later targets override earlier ones, then applies the child's own values:
 
     ```yaml
-    multi:
-        a: {x: 1}
-        b: {y: 2, x: 5}
-        c:
-            $extends: [multi.a, multi.b]
-            z: 3
+    key_defaults: {padding: 19, spread: 19}
+    thumb_defaults: {spread: 18, stagger: 3}
+    inner_thumb:
+        $extends: [key_defaults, thumb_defaults]
+        stagger: 5
     ```
 
-   Here, `multi.c` ends up as `{x: 5, y: 2, z: 3}`.
+   `inner_thumb` ends up with `{padding: 19, spread: 18, stagger: 5}`.
 
    An `$extends` can sit at any depth, even inside a declaration that is itself inherited.
    Ergogen resolves the nested ones first, so `derived` below gets the finished `shape`:
@@ -81,8 +81,10 @@ This consists of four steps, run in order, each working on the result of the one
     ```
 
    This gives `derived` the value `{margin: 5, shape: {corner: 1, pad: 3}}`.
-   A path can also step into a list by index, so `$extends: some.list.0` inherits from the first element of `some.list`.
-   And a declaration that holds nothing but `$extends` simply becomes a copy of its target, even if that target is a plain value or a list.
+
+   Use an index in the target path to inherit from a list item.
+   For example, `$extends: some.list.0` picks the first item in `some.list`.
+   If a declaration contains only `$extends`, Ergogen copies the target as-is, even if it's a plain value or a list.
 
    A typo in a target path stops Ergogen with `"<path>" (reached from "<declaration>.$extends") does not name a valid inheritance target!`.
    And if `$extends` chains loop back on themselves (say, `a` extends `b` and `b` extends `a`), the error is `"<path>" leads to a circular dependency!`.
