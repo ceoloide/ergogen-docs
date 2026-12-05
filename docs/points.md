@@ -237,7 +237,7 @@ anchor:
   aggregate.parts:
     - left
     - right
-  shift: [1, 0]
+  shift: [0, 1]
   rotate: 180
 ```
 
