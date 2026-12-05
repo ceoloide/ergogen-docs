@@ -2,6 +2,9 @@
 sidebar_position: 2
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Preprocessing
 
 Ergogen does a separate preprocessor pass on the config before starting to interpret it.
@@ -198,5 +201,111 @@ The result of the preprocessor is *almost* just a plain JSON object.
 The only semantic difference is how numbers are handled. For example, the value `3 * 2` would lead to a string type in JSON, but since it's a mathematical formula, it can also be interpreted as a number.
 The formula stays a string through preprocessing.
 When a field expects a number, Ergogen evaluates the formula using the [units](./units.md) defined so far as variables.
+
+To see what the preprocessor actually did, run Ergogen in debug mode (`ergogen config.yaml -d`).
+Next to the usual outputs, it writes two files into the `source` folder.
+`raw.txt` holds the input exactly as given, and `canonical.yaml` holds the config after all the preprocessing steps.
+We can reuse the same two-key layout for wired and wireless versions of a split keyboard half.
+`tiny_wireless` keeps the switches from `tiny` with `$extends`, drops the TRRS jack with `$unset`, and adds a battery connector.
+`$concat` builds `meta.version`, which Ergogen writes into the KiCAD title block of both boards as the revision:
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+meta:
+    name: tiny
+    revision: 2
+    version: $concat(meta.name, ' rev ', meta.revision)
+points.zones.matrix:
+    columns.pinky:
+    columns.ring:
+    rows.home:
+pcbs:
+    tiny:
+        footprints:
+            switch:
+                what: mx
+                where: true
+                params.from: "{{colrow}}"
+                params.to: GND
+            trrs:
+                what: trrs
+                where: matrix_ring_home
+                adjust.shift: [25, 0]
+                params: {A: GND, B: DATA, C: VCC, D: VCC}
+    tiny_wireless:
+        $extends: pcbs.tiny
+        footprints:
+            trrs: $unset
+            battery:
+                what: jstph
+                where: matrix_ring_home
+                adjust.shift: [25, 0]
+                params: {pos: BAT, neg: GND}
+```
+
+</TabItem>
+<TabItem value="canonical" label="canonical.yaml">
+
+```yaml
+meta:
+    name: tiny
+    revision: 2
+    version: tiny rev 2
+points:
+    zones:
+        matrix:
+            columns:
+                pinky: null
+                ring: null
+            rows:
+                home: null
+pcbs:
+    tiny:
+        footprints:
+            switch:
+                what: mx
+                where: true
+                params:
+                    from: '{{colrow}}'
+                    to: GND
+            trrs:
+                what: trrs
+                where: matrix_ring_home
+                adjust:
+                    shift:
+                        - 25
+                        - 0
+                params:
+                    A: GND
+                    B: DATA
+                    C: VCC
+                    D: VCC
+    tiny_wireless:
+        footprints:
+            switch:
+                what: mx
+                where: true
+                params:
+                    from: '{{colrow}}'
+                    to: GND
+            battery:
+                what: jstph
+                where: matrix_ring_home
+                adjust:
+                    shift:
+                        - 25
+                        - 0
+                params:
+                    pos: BAT
+                    neg: GND
+```
+
+</TabItem>
+</Tabs>
+
+In `canonical.yaml`, `points.zones.matrix` expands into nested keys.
+Under `pcbs.tiny_wireless.footprints`, the only entries are `switch` and `battery`.
 
 Otherwise, we can begin with the actual keyboard-related layout...
