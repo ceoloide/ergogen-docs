@@ -158,6 +158,42 @@ This consists of four steps, run in order, each working on the result of the one
 
    Ergogen turns the number and the boolean into text, so `meta.title` ends up as `tiny v2, hotswap true`.
 
+   The arguments are separated by commas, and each one can be:
+
+    - a quoted literal, in `'single'` or `"double"` quotes, where a backslash escapes the next character;
+    - a full path in "dot notation" to a field that holds a string, number, or boolean;
+    - another `$concat(...)` call;
+    - or nothing at all, since an empty argument adds nothing.
+
+   Quotes are what tell text and paths apart.
+   `meta.name` adds the board's name (`tiny`), while `'meta.name'` adds the words `meta.name` themselves.
+   Numbers follow the same rule, so an unquoted `2` is a path too, and `'2'` adds the digit.
+
+   The whole value has to be the call.
+   `$concat(meta.name) v2` stops Ergogen with an error, so move the extra text inside the call: `$concat(meta.name, ' v2')`.
+   And if anything comes before `$concat(`, Ergogen doesn't treat the value as a call at all.
+   So `v2 $concat(meta.name)` stays exactly that, as plain text.
+
+   A reference can also point to another `$concat` field.
+   Ergogen works that one out first, so we can build a name for each half of a split board on top of a shared title:
+
+    ```yaml
+    meta:
+        name: tiny
+        title: $concat(meta.name, ' v2')
+        left: $concat(meta.title, ' left half')
+    ```
+
+   `meta.left` ends up as `tiny v2 left half`, and it would even if `left` came before `title`.
+
+   Ergogen stops with an error when a `$concat` call has a path that leads to an object or a list.
+
+   :::tip
+   YAML can also write lists and maps inline, in "flow" style, like `[a, b]` or `{k: v}`, where commas separate the items.
+   Without quotes, YAML splits `[$concat(meta.name, '_a')]` at the comma before Ergogen sees it, and the file no longer parses.
+   With the whole call in quotes, as in `['$concat(meta.name, "_a")']`, Ergogen gets it in one piece and the list becomes `[tiny_a]`.
+   :::
+
 The result of the preprocessor is *almost* just a plain JSON object.
 The only semantic difference is how numbers are handled. For example, the value `3 * 2` would lead to a string type in JSON, but since it's a mathematical formula, it can also be interpreted as a number.
 Ergogen tries this interpretation for every string value, and if it succeeds, it calculates the results and converts them to JSON numbers.
