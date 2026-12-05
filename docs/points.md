@@ -264,9 +264,7 @@ That's what `method: intersect` is for.
 The two parts here are sub-anchors rather than existing points: the first (green) ends up at `[-10, 0, -45°]` and the second (blue) at `[10, 0, 45°]`, so both face up and inwards.
 Ergogen draws a line through each part along the way it's facing, and the spot where the two lines cross, `[0, 10, 0°]`, becomes our starting point.
 
-The parts' rotations only steer the lines, so the intersection always faces straight up.
-If we want a different heading, we add it afterwards, just like after averaging.
-Here we shift another 10 mm up and turn around, which leaves us at `[0, 20, 180°]`.
+From that starting point, we `shift` another 10 mm up and `rotate` 180° to land at `[0, 20, 180°]`.
 
 If the lines never meet, Ergogen stops with an error that names the anchor, for example `The points under "points.zones.matrix.anchor.aggregate.parts" do not intersect!` when this is the anchor of a zone called `matrix`.
 A third part is an error too: `Intersect expects exactly two parts, but it got 3!`
