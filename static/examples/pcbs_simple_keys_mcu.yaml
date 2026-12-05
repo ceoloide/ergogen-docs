@@ -1,0 +1,62 @@
+points.zones.matrix:
+  # we skew left a bit by default
+  anchor.rotate: 5
+  columns:
+    pinky:
+    ring.key:
+      # inter-column splay resets subsequent columns to "upright"
+      splay: -5
+      stagger: 12
+      # hinge at the bottom left corner of the key
+      origin: [-u/2, -u/2]
+    middle.key.stagger: 5
+    index.key.stagger: -6
+    inner.key.stagger: -2
+  rows:
+    bottom:
+    home:
+    top:
+
+outlines:
+  perimeter:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  plate:
+    - what: outline
+      name: perimeter
+    - what: rectangle
+      where: true
+      size: 14
+      operation: subtract
+
+pcbs:
+  board:
+    references: true
+    outlines:
+      edge:
+        outline: perimeter
+    footprints:
+      ring_home:
+        what: mx
+        where: matrix_ring_home
+        params:
+          from: ROW_HOME
+          to: COL_RING
+      middle_home:
+        what: mx
+        where: matrix_middle_home
+        params:
+          from: ROW_HOME
+          to: COL_MIDDLE
+      mcu:
+        what: promicro
+        where: matrix_index_home
+        adjust:
+          shift: [u/2, 0]
+          rotate: -90
+        params:
+          P21: ROW_HOME
+          P20: COL_MIDDLE
+          P19: COL_RING
