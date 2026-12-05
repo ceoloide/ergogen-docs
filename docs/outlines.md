@@ -249,7 +249,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![The eight keys of the layout drawn as grey squares, with the two thumb keys thumbs_tucky and thumbs_reachy filled pale red because the filter where: thumb selects them](./assets/outlines_filter_tags.png)
+![The eight keys of the layout drawn as gray squares, with the two thumb keys thumbs_tucky and thumbs_reachy filled pale red because the filter where: thumb selects them](./assets/outlines_filter_tags.png)
 
 </div>
 </TabItem>
