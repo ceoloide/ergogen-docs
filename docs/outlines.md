@@ -1041,8 +1041,8 @@ outlines:
 
 With `asym`, we choose which half of a split board gets a shape, such as a reset-button hole on one side only.
 We mirror the layout from the Tags example and place the same two parts in three outlines, one per `asym` value.
-The circle's `where` matches only `matrix_pinky_home`, so the circle follows `asym`: the original half with the default `source`, the mirrored half with `clone`, and both halves with `both`.
-The squares use `where: thumb`, a tag the mirrored thumb keys carry too, so with `source` Ergogen already places them on both halves, and with `clone` only on the mirrored pair.
+The circle on `matrix_pinky_home` follows `asym`: the original half with the default `source`, the mirrored half with `clone`, and both halves with `both`.
+The squares use the `thumb` tag, which the mirrored thumb keys carry too, so `source` already reaches both halves and `clone` only the mirrored pair.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
