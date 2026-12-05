@@ -6,10 +6,10 @@
      1 mm gaps stay visible at this scale. Coordinates were computed from those numbers with a script. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="225" viewBox="0 0 600 225">
   <rect id="frame" x="0" y="0" width="600" height="225" style="fill:#ffffff;stroke:none" />
-  <rect id="ghost-mirror_matrix_outer_bottom" x="530.96" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 556.50 138.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:round;stroke-dasharray:6.57,3.28" />
-  <rect id="ghost-mirror_matrix_outer_top" x="530.96" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 556.50 81.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:round;stroke-dasharray:6.57,3.28" />
-  <rect id="ghost-matrix_inner_bottom" x="188.95" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 214.50 138.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:round;stroke-dasharray:6.57,3.28" />
-  <rect id="ghost-matrix_inner_top" x="188.95" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 214.50 81.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:round;stroke-dasharray:6.57,3.28" />
+  <rect id="ghost-mirror_matrix_outer_bottom" x="530.96" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 556.50 138.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:butt;stroke-dasharray:6.57,3.28" />
+  <rect id="ghost-mirror_matrix_outer_top" x="530.96" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 556.50 81.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:butt;stroke-dasharray:6.57,3.28" />
+  <rect id="ghost-matrix_inner_bottom" x="188.95" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 214.50 138.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:butt;stroke-dasharray:6.57,3.28" />
+  <rect id="ghost-matrix_inner_top" x="188.95" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 214.50 81.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:butt;stroke-dasharray:6.57,3.28" />
   <path id="axis" d="M 300.00,26.00 V 197.24" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
   <rect id="key-matrix_outer_bottom" x="17.95" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 43.50 138.00)" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
   <rect id="key-matrix_outer_top" x="17.95" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 43.50 81.00)" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
