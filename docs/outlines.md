@@ -525,7 +525,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![The OR panel highlights matrix_pinky_bottom and both thumb keys in pale red with red borders, and the AND panel highlights matrix_pinky_home, matrix_ring_home, and matrix_index_home the same way, while the other keys keep grey outlines](./assets/outlines_filter_combination.png)
+![The OR panel highlights matrix_pinky_bottom and both thumb keys in pale red with red borders, and the AND panel highlights matrix_pinky_home, matrix_ring_home, and matrix_index_home the same way, while the other keys keep gray outlines](./assets/outlines_filter_combination.png)
 
 </div>
 </TabItem>
