@@ -259,9 +259,10 @@ In the background, writing `something` gets translated as `meta.name,meta.tags ~
 So if we want to check against something else (say, we declared our own `foobar` field among the other key-level attributes), then we can simply say `meta.foobar ~ something`.
 As for operators, only similarity (`~`) is implemented for now, but others (such as mathematical relations) will be added in the future.
 
-The three components are separated by spaces, while the attributes in the list are separated by commas alone (`meta.name,meta.tags`, not `meta.name, meta.tags`).
+Separate the three components with spaces.
+Within the attribute list, use commas without spaces (`meta.name,meta.tags`).
 If a space slips into the list or goes missing around `~`, Ergogen reads the whole string as one plain name or tag.
-That usually matches nothing, and no error flags it.
+The filter usually matches nothing, and Ergogen reports no error.
 Each attribute is a dotted path into the point, so nested data works too: `meta.row ~ home`, `meta.col.name ~ pinky`, or `meta.zone.name ~ matrix`.
 
 Ergogen compares values as text, so numbers and booleans match by how they're written, as in `meta.stagger ~ 5` or `meta.mirrored ~ true`.
