@@ -7,18 +7,19 @@ sidebar_position: 3
 The `meta` top level key can contain arbitrary metadata documenting the keyboard in question.
 The only fields Ergogen interprets and uses from it are:
 
-- **`engine`**: A [semver](https://semver.org/) declaration in the usual form `[major].[minor].[patch]` (for example, `4.3.0`), stating which Ergogen version the config is supposed to work with.
-  The semver check is then performed for *compatibility*, not exact equality, so an `engine` value of `4.3.0` means "at least `4.3.0`, up to (and excluding) `5.0.0`".
-  It is possible that your config would work even on an older or newer engine, but Ergogen will give you an error until you update either your config proper or the `engine` field to match the current environment.
+- **`engine`**: Here you state which Ergogen version the config is written for, as a [semver](https://semver.org/) number in the usual `[major].[minor].[patch]` form (for example, `4.3.0`).
+  Ergogen checks for *compatibility*, not exact equality, so an `engine` value of `4.3.0` means "at least `4.3.0`, up to (and excluding) `5.0.0`".
+  Your config might well work on an older or newer engine too, but Ergogen stops with an error until you update the config (or just its `engine` field) to match the version you're running.
 
-  Ergogen is a bit lenient with the spelling.
-  A leading `v` is fine (`v4.3.0`), anything after a `-` is ignored (`4.3.0-beta` counts as `4.3.0`), and missing parts are filled with zeros (`"4.3"` becomes `4.3.0`, `"4"` becomes `4.0.0`).
+  Ergogen is a bit lenient with the spelling: a leading `v` is fine, as in `v4.3.0`.
+  It ignores a `-` and everything after it, so `4.3.0-beta` counts as `4.3.0`.
+  Missing parts are filled with zeros, so `"4.3"` becomes `4.3.0` and `"4"` becomes `4.0.0`.
   If Ergogen can't read the value at all, it stops with `Invalid semver "<value>" at config.meta.engine!`.
-  If it can, but the version you're running doesn't satisfy it, the error names both: `Current ergogen version (4.3.0) doesn't satisfy config's engine requirement (<value>)!`.
+  If the version you're running falls outside the range, it stops with `Current ergogen version (4.3.0) doesn't satisfy config's engine requirement (<value>)!`.
 
   :::caution
   Quote the shorter forms.
-  YAML reads an unquoted `engine: 4.3` or `engine: 5` as a number, and the run stops with `TypeError: str.split is not a function` instead of a readable error.
+  YAML reads unquoted `engine: 4.3` and `engine: 5` as numbers, so Ergogen stops with `TypeError: str.split is not a function`, which doesn't point at `meta.engine` at all.
   A full `4.3.0` is safe without quotes, because it isn't a valid number.
   :::
 
