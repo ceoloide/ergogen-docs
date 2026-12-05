@@ -617,7 +617,7 @@ If `true`, the corresponding binding rectangles are added to each relevant side 
 
   - The default `source` returns the points the filter matches, as they are.
     Mirrored points can match as well, so a broad filter such as `true`, a tag, or a regex that also fits `mirror_` names picks up both halves.
-    Despite its `left` alias, `source` doesn't mean "left half only".
+    Its `left` alias is just another name for `source`, not "left half only".
 
   - `clone` returns the mirror images of the points the filter matches.
     If a filter matches both halves of a mirrored pair, only the source half gets cloned.
@@ -640,7 +640,7 @@ If `true`, the corresponding binding rectangles are added to each relevant side 
 
 - **`scale`** multiplies the size of the whole outline built so far, earlier parts included (`1` by default, for no scaling).
   Ergogen scales about `[0, 0]`, so shapes away from it move as well.
-  At `scale: 2`, a shape centered 30 millimeters right of `[0, 0]` doubles in size and ends up centered at 60 millimeters.
+  At `scale: 2`, a shape centered 30 millimeters to the right of `[0, 0]` doubles in size, and its center moves to 60 millimeters to the right of `[0, 0]`.
 
 - **`expand`** grows the outline by the given distance in millimeters, after any `scale`.
   A negative value shrinks it.
