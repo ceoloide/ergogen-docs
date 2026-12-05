@@ -863,8 +863,8 @@ Just like with the `matrix`, this blue point is our running column anchor.
 </div>
 
 **Step 2**: We didn't declare any rows for this zone, so Ergogen gives each column a single implicit row called `default`, which means one key per column.
-As before, `spread` doesn't apply to the first column, and `near` has no `stagger` or `splay`, so the column anchor stays put.
-With no key-level `orient`/`shift`/`rotate` either, the row anchor (red) is a plain copy of it, and the key goes right there, at `[68.75, -9.18, 0°]`.
+As with the first `matrix` column, the column anchor stays put.
+The row anchor (red) copies it, so the `near` key lands at `[68.75, -9.18, 0°]`.
 That key would be called `thumbfan_near_default`, but Ergogen trims the `_default` suffix from names, so it ends up as `thumbfan_near`.
 
 </TabItem>
