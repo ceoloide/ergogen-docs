@@ -54,9 +54,8 @@ To recap, key-level declaration means that `bind` should be specified in the `po
 Valid values follow CSS standards, so `num` applies to all directions, `num_x` horizontally, `num_y` vertically, and the `t`/`r`/`b`/`l` versions to top/right/bottom/left, respectively.
 
 :::tip
-Don't recall seeing `bind` in the [Keys](./points.md#keys) section, where supposedly all key-level attributes were listed?
-That's because those were only the ones with meaning to the layout system.
-Apart from those, *anything* can be declared as a key-level attribute, and some might gain meaning in later stages, like `bind` did just now.
+`bind` and `autobind` both have entries in the [Keys](./points.md#keys) list on the points page, next to the other key-level attributes.
+They don't move the points at all; they only come into play here, once the shapes are placed.
 :::
 
 ### Automatic
@@ -172,7 +171,8 @@ Arrays are probably more readable, while objects might be more easily extendable
 Use whichever form makes sense.
 
 :::tip
-`tags` is yet another key-level attribute that gains meaning during outlining only, like `bind` did above.
+`tags` has no effect on the layout itself.
+Only filters read it, here in outlines and later when placing PCB footprints.
 :::
 
 By default, string filters consider not only the name of each key but their tags, too.
