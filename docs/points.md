@@ -1030,9 +1030,9 @@ arst neio
 <details><summary>Post-adjustment zones</summary>
 <p>
 
+We keep the `matrix` zone from the previous example and add the highlighted `center` zone, a single key between the two halves.
 Ergogen lays out zones in the order we declare them, so a later zone can anchor to any point that already exists.
 That includes points an earlier zone has rotated and mirrored.
-Here we keep the `matrix` zone from the previous example as is and add the highlighted `center` zone, a single key between the two halves.
 
 The `center` anchor uses [`aggregate`](#attributes) to average `matrix_inner_bottom` and its mirror image `mirror_matrix_inner_bottom`.
 In the Visualization tab, the original key is green and its mirror image is blue.
