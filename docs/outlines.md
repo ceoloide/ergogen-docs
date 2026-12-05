@@ -484,9 +484,9 @@ outlines:
 <summary>Combination</summary>
 
 Combining filters lets one part select keys that no single tag, name, or regex covers.
-Still on the layout from the Tags example, the `either` part sets `where: [thumb, matrix_pinky_bottom]`, so a key only has to match one of the two filters.
+Still on the layout from the Tags example, we set `where: [thumb, matrix_pinky_bottom]` in the `either` part, so a key only has to match one of the two filters.
 Ergogen places a 14 mm square on the two thumb keys and on `matrix_pinky_bottom`.
-The `both` part sets `where: [[alpha, /_home$/]]`, and the double brackets mean a key has to match both filters.
+In the `both` part we set `where: [[alpha, /_home$/]]`, and the double brackets mean a key has to match both filters.
 Ergogen places the square on the three keys that are tagged `alpha` and whose names end in `_home`: `matrix_pinky_home`, `matrix_ring_home`, and `matrix_index_home`.
 With single brackets, `[alpha, /_home$/]` would be an OR and select all six `matrix` keys.
 In this layout, `/_home$/` alone finds the same three keys, but the `alpha` half keeps out any `home` row we later add to the thumbs.
