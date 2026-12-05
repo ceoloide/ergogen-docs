@@ -669,7 +669,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Three stacked panels labeled source, clone, and both, each showing both halves of the mirrored layout as gray key squares around a dashed mirror axis with the outline's shapes in pale red with red borders: source has a circle on the left pinky home key and squares on the thumb keys of both halves, clone has a circle on the right pinky home key and squares on the right thumb keys only, and both has circles on both pinky home keys and squares on all four thumb keys](./assets/outlines_asym.png)
+![Across three panels split by a dashed mirror axis, red shapes mark the left pinky home key and all four thumb keys for source, the right pinky home key and right thumb pair for clone, and both pinky home keys and all four thumb keys for both](./assets/outlines_asym.png)
 
 </div>
 </TabItem>
