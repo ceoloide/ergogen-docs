@@ -13,7 +13,7 @@ TODO
 ### For end users
 
 :::info
-Requires node v14.4.0+ with npm v6.14.5+ to be installed.
+Ergogen needs Node.js 24 or newer.
 :::
 
 If command line is more your thing, you can install the latest ergogen release by issuing:
