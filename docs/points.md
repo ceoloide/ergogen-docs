@@ -1235,7 +1235,7 @@ This should be generic enough to describe any ergo layout, yet hopefully easy en
 <details>
 <summary>Zone-level adjustment</summary>
 
-Here we turn and mirror a small two-by-two `matrix` zone from inside its own config.
+We can lay out both halves of an angled keyboard from one two-by-two `matrix` zone by setting `rotate` and `mirror` in the zone itself.
 The zone has no `anchor`, so it starts at `[0, 0]`, and `matrix_outer_bottom` sits right on the [rotation](#rotation) origin.
 `rotate: -20` turns the whole zone 20° clockwise around that point.
 So `matrix_outer_bottom` stays at `[0, 0]` and only turns to `-20°`.
