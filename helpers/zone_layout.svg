@@ -1613,4 +1613,146 @@
        id="path170275-4"
        sodipodi:nodetypes="cc" />
   </g>
+
+
+  <!-- thumbfan_frames_start -->
+  <g id="thumbfan_1" inkscape:label="thumbfan_1" transform="translate(238.86543,400.00000) scale(0.17201378)">
+      <rect x="0" y="0" width="600" height="467" fill="#fefefe"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(64.00,207.00) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(59.33,153.62) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(54.66,100.25) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,170.85) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,117.27) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,63.69) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,156.75) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,103.17) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,49.59) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,173.67) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,120.09) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,66.51) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,179.31) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,125.73) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,72.15) rotate(0.000)"/>
+      <line x1="277.60" y1="179.31" x2="257.86" y2="179.31" stroke="#777777" stroke-width="1.70" stroke-dasharray="4,3"/>
+      <line x1="257.86" y1="179.31" x2="257.86" y2="235.71" stroke="#777777" stroke-width="1.70" stroke-dasharray="4,3"/>
+      <g transform="translate(277.60,179.31) rotate(0.000)"><circle cx="0" cy="0" r="7.00" fill="none" stroke="#52b413" stroke-width="2.60"/><line x1="0" y1="-3.20" x2="0" y2="-11.80" stroke="#52b413" stroke-width="3.10" stroke-linecap="butt"/></g>
+      <g transform="translate(257.86,235.71) rotate(0.000)"><circle cx="0" cy="0" r="7.00" fill="none" stroke="#0589de" stroke-width="2.60"/><line x1="0" y1="-3.20" x2="0" y2="-11.80" stroke="#0589de" stroke-width="3.10" stroke-linecap="butt"/></g>
+      <text x="345.00" y="166.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="600" fill="#2c7a08">matrix_inner_bottom</text>
+      <text x="345.00" y="185.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="400" fill="#444444">[75.746, 9.818, 0°]</text>
+      <path d="M 340.00 171.00 Q 314.00 174.00 291.00 178.00" fill="none" stroke="#52b413" stroke-width="1.55" stroke-linecap="round"/><polyline points="296.70,179.87 291.00,178.00 295.74,174.32" fill="none" stroke="#52b413" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="345.00" y="240.00" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16.0" font-weight="600" fill="#0589de">Zone anchor</text>
+      <text x="345.00" y="260.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="400" fill="#333333">shift: [-7, -20]</text>
+      <text x="345.00" y="279.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="400" fill="#444444">[68.746, -10.182, 0°]</text>
+      <path d="M 340.00 246.00 Q 308.00 244.00 274.00 238.00" fill="none" stroke="#0589de" stroke-width="1.55" stroke-linecap="round"/><polyline points="278.73,241.69 274.00,238.00 279.71,236.15" fill="none" stroke="#0589de" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="thumbfan_2" inkscape:label="thumbfan_2" transform="translate(381.62708,400.00000) scale(0.17201378)">
+      <rect x="0" y="0" width="600" height="467" fill="#fefefe"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(64.00,207.00) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(59.33,153.62) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(54.66,100.25) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,170.85) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,117.27) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,63.69) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,156.75) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,103.17) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,49.59) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,173.67) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,120.09) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,66.51) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,179.31) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,125.73) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,72.15) rotate(0.000)"/>
+      <line x1="257.86" y1="235.71" x2="257.86" y2="419.01" stroke="#888888" stroke-width="1.65" stroke-dasharray="4.5,3.5"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.75" transform="translate(257.86,235.71) rotate(0.000)"/>
+      <g transform="translate(257.86,235.71) rotate(0.000)"><circle cx="0" cy="0" r="7.00" fill="none" stroke="#ff2626" stroke-width="2.60"/><line x1="0" y1="-3.20" x2="0" y2="-11.80" stroke="#ff2626" stroke-width="3.10" stroke-linecap="butt"/></g>
+      <circle cx="257.86" cy="419.01" r="6.40" fill="#fefefe" stroke="#52b413" stroke-width="2.60"/>
+      <text x="345.00" y="224.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15.0" font-weight="600" fill="#d61a1a">thumbfan_near</text>
+      <text x="345.00" y="244.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="400" fill="#444444">[68.746, -10.182, 0°]</text>
+      <path d="M 340.00 232.00 Q 314.00 234.00 291.00 236.00" fill="none" stroke="#000000" stroke-width="1.50" stroke-linecap="round"/><polyline points="296.52,238.35 291.00,236.00 296.03,232.73" fill="none" stroke="#000000" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="276.00" y="332.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14.0" font-weight="400" fill="#444444">origin: [0, -65]</text>
+      <text x="276.00" y="350.00" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.0" font-weight="400" fill="#666666">r = 65 mm</text>
+      <text x="280.00" y="417.00" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="15.0" font-weight="600" fill="#2c7a08">Shared pivot</text>
+      <text x="280.00" y="436.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="400" fill="#444444">[68.746, -75.182]</text>
+  </g>
+  <g id="thumbfan_3" inkscape:label="thumbfan_3" transform="translate(238.86543,505.00000) scale(0.17201378)">
+      <rect x="0" y="0" width="600" height="467" fill="#fefefe"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(64.00,207.00) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(59.33,153.62) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(54.66,100.25) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,170.85) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,117.27) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,63.69) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,156.75) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,103.17) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,49.59) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,173.67) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,120.09) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,66.51) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,179.31) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,125.73) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,72.15) rotate(0.000)"/>
+      <path d="M 257.86 235.71 A 183.30 183.30 0 0 1 320.56 246.77" fill="none" stroke="#888888" stroke-width="1.5" stroke-dasharray="4.5,3.5"/>
+      <line x1="257.86" y1="419.01" x2="257.86" y2="235.71" stroke="#888888" stroke-width="1.50" stroke-dasharray="4.5,3.5"/>
+      <line x1="257.86" y1="419.01" x2="320.56" y2="246.77" stroke="#888888" stroke-width="1.50" stroke-dasharray="4.5,3.5"/>
+      <path d="M 262.05 323.22 A 95.88 95.88 0 0 1 286.70 327.57" fill="none" stroke="#000000" stroke-width="1.65" stroke-linecap="round"/><polyline points="282.35,323.15 286.70,327.57 280.60,328.70" fill="none" stroke="#000000" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.55" transform="translate(257.86,235.71) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.75" transform="translate(320.56,246.77) rotate(20.000)"/>
+      <g transform="translate(257.86,235.71) rotate(0.000)"><circle cx="0" cy="0" r="7.00" fill="none" stroke="#8a8a8a" stroke-width="2.60"/><line x1="0" y1="-3.20" x2="0" y2="-11.80" stroke="#8a8a8a" stroke-width="3.10" stroke-linecap="butt"/></g>
+      <g transform="translate(320.56,246.77) rotate(20.000)"><circle cx="0" cy="0" r="7.00" fill="none" stroke="#ff2626" stroke-width="2.60"/><line x1="0" y1="-3.20" x2="0" y2="-11.80" stroke="#ff2626" stroke-width="3.10" stroke-linecap="butt"/></g>
+      <circle cx="257.86" cy="419.01" r="6.40" fill="#fefefe" stroke="#52b413" stroke-width="2.60"/>
+      <text x="378.00" y="224.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15.0" font-weight="600" fill="#d61a1a">thumbfan_home</text>
+      <text x="378.00" y="244.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.0" font-weight="400" fill="#444444">[90.977, -14.102, -20°]</text>
+      <path d="M 374.00 232.00 Q 362.00 237.00 350.00 241.00" fill="none" stroke="#000000" stroke-width="1.50" stroke-linecap="round"/><polyline points="355.92,242.00 350.00,241.00 354.14,236.65" fill="none" stroke="#000000" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="310.00" y="326.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14.0" font-weight="600" fill="#000000">splay: -20°</text>
+      <text x="310.00" y="344.00" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#555555">spread: 0, r = 65 mm</text>
+      <text x="280.00" y="417.00" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="15.0" font-weight="600" fill="#2c7a08">Shared pivot</text>
+      <text x="280.00" y="436.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="400" fill="#444444">[68.746, -75.182]</text>
+  </g>
+  <g id="thumbfan_4" inkscape:label="thumbfan_4" transform="translate(381.62708,505.00000) scale(0.17201378)">
+      <rect x="0" y="0" width="600" height="467" fill="#fefefe"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(64.00,207.00) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(59.33,153.62) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(54.66,100.25) rotate(-5.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,170.85) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,117.27) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(116.86,63.69) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,156.75) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,103.17) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(170.44,49.59) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,173.67) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,120.09) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(224.02,66.51) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,179.31) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,125.73) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.50" transform="translate(277.60,72.15) rotate(0.000)"/>
+      <path d="M 257.86 235.71 A 183.30 183.30 0 0 1 375.69 278.60" fill="none" stroke="#888888" stroke-width="1.5" stroke-dasharray="4.5,3.5"/>
+      <line x1="257.86" y1="419.01" x2="257.86" y2="235.71" stroke="#888888" stroke-width="1.50" stroke-dasharray="4.5,3.5"/>
+      <line x1="257.86" y1="419.01" x2="320.56" y2="246.77" stroke="#888888" stroke-width="1.50" stroke-dasharray="4.5,3.5"/>
+      <line x1="257.86" y1="419.01" x2="375.69" y2="278.60" stroke="#888888" stroke-width="1.50" stroke-dasharray="4.5,3.5"/>
+      <path d="M 261.92 326.04 A 93.06 93.06 0 0 1 285.85 330.26" fill="none" stroke="#000000" stroke-width="1.55" stroke-linecap="round"/><polyline points="281.50,325.84 285.85,330.26 279.75,331.39" fill="none" stroke="#000000" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 293.48 333.04 A 93.06 93.06 0 0 1 314.51 345.18" fill="none" stroke="#000000" stroke-width="1.55" stroke-linecap="round"/><polyline points="311.94,339.54 314.51,345.18 308.40,344.16" fill="none" stroke="#000000" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.55" transform="translate(257.86,235.71) rotate(0.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.55" transform="translate(320.56,246.77) rotate(20.000)"/>
+      <rect x="-25.38" y="-25.38" width="50.76" height="50.76" fill="none" stroke="#000000" stroke-width="1.75" transform="translate(375.69,278.60) rotate(40.000)"/>
+      <g transform="translate(257.86,235.71) rotate(0.000)"><circle cx="0" cy="0" r="7.00" fill="none" stroke="#8a8a8a" stroke-width="2.60"/><line x1="0" y1="-3.20" x2="0" y2="-11.80" stroke="#8a8a8a" stroke-width="3.10" stroke-linecap="butt"/></g>
+      <g transform="translate(320.56,246.77) rotate(20.000)"><circle cx="0" cy="0" r="7.00" fill="none" stroke="#8a8a8a" stroke-width="2.60"/><line x1="0" y1="-3.20" x2="0" y2="-11.80" stroke="#8a8a8a" stroke-width="3.10" stroke-linecap="butt"/></g>
+      <g transform="translate(375.69,278.60) rotate(40.000)"><circle cx="0" cy="0" r="7.00" fill="none" stroke="#ff2626" stroke-width="2.60"/><line x1="0" y1="-3.20" x2="0" y2="-11.80" stroke="#ff2626" stroke-width="3.10" stroke-linecap="butt"/></g>
+      <circle cx="257.86" cy="419.01" r="6.40" fill="#fefefe" stroke="#52b413" stroke-width="2.60"/>
+      <text x="345.00" y="86.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="600" fill="#555555">thumbfan_near</text>
+      <text x="518.00" y="86.00" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="600" fill="#555555">0°</text>
+      <text x="345.00" y="108.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="600" fill="#555555">thumbfan_home</text>
+      <text x="518.00" y="108.00" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="600" fill="#555555">-20°</text>
+      <text x="345.00" y="130.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="600" fill="#d61a1a">thumbfan_far</text>
+      <text x="518.00" y="130.00" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="600" fill="#d61a1a">-40°</text>
+      <text x="345.00" y="152.00" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#555555">r = 65 mm, chord = 22.574 mm</text>
+      <text x="438.00" y="272.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="600" fill="#d61a1a">thumbfan_far</text>
+      <text x="438.00" y="291.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="400" fill="#444444">[110.527, -25.389]</text>
+      <text x="438.00" y="308.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="400" fill="#d61a1a">heading: -40°</text>
+      <path d="M 433.00 281.00 Q 420.00 281.00 406.00 280.00" fill="none" stroke="#000000" stroke-width="1.45" stroke-linecap="round"/><polyline points="411.08,283.19 406.00,280.00 411.48,277.57" fill="none" stroke="#000000" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="278.19" y="307.76" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="600" fill="#222222" stroke="#fefefe" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">-20°</text>
+      <text x="318.38" y="321.66" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11.5" font-weight="600" fill="#222222" stroke="#fefefe" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">-20°</text>
+      <text x="280.00" y="417.00" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="15.0" font-weight="600" fill="#2c7a08">Shared pivot</text>
+      <text x="280.00" y="436.00" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="400" fill="#444444">[68.746, -75.182]</text>
+  </g>
+  <!-- thumbfan_frames_end -->
 </svg>
