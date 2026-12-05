@@ -815,8 +815,7 @@ Each name can come from only one file, so Ergogen stops if it finds both `brand/
 
 An SVG file works like an [`svg`](#shapes) shape that reads its paths from the file.
 Ergogen imports the `d` data of every `<path>` element and reads its numbers as millimeters.
-A part that places it can set `origin`, `flip_horizontally`, `flip_vertically`, `resist`, and `accuracy`, just like an `svg` part.
-Only `paths` is left out, since the file provides them.
+A part that places it takes the same options as an `svg` part, apart from `paths`, which the file provides.
 Ergogen isn't an SVG renderer, so it's picky about what else the file holds:
 
 - `width` and `height` have to be unitless or in `mm`, and they never rescale the paths.
@@ -835,7 +834,7 @@ It exports a function that builds the shape with [MakerJS](https://maker.js.org/
 const makerjs = require('makerjs')
 
 module.exports = (config, name, points, outlines, units) => {
-    // config holds the part's own keys (where, bound and the other common ones are already gone)
+    // config holds the part's own keys (where, bound, and the other common ones are already gone)
     const [width, height] = config.size || [20, 10]
     return [point => {
         // draw around [0, 0]; Ergogen moves the shape to the point afterwards
