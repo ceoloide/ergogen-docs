@@ -593,7 +593,7 @@ These can become useful later when we want to pass key-specific information to P
 
 Ergogen also sets `zone`, `col`, `row`, and the final `bind` on every key.
 `zone` and `col` hold the whole zone and column declarations (each with its `name` added), and `row` holds the row's name.
-And when a `mirror` covers a key, the key and its mirrored copy both get a `mirrored` flag (`false` on the key, `true` on the copy).
+And when Ergogen mirrors a key, it sets `mirrored` to `false` on the original and `true` on the copy.
 
 Basic **templating** is supported to make reusing existing key-level attributes easier.
 In a string attribute, wrap a key-level attribute's path in double curly braces (`{{` and `}}`), using dots to reach nested fields.
