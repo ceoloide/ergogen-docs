@@ -494,6 +494,13 @@ These are the following:
   For a more in-depth explanation, check the [outlines section](./outlines.md).
   Its default value is `10` (also overrideable with the `$default_autobind` internal variable).
 
+- **`tags`**:
+  Labels that filters can match on, so a whole group of keys (say, the thumb cluster) can be selected by one word.
+  They don't affect the layout.
+  The value can be an array of strings, or an object whose keys count as the tags.
+  For a more in-depth explanation, check the [filtering section](./outlines.md#filtering).
+  Empty by default.
+
 - **`skip`**:
   This field signals that the current point is just a "helper" and should not be included in the output.
   This can happen when a _real_ point is more easily calculable through a "stepping stone", but then we don't actually want the stepping stone to be a key itself.
