@@ -205,7 +205,7 @@ When a field expects a number, Ergogen evaluates the formula using the [units](.
 To see what the preprocessor actually did, run Ergogen in debug mode (`ergogen config.yaml -d`).
 Next to the usual outputs, it writes two files into the `source` folder.
 `raw.txt` holds the input exactly as given, and `canonical.yaml` holds the config after all the preprocessing steps.
-Here's the inheritance example from above, with a points clause added so it runs:
+We can try it on the inheritance example from above, with a `points.zones.matrix` entry added so it runs:
 
 <Tabs>
 <TabItem value="config" label="Config" default>
