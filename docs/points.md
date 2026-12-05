@@ -559,7 +559,8 @@ These are the following:
   Ergogen merges the override onto the mirrored copy after placing it, so the copy stays where it is.
   You can change `width`, `height`, or custom fields this way.
   Formulas like `1.5u` work for `width` and `height`.
-  `zone` and `col` can be relabeled (for example, through `zone.name`), but replacing either with a plain value is an error, because autobind relies on their structure.
+  You can rename the mirrored copy's zone or column by setting a field like `zone.name`.
+  Autobind needs the fields inside `zone` and `col`, so Ergogen reports an error if you replace either with a plain value.
   Empty by default.
 
 - **`colrow`**:
@@ -588,7 +589,7 @@ These are the following:
 Other than these, any extra field can be specified, containing any value.
 These can become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
 
-Besides everything declared in the config, Ergogen sets `zone`, `col`, `row`, and the final `bind` on every key by itself.
+Ergogen also sets `zone`, `col`, `row`, and the final `bind` on every key.
 `zone` and `col` hold the whole zone and column declarations (each with its `name` added), and `row` holds the row's name.
 And when a `mirror` covers a key, the key and its mirrored copy both get a `mirrored` flag (`false` on the key, `true` on the copy).
 
