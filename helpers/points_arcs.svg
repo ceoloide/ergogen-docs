@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- "Column arcs" example in docs/points.md, exported to docs/assets/points_arcs.png.
+     Traced from Ergogen v4.3.0 output (points/points.yaml) for that config, at the
+     scale of helpers/zone_layout.svg's layout_*.png frames (5.0217 px per mm).
+     Coordinates were computed from those numbers with a script, not placed by eye. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="467" viewBox="0 0 600 467">
+  <rect id="frame" x="0" y="0" width="600" height="467" style="fill:#ffffff;stroke:none" />
+  <path id="guide-arc-left" d="M 205.16,389.31 A 683.89,683.89 0 0 1 271.40,77.69" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
+  <path id="guide-arc-right" d="M 357.82,389.31 A 683.89,683.89 0 0 1 424.06,77.69" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
+  <rect id="key-left_bottom" x="161.41" y="278.88" width="90.39" height="90.39" transform="rotate(8 206.61 324.07)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-left_home" x="174.69" y="184.39" width="90.39" height="90.39" transform="rotate(16 219.88 229.59)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-left_top" x="200.99" y="92.68" width="90.39" height="90.39" transform="rotate(24 246.18 137.87)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-right_bottom" x="314.07" y="278.88" width="90.39" height="90.39" transform="rotate(8 359.26 324.07)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-right_home" x="327.35" y="184.39" width="90.39" height="90.39" transform="rotate(16 372.54 229.59)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-right_top" x="353.65" y="92.68" width="90.39" height="90.39" transform="rotate(24 398.84 137.87)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <g id="point-left_bottom" transform="rotate(8 206.61 324.07)"><circle cx="206.61" cy="324.07" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="203.56" y="301.90" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-left_home" transform="rotate(16 219.88 229.59)"><circle cx="219.88" cy="229.59" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="216.84" y="207.42" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-left_top" transform="rotate(24 246.18 137.87)"><circle cx="246.18" cy="137.87" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="243.14" y="115.70" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-right_bottom" transform="rotate(8 359.26 324.07)"><circle cx="359.26" cy="324.07" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="356.22" y="301.90" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-right_home" transform="rotate(16 372.54 229.59)"><circle cx="372.54" cy="229.59" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="369.50" y="207.42" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-right_top" transform="rotate(24 398.84 137.87)"><circle cx="398.84" cy="137.87" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="395.80" y="115.70" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <path id="orient-left_bottom" d="M 146.19,338.02 A 62.00,62.00 0 0 1 152.38,294.01" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="orient-left_bottom-head" d="M 140.03,295.97 L 152.38,294.01 L 157.26,305.52" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <text id="label-left_bottom" x="136.30" y="324.18" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:end">−8°</text>
+  <path id="orient-left_home" d="M 158.12,234.99 A 62.00,62.00 0 0 1 170.37,192.28" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="orient-left_home-head" d="M 157.87,192.49 L 170.37,192.28 L 173.60,204.35" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <text id="label-left_home" x="151.63" y="220.01" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:end">−8°</text>
+  <path id="orient-left_top" d="M 184.27,134.63 A 62.00,62.00 0 0 1 202.34,94.03" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="orient-left_top-head" d="M 189.94,92.51 L 202.34,94.03 L 203.87,106.44" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <text id="label-left_top" x="181.32" y="118.99" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:end">−8°</text>
+  <path id="orient-right_bottom" d="M 419.68,310.13 A 62.00,62.00 0 0 1 413.49,354.13" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="orient-right_bottom-head" d="M 425.84,352.18 L 413.49,354.13 L 408.61,342.62" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <text id="label-right_bottom" x="429.57" y="343.94" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">−8°</text>
+  <path id="orient-right_home" d="M 434.31,224.19 A 62.00,62.00 0 0 1 422.06,266.90" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="orient-right_home-head" d="M 434.56,266.68 L 422.06,266.90 L 418.82,254.83" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <text id="label-right_home" x="440.79" y="259.15" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">−8°</text>
+  <path id="orient-right_top" d="M 460.76,141.12 A 62.00,62.00 0 0 1 442.68,181.71" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="orient-right_top-head" d="M 455.09,183.24 L 442.68,181.71 L 441.16,169.31" style="fill:none;stroke:#ff2626;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <text id="label-right_top" x="463.70" y="176.74" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">−8°</text>
+</svg>
