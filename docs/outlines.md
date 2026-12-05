@@ -483,18 +483,53 @@ outlines:
 <details>
 <summary>Combination</summary>
 
+Combining filters lets one part select keys that no single tag, name, or regex covers.
+Still on the layout from the Tags example, the `either` part sets `where: [thumb, matrix_pinky_bottom]`, so a key only has to match one of the two filters.
+Ergogen places a 14 mm square on the two thumb keys and on `matrix_pinky_bottom`.
+The `both` part sets `where: [[alpha, /_home$/]]`, and the double brackets mean a key has to match both filters.
+Ergogen places the square on the three keys that are tagged `alpha` and whose names end in `_home`: `matrix_pinky_home`, `matrix_ring_home`, and `matrix_index_home`.
+With single brackets, `[alpha, /_home$/]` would be an OR and select all six `matrix` keys.
+In this layout, `/_home$/` alone finds the same three keys, but the `alpha` half keeps out any `home` row we later add to the thumbs.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  either:
+    - what: rectangle
+      where: [thumb, matrix_pinky_bottom]
+      size: 14
+  both:
+    - what: rectangle
+      where: [[alpha, /_home$/]]
+      size: 14
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Two panels showing the eight keys of the layout as grey squares. In the top panel, labelled OR and captioned where: [thumb, matrix_pinky_bottom], the keys matrix_pinky_bottom, thumbs_tucky, and thumbs_reachy are filled pale red with red borders. In the bottom panel, labelled AND and captioned where: [[alpha, /_home$/]], the three home-row keys matrix_pinky_home, matrix_ring_home, and matrix_index_home are filled pale red with red borders. The other keys keep thin grey outlines](./assets/outlines_filter_combination.png)
 
 </div>
 </TabItem>
