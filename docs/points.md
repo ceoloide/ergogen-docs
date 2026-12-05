@@ -965,11 +965,11 @@ Ergogen applies these adjustments in a fixed order:
 In this context, `rotate` can apply an angle to all relevant points, most often used to simulate the inter-half angle of one-piece boards.
 If specified at the zone level, it applies to the points of that zone only.
 If specified globally, it applies to all points, including the copies a zone-level `mirror` has already made.
-Like any mirrored point, those copies turn the other way.
+Like any mirrored point, those copies turn in the opposite direction from their sources.
 
 The origin of the rotation is always assumed to be `[0, 0]`.
-This should be considered for zone-level rotations, and for global ones when a zone has its own `mirror`.
-In that case, the zone's two sides only stay symmetric if its mirror axis is at `x = 0`.
+Keep that pivot in mind for zone-level rotations.
+During a global rotation, a zone with its own `mirror` only stays symmetric if that mirror axis is at `x = 0`.
 
 
 
@@ -1005,7 +1005,7 @@ The default value of `both` assumes symmetry &ndash; so the given point should a
 
 :::tip
 The `source`/`clone` pair was chosen to replace the old `left`/`right` as the canonical options for the `asym` field so as not to make any hardcoded assumptions about the spatial relationships between original and mirrored positions.
-But as aliases, `origin`/`image`, `base`/`derived`, `primary`/`secondary` and even the old `left`/`right` pairs are also supported, so feel free to use whichever makes most sense to you.
+But as aliases, `origin`/`image`, `base`/`derived`, `primary`/`secondary`, and even the old `left`/`right` pairs are also supported, so feel free to use whichever makes most sense to you.
 :::
 
 And this concludes point definitions.
