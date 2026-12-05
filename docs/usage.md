@@ -32,6 +32,11 @@ For the full set command line options available, see `ergogen --help`.
 
 ### For development
 
+:::info
+Ergogen needs Node.js 24 or newer.
+`npm install` also needs git, because it fetches two dependencies (`hull` and `kle-serial`) straight from GitHub.
+:::
+
 If you want to sneak a peek of the features being developed on the cutting edge, or would like to contribute stuff, you can clone the repo locally by:
 
 ```shell
@@ -40,9 +45,23 @@ cd ergogen
 npm install
 ```
 
+The clone starts on `develop`, the default branch, where new work lands first.
+
 To use this local copy, you would call `node src/cli.js` instead of the global `ergogen` command.
 So the above example would change to:
 
 ```shell
 node src/cli.js input.yaml -o output_folder
 ```
+
+To run the tests, use:
+
+```shell
+npm test
+```
+
+For a coverage report as well, use `npm run coverage` instead.
+It prints a summary table and writes a browsable HTML report to the `coverage` folder.
+
+If you'd like to contribute a change, open the pull request against `develop`, as a straight chain of commits rebased on its latest state, and keep the test coverage at 100%.
+The [contributions](https://github.com/ergogen/ergogen#contributions) section of the README has the details.
