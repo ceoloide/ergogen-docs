@@ -446,9 +446,9 @@ You can still declare zone-wide bottom/home/top rows to apply to the ring/middle
 :::
 
 When multiple levels define the same attribute and there is a "collision", simple values (like booleans, numbers, or strings) replace the old ones, while composites (arrays or objects) apply this same extension mechanism recursively, element-wise.
-So when `key = 1` is extended by `key = 2`, the result is `key = 2`.
-But if `key = {a: 1}` is extended by `key = {b: 2}`, the result is `key = {a: 1, b: 2}`.
-Lastly, if `key = {a: 1}` is extended by `key = {a: $unset, b: 2}`, the result is `key = {b: 2}`.
+So when `custom = 1` is extended by `custom = 2`, the result is `custom = 2`.
+But if `custom = {a: 1}` is extended by `custom = {b: 2}`, the result is `custom = {a: 1, b: 2}`.
+Lastly, if `custom = {a: 1}` is extended by `custom = {a: $unset, b: 2}`, the result is `custom = {b: 2}`.
 
 
 
@@ -456,7 +456,7 @@ Lastly, if `key = {a: 1}` is extended by `key = {a: $unset, b: 2}`, the result i
 
 ### Keys
 
-Keys can contain any metadata as attributes (which may become useful later down the line), but only a handful has meaning when laying out positions.
+Keys can carry extra metadata, but only a handful of attributes affect how Ergogen lays them out.
 These are the following:
 
 - **`stagger`**:
@@ -529,9 +529,9 @@ These are the following:
   For actual outlines to be cut (or used as a basis for cases), see the [outlines section](./outlines.md).
   :::
 
-Other than these, any extra field can be specified, containing any value, as long as its name isn't one of seven reserved ones.
+You can add custom key-level attributes with any value, as long as you avoid seven reserved names.
 The structural names `key`, `zones`, `columns`, and `rows` only make sense higher up in the points hierarchy, while `zone`, `col`, and `row` hold metadata that Ergogen fills in for every point.
-Using any of them as an attribute name in one of the five places that take key-level attributes (levels 2 to 6 in the [inheritance](#inheritance) list) stops Ergogen with an error.
+Ergogen stops with an error if you use one of them at levels 2 to 6 in the [inheritance](#inheritance) list.
 
 The easiest one to trip over is `key` inside a row, since rows don't take a `.key` suffix (see the caution under [inheritance](#inheritance)).
 For example, the following zone puts `width` one level too deep:
@@ -543,7 +543,7 @@ points.zones.matrix:
 ```
 
 Ergogen stops with `Error: Reserved key "key" within field "points.zones.matrix.rows.home": this block is already a key-level config; move its fields up one level!`.
-Moving `width` up one level, just like the message says, gives a `2u` wide home key:
+With `width` one level up, the home key is `2u` wide:
 
 ```yaml
 points.zones.matrix:
@@ -553,7 +553,7 @@ points.zones.matrix:
 
 Inside a key-level `mirror` override, Ergogen only checks for the four structural names, so `mirror.row` can still give mirrored keys a different `row`.
 And Ergogen only looks at the top level of each block, so custom fields holding nested data, such as `custom.key`, are fine.
-These can become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
+Custom attributes become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
 
 Basic **templating** is supported to make reusing existing key-level attributes easier.
 Anything within double curly braces (`{{` and `}}`) inside a string is interpreted as a reference to, and is replaced by the key-level attribute of the same name.
