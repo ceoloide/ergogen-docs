@@ -507,7 +507,9 @@ These are the following:
 
 - **`mirror`**:
   Provides a way to override any key-level attributes for mirrored keys (see [Mirroring](#mirroring)).
-  The override is merged onto the mirrored copy's attributes once the copy is placed, so it changes metadata like `width` and `height` (formulas such as `1.5u` work) or custom fields, but not the position.
+  Ergogen merges the override onto the mirrored copy after placing it, so the copy stays where it is.
+  You can change `width`, `height`, or custom fields this way.
+  Formulas like `1.5u` work for `width` and `height`.
   `zone` and `col` can be relabeled (for example, through `zone.name`), but replacing either with a plain value is an error, because autobind relies on their structure.
   Empty by default.
 
@@ -529,20 +531,21 @@ These are the following:
   Helper values to signify the keycap width/height intended for the current position(s).
 
   :::caution
-  Ergogen uses these values for the **demo** representation of the calculated key positions, and the [`hull`](./outlines.md#shapes) shape wraps each listed key's `width` by `height` rectangle by default.
+  Ergogen uses `width` and `height` to draw the keycaps in the **demo**.
+  By default, the [`hull`](./outlines.md#shapes) shape also wraps each covered key's `width` by `height` rectangle.
   Other shapes, like a `rectangle` on every key, ignore them and keep their own size settings (see the [outlines section](./outlines.md)).
   :::
 
 Other than these, any extra field can be specified, containing any value.
 These can become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
 
-Besides everything declared in the config, Ergogen sets a few fields on every key by itself.
+Besides everything declared in the config, Ergogen sets `zone`, `col`, `row`, and the final `bind` on every key by itself.
 `zone` and `col` hold the whole zone and column declarations (each with its `name` added), and `row` holds the row's name.
-After layout, autobind fills in `bind` as described above.
 And when a `mirror` covers a key, the key and its mirrored copy both get a `mirrored` flag (`false` on the key, `true` on the copy).
 
 Basic **templating** is supported to make reusing existing key-level attributes easier.
-Anything within double curly braces (`{{` and `}}`) inside a string attribute is read as a dotted path into the key's attributes and replaced by the value found there.
+In a string attribute, wrap a key-level attribute's path in double curly braces (`{{` and `}}`), using dots to reach nested fields.
+Ergogen replaces it with the value found there.
 This is how `{{col.name}}_{{row}}` automatically expands to something like `pinky_home` in the case of `colrow`, or how `{{zone.name}}_{{colrow}}` expands to something like `keywell_pinky_home` in the case of `name`.
 Numbers and booleans come through as text, `0` and `false` included, while an unknown path becomes empty text.
 
