@@ -16,7 +16,8 @@ cy: 17 # 17mm Choc Y spacing
 ```
 
 But we can add any other (or modify these predefined ones), or even use an existing measure in calculating a new value (for example, `double: 2 u`).
-Recall how each string that can be interpreted as a math formula will be treated like a number, so this is a great way to add math-level variables to your config.
+Any string that reads as a math formula is treated like a number (see [Preprocessing](./preprocessing.md)).
+For example, these formulas give us `10` for `a` and `15` for `b`:
 
 ```yaml
 units:
@@ -24,7 +25,15 @@ units:
   b: a * 1.5
 ```
 
-In fact, there are also a few internal variables that rely on previous units and formulas to provide easily overrideable default values to certain key-level attributes (for further explanation, see the [points section](./points.md)):
+Ergogen works through the units from top to bottom: the predefined ones first, then yours in the order you wrote them.
+So a formula can only use names that come before it (put `b` above `a` and Ergogen stops with `Undefined symbol a`).
+Overriding a predefined unit keeps it in its original place, so everything computed from it picks up the new value.
+If the same name shows up in both `units` and `variables`, the value in `variables` wins.
+To see the resolved values, use the `ergogen` command with `-d` (debug mode) and open `points/units.yaml` in the output folder.
+
+Ergogen also has a few internal variables that set the defaults for key-level attributes (see the [points section](./points.md)), and you can override them like any other unit.
+Four of them are built on `u`, so `u: 20` alone also turns `$default_spread` and `$default_padding` into `20`, and `$default_height` and `$default_width` into `19`.
+Here are all seven internal variables with their default values:
 
 ```yaml
 $default_stagger: 0,
