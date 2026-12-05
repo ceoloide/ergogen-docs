@@ -1005,20 +1005,42 @@ This should be generic enough to describe any ergo layout, yet hopefully easy en
 <details><summary>Zone-level adjustment</summary>
 <p>
 
-arst neio
+Here we turn and mirror a small two-by-two `matrix` zone from inside its own config.
+The zone has no `anchor`, so it starts at `[0, 0]`, and `matrix_outer_bottom` sits right on the [rotation](#rotation) origin.
+`rotate: -20` turns the whole zone 20° clockwise around that point.
+So `matrix_outer_bottom` stays at `[0, 0]` and only turns to `-20°`.
+Meanwhile, `matrix_inner_bottom` swings down from `[19, 0, 0°]` to `[17.85, -6.5, -20°]`.
+
+The zone's `mirror` runs after its `rotate`, so `ref` finds `matrix_inner_bottom` in that new spot.
+Adding half of `distance: 3u` (28.5mm) to its x puts the [mirror axis](#mirroring) at `x = 46.35`.
+`mirror_matrix_inner_bottom` lands at `[74.85, -6.5, 20°]`, 57mm (`3u`) away from its source.
+`mirror_matrix_outer_bottom` ends up furthest out, at `[92.71, 0, 20°]`.
+The mirrored keys turn 20° counterclockwise instead, so both halves lean in towards the axis.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        outer:
+        inner:
+      rows:
+        bottom:
+        top:
+      rotate: -20
+      mirror:
+        ref: matrix_inner_bottom
+        distance: 3u
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Zone-level adjustment example, with three stacked panels: the upright two-by-two zone, the zone turned 20° clockwise around a green ring at [0, 0] over its upright state in grey, and the turned zone with its blue mirror image across a dashed axis, a dashed bracket marking the 3u between matrix_inner_bottom and its copy](./assets/points_zone_adjust.png)
 
 </div>
 </TabItem>
