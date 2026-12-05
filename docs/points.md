@@ -89,11 +89,13 @@ In a full, object anchor declaration, the following fields can be used:
   - a `parts` array containing the sub-anchors we want to aggregate, and 
   - a `method` string to indicate *how* we want to aggregate them.
 
-  The only method implemented so far is `average`, which is the default anyway, so the `method` can be omitted for now.
+  Two methods are available:
 
-  :::note
-  Averaging applies to both the `x`/`y` coordinates *and* the `r` rotation.
-  :::
+  - **`average`** is the default, so the `method` can be omitted.
+    It averages the parts' `x`/`y` coordinates *and* their `r` rotation (with no parts at all, the result is `[0, 0, 0°]`).
+  - **`intersect`** takes exactly two parts and draws a line through each, along the direction it's facing.
+    The result is where the two lines cross, always facing up (0°).
+    Each line reaches 1000 mm either way from its part, so parallel parts, or ones that would only meet farther away than that, are an error.
 
 - **`orient`** is a kind of pre-rotation, meaning it happens before any shifting is done.
   The value can be:
@@ -247,6 +249,49 @@ anchor:
 <div style={{textAlign: 'center'}}>
 
 ![Anchor averaging example](./assets/anchor_average.png)
+
+</div>
+</TabItem>
+</Tabs>
+
+</details>
+
+<details>
+<summary>Intersecting</summary>
+
+Averaging lands us between the parts, but sometimes we want the spot two parts are *pointing at* instead, like where the center lines of two splayed columns would meet.
+That's what `method: intersect` is for.
+The two parts here are sub-anchors rather than existing points: the first (green) ends up at `[-10, 0, -45°]` and the second (blue) at `[10, 0, 45°]`, so both face up and inwards.
+Ergogen draws a line through each part along the way it's facing, and the spot where the two lines cross, `[0, 10, 0°]`, becomes our starting point.
+
+The parts' rotations only steer the lines, so the intersection always faces straight up.
+If we want a different heading, we add it afterwards, just like after averaging.
+Here we shift another 10 mm up and turn around, which leaves us at `[0, 20, 180°]`.
+
+If the lines never meet, Ergogen stops with an error that names the anchor, for example `The points under "points.zones.matrix.anchor.aggregate.parts" do not intersect!` when this is the anchor of a zone called `matrix`.
+A third part is an error too: `Intersect expects exactly two parts, but it got 3!`
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+anchor:
+  aggregate:
+    method: intersect
+    parts:
+      - shift: [-10, 0]
+        rotate: -45
+      - shift: [10, 0]
+        rotate: 45
+  shift: [0, 10]
+  rotate: 180
+```
+
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+<div style={{textAlign: 'center'}}>
+
+![Anchor intersect example: lines through two angled parts cross at the result, which is then shifted up and turned around](./assets/anchor_intersect.png)
 
 </div>
 </TabItem>
