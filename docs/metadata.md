@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # Metadata
 
-The `meta` top level key can contain arbitrary metadata documenting the keyboard in question.
+The `meta` top level key can contain arbitrary metadata documenting the keyboard in question, from e-mail addresses and GitHub links to your Nan's favorite pie recipe.
 A `meta` block looks something like the following:
 
 ```yaml
@@ -25,7 +25,7 @@ The only fields Ergogen interprets and uses from it are:
 - **`author`**: Like `version`, this one ends up in the title block, in its `company` field.
   It defaults to `Unknown`.
 
+:::note
 Ergogen uses the PCB's name (its key under `pcbs`) for the title block's `title`.
 The `kicad8` template also adds the date of the run, and records the Ergogen version that wrote the file as `generator_version`.
-
-Beyond these three, feel free to dump anything here from e-mail addresses and GitHub links to your Nan's favorite pie recipe.
+:::
