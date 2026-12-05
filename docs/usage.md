@@ -22,7 +22,7 @@ If command line is more your thing, you can install the latest ergogen release b
 npm i -g ergogen
 ```
 
-After this, you will be able to use the `ergogen` command, for example by specifying an input config and an output folder like so:
+Once it's installed, you can pass an input config and an output folder to the `ergogen` command like so:
 
 ```shell
 ergogen input.yaml -o output_folder
@@ -79,7 +79,7 @@ Here's the full set of command line options, which `ergogen --help` lists too:
 For which files land in the output folder in each mode, see the [output section](./formats.md#output).
 
 When a run goes through, `ergogen` exits with `0`.
-Otherwise the exit code says where it stopped, which comes in handy when you call Ergogen from a script:
+Otherwise, the exit code says where it stopped, which comes in handy when you call `ergogen` from a script:
 
 - `1` means no config was given.
 - `2` means the config is missing or can't be read (a broken bundle lands here too).
