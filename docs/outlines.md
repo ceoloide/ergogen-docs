@@ -391,9 +391,9 @@ Now let's see how those `<part>`s are made.
 
 Each part has the following common attributes:
 
-- **`what`**: declares *what* shape we want to place (`outline` by default, so a part with only a `name` reuses an existing outline).
+- **`what`** tells Ergogen which shape to place (`outline` by default, so a part with only a `name` reuses an existing outline).
   Valid values are the [shapes](#shapes) `rectangle`, `circle`, `polygon`, `outline`, `path`, `hull`, and `svg`, plus the names of the built-in library outlines and of any outlines from a bundle.
-  If you misspell it, Ergogen's error message lists every valid name.
+  If we misspell it, Ergogen's error message lists every valid name.
 
 - **`where`**: declares *where* we want to place those shapes &ndash; this is where we can use the previously discussed filters.
 
@@ -439,12 +439,13 @@ If `true`, the corresponding binding rectangles are added to each relevant side 
   This field makes it possible to place shapes not only **at** certain filtered points, but also **below** or **next to** those points.
   :::
 
-- **`scale`**: an optional multiplier (`1` by default, for no scaling) for the whole outline built so far, earlier parts included.
+- **`scale`** multiplies the size of the whole outline built so far, earlier parts included (`1` by default, for no scaling).
   Ergogen scales about `[0, 0]`, so shapes away from it move as well.
   At `scale: 2`, a shape centered 30 millimeters right of `[0, 0]` doubles in size and ends up centered at 60 millimeters.
 
-- **`expand`**: a number in millimeters by which to expand (or shrink, if the number is negative) the whole outline built so far, once any `scale` is done.
-  Differs from `scale`ing because it draws an external (or internal) "outline" for the starting shape, thereby usually changing the shape itself, too, not just its size.
+- **`expand`** grows the whole outline built so far by the given distance in millimeters, after any `scale`.
+  A negative value shrinks it.
+  Unlike `scale`, it draws a new boundary outside (or inside) the starting shape, so it usually changes the shape as well as its size.
   For more info, see the relevant [Maker.JS docs](https://maker.js.org/docs/advanced-drawing/#Expanding%20paths).
 
 - **`joints`**: a companion to `expand`, specifying which type of treatment to apply to the joints during expansion/shrinking.
@@ -453,7 +454,7 @@ If `true`, the corresponding binding rectangles are added to each relevant side 
   - `1` or `pointy` means the corners will stay (thereby still having **one** joint); and
   - `2` or `beveled` means the corners will get beveled (thereby having **two** joints).
 
-- **`fillet`**: this number (if greater than the default zero) rounds the outline's corners with the given radius.
+- **`fillet`** rounds the outline's corners with the given radius, if it's above the default of `0`.
   It comes last, after `scale` and `expand`, and like them it works on the whole outline built so far.
   If the radius is larger than either of the corner's neighboring line segments, that corner is skipped.
 
@@ -463,7 +464,7 @@ If `true`, the corresponding binding rectangles are added to each relevant side 
 
   :::tip
   To round (or scale, or expand) just one part, build it in its own outline first, then add that outline as a part.
-  Start that outline's name with `_` to make it "private", so it isn't exported on its own.
+  Making that outline ["private"](#syntactic-sugar) keeps it out of the exports.
   :::
 
 
