@@ -671,7 +671,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Three panels over the same eight keys drawn as grey squares, with red dots on the seven listed keys: wrap draws a black hull around the key squares, centers draws a smaller black hull through the red dots, and tight follows the wrap hull but dips in between the pinky column and the thumb keys and beside the index column](./assets/outlines_hull.png)
+![Three panels over the same eight keys drawn as gray squares, with red dots on the seven listed keys: wrap draws a black hull around the key squares, centers draws a smaller black hull through the red dots, and tight follows the wrap hull but dips in between the pinky column and the thumb keys and beside the index column](./assets/outlines_hull.png)
 
 </div>
 </TabItem>
