@@ -263,7 +263,7 @@ So, for example, writing `[something, other]` would mean that all points are ret
 <p>
 
 Negation is handy when a part should cover all but a few keys, for example because the pinky column gets its own cutouts in a separate part.
-Using the layout from the Tags example, `where: -/pinky/` leaves out the two keys with `pinky` in their name, `matrix_pinky_bottom` and `matrix_pinky_home`.
+With the layout from the Tags example, we can use `where: -/pinky/` to leave out the two keys with `pinky` in their names (`matrix_pinky_bottom` and `matrix_pinky_home`).
 Ergogen places a 14 mm square on the other six: the four `ring` and `index` keys of the `matrix` zone and the two thumb keys.
 The `-` works the same way in front of a plain name or tag, so `where: -thumb` selects only the six `matrix` keys.
 
