@@ -43,8 +43,7 @@ If both keys define the same name, the value from `variables` wins.
 
 ### [`points`](./points.md)
 Describes the core of the layout: the positions of the keys.
-If you leave out `points`, Ergogen stops with `Input does not contain a points clause!`.
-If `points` produces no points, Ergogen stops with `Input does not contain any points!`.
+If you leave out `points`, or if `points` produces no points, Ergogen stops with an error message.
 
 ### [`outlines`](./outlines.md)
 Uses the specified `points` to generate plate, case, and PCB outlines.  
