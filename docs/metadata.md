@@ -29,4 +29,3 @@ Ergogen uses the PCB's name (its key under `pcbs`) for the title block's `title`
 The `kicad8` template also adds the date of the run, and records the Ergogen version that wrote the file as `generator_version`.
 
 Beyond these three, feel free to dump anything here from e-mail addresses and GitHub links to your Nan's favorite pie recipe.
-Ergogen won't complain, but it won't use those fields either.
