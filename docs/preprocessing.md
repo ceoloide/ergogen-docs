@@ -198,6 +198,5 @@ The result of the preprocessor is *almost* just a plain JSON object.
 The only semantic difference is how numbers are handled. For example, the value `3 * 2` would lead to a string type in JSON, but since it's a mathematical formula, it can also be interpreted as a number.
 The formula stays a string through preprocessing.
 When a field expects a number, Ergogen evaluates the formula using the [units](./units.md) defined so far as variables.
-Formulas can even call the [triangle solvers](./units.md#functions) to work out angles and lengths.
 
 Otherwise, we can begin with the actual keyboard-related layout...
