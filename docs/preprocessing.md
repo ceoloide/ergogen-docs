@@ -11,11 +11,12 @@ This consists of four steps, run in order, each working on the result of the one
 
 
 2. **Inheritance**: the `$extends` key can be used in any declaration to inherit values from another declaration. Extension happens according to the following rules:
-    - if the new value is `undefined`, the old value will be used as a default;
-    - if both values are defined (and have the same type), the new one will override the old;
-    - if both values have different types, the new value will take precedence;
-    - if the new value is `$unset`, the resulting value will be `undefined`, regardless of previous type;
-    - for arrays or objects, extension is called for each child element recursively.
+    - if the new value is missing or `null`, the old value is kept (an empty YAML value like `key:` is `null`, so it doesn't erase anything);
+    - if the new value is `$unset`, the key is removed, whatever the old value was;
+    - if the two values have different types, the new value replaces the old one;
+    - if both values are objects, they are merged key by key, recursively;
+    - if both values are arrays, they are merged index by index, recursively, so a `null` element keeps the old element in its slot;
+    - and if both values are plain values of the same type (two numbers, say), the new one wins.
 
    The actual value of the `$extends` key should be the full absolute path of the declaration we wish to inherit from (using the above mentioned, nested "dot notation" if necessary). For example:
 
@@ -30,6 +31,18 @@ This consists of four steps, run in order, each working on the result of the one
     ```
 
    This declaration will lead to `child` containing all three letter keys: `{a: 1, b: 2, c: 3}`.
+
+   The array rule is the one that tends to catch people out, since a shorter list only replaces the first few elements and nothing gets appended:
+
+    ```yaml
+    parent:
+        list: [a, b, c]
+    child:
+        $extends: parent
+        list: [x]
+    ```
+
+   Here, `child.list` ends up as `[x, b, c]`, not `[x]` or `[a, b, c, x]`.
 
 
 3. **Parameterization**: allows regex replacements within declarations. Take the following declaration as a starting point:
