@@ -531,7 +531,8 @@ These are the following:
 
 You can add custom key-level attributes too, for example to pass key-specific information to PCB footprints (like which nets the current key should belong to).
 They can hold any value, but seven names are reserved.
-The structural names `key`, `zones`, `columns`, and `rows` only make sense higher up in the points hierarchy, while `zone`, `col`, and `row` hold metadata that Ergogen fills in for every point.
+Ergogen uses `key`, `zones`, `columns`, and `rows` to structure the higher levels of `points`.
+It fills in `zone`, `col`, and `row` as metadata for every point.
 Ergogen stops with an error if you use one of them at levels 2 to 6 in the [inheritance](#inheritance) list.
 
 The easiest one to trip over is `key` inside a row, since rows don't take a `.key` suffix (see the caution under [inheritance](#inheritance)).
