@@ -210,9 +210,10 @@ So, for example, writing `[something, other]` would mean that all points are ret
 <details><summary>Tags</summary>
 <p>
 
-We'll use one small layout for these filter examples: a 3×2 `matrix` zone with every key tagged `alpha`, and two thumb keys tagged `thumb` below the index column.
-We set the `thumb` tag only once, in the `thumbs` zone's `key.tags`, and both thumb keys inherit it.
-So with `where: thumb`, Ergogen places a 14 mm square on `thumbs_tucky` and `thumbs_reachy`, and nothing on the `alpha` keys.
+We can use tags to place switch cutouts on just the thumb keys.
+The layout we'll reuse for these filter examples has a 3×2 `matrix` zone with every key tagged `alpha`, and a `thumbs` zone of two keys below the index column.
+We set `thumb` once in the `thumbs` zone's `key.tags`, and both thumb keys inherit it.
+With `where: thumb`, Ergogen places a 14 mm square on each of them, `thumbs_tucky` and `thumbs_reachy`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
