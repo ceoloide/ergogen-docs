@@ -16,7 +16,7 @@ points:
 ```
 
 JSON works too, since any JSON document is also valid YAML.
-The same config in JSON looks like this:
+We can write the same zone in JSON:
 
 ```json
 {"points": {"zones": {"matrix": {}}}}
@@ -39,8 +39,8 @@ If none of this works out, Ergogen stops right away with one of these errors:
 - `Input doesn't resolve into an object!` means the text parsed, but into something other than a set of keys, such as a YAML list, a lone value, or an empty file.
 - `Input appears to be empty!` means the config is an object with no keys, such as `{}`.
 
-Need loops or functions to build your layout?
-Ergogen doesn't care where the YAML or JSON came from, so you can write a script in any language that prints the config and hand Ergogen the result.
+If you want a loop to build a row of keys, you can write a script in any language that prints the config as YAML or JSON.
+Ergogen doesn't care where the text came from, so just hand it the result.
 
 - bundles
     - zip/ekb
