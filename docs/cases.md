@@ -18,13 +18,13 @@ cases:
     case_name:
         - what: outline # default option
           name: <outline ref>
-          extrude: num # default = 1
-          shift: [x, y, z] # default = [0, 0, 0]
-          rotate: [ax, ay, az] # default = [0, 0, 0]
+          extrude: num # default = 1, in mm
+          shift: [x, y, z] # default = [0, 0, 0], in mm
+          rotate: [ax, ay, az] # default = [0, 0, 0], in degrees
           operation: add | subtract | intersect # default = add
         - what: case
           name: <case_ref>
-          # extrude makes no sense here...
+          # no extrude here, the case already has its height
           shift: # same as above
           rotate: # same as above
           operation: # same as above
@@ -32,20 +32,28 @@ cases:
     ...
 ```
 
-:::note
-Individual case parts can be both arrays or objects, just like with outline parts previously.
-Use whichever is more convenient.
-:::
-
 When the `what` is `outline`, `name` specifies which outline to import onto the xy plane, while `extrude` specifies how much it should be extruded along the z axis.
+Leaving `extrude` out gives 1 mm, and so does `extrude: 0` (Ergogen treats zero as not set).
+If `name` doesn't match any outline, Ergogen stops with `Field "cases.<case_name>.<part>.name" does not name a valid outline!`.
+
 When the `what` is `case`, `name` specifies which previously defined case to use.
-After having established our base 3D object, it is (relatively!) `rotate`d, `shift`ed, and combined with what we have so far according to `operation`.
+"Previously" is meant literally: Ergogen builds cases from top to bottom, so the case we reuse has to appear earlier in the config.
+That case already has its height, so the part takes no `extrude`, and setting one stops with `Field "cases.<case_name>.<part>.extrude" should not be used when what=case!`.
+
+After having established our base 3D object, Ergogen first `rotate`s it, then `shift`s it, and finally combines it with what we have so far according to `operation`.
+The rotation is relative to the part itself: it turns around the center of its own bounding box in x and y, at z = 0.
+So `rotate: [0, 0, 90]` spins a part in place instead of swinging it around the origin.
+`rotate` takes one angle per axis, in degrees, while `shift` is in mm.
+Both accept formulas and units, so something like `shift: [1u, 0, 2]` works too.
+The first part's `operation` is ignored, since there's nothing to combine it with yet: it simply becomes the starting solid.
+
 If we only want to use an object as a building block for further objects, we can employ the same "start with an underscore" trick we learned at the outlines section to make it "private".
 
 Individual case parts can again be listed as an object instead of an array, if that's more comfortable for inheritance/reuse (just like for outlines).
 And speaking of outline similarities, the `[+, -, ~]` plus name shorthand is available again.
 First it will try to look up cases, and then outlines by the name given.
 Stacking is omitted as it makes no sense here.
+Any key a part doesn't know stops Ergogen with an `Unexpected key` error, so a typo can't slip through unnoticed.
 
 ## Examples
 
