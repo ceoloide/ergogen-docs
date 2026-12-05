@@ -171,12 +171,12 @@ This consists of four steps, run in order, each working on the result of the one
    The whole value has to be the call, so text after the closing parenthesis is an error.
    If a referenced field is itself a `$concat`, Ergogen resolves that one first.
 
-   If a `$concat` call fails, Ergogen stops and reports one of the following errors:
+   Ergogen stops with an error when a `$concat` call has:
 
-    - Broken syntax, such as a missing parenthesis or an unterminated quote, gives `Invalid $concat expression "<value>" at "<field>": <reason>!`.
-    - A path that doesn't exist gives `Could not resolve reference "<path>" in $concat at "<field>"!`.
-    - A path that leads to an object or a list gives `Reference "<path>" in $concat at "<field>" should be a string, number or boolean, not <type>!`.
-    - Fields that reference each other in a loop give `Circular dependency detected in $concat expression "<value>" at "<field>"!`.
+    - broken syntax, such as a missing parenthesis or an unterminated quote;
+    - a path that doesn't exist;
+    - a path that leads to an object or a list;
+    - or references that loop back on themselves.
 
    :::tip
    Inside a YAML flow collection (`[...]` or `{...}`), the commas in a `$concat` call would split the value, so wrap the whole expression in quotes: `['$concat(meta.name, "_a")']`.
