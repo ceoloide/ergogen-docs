@@ -63,8 +63,8 @@ This consists of four steps, run in order, each working on the result of the one
 
    `inner_thumb` ends up with `{padding: 19, spread: 18, stagger: 5}`.
 
-   An `$extends` can sit at any depth, even inside a declaration that is itself inherited.
-   Ergogen resolves the nested ones first, so `derived` below gets the finished `shape`:
+   You can use `$extends` at any depth, even inside a parent declaration.
+   Ergogen resolves the parent's nested `$extends` first, so `derived` inherits the finished `shape`:
 
     ```yaml
     shared:
