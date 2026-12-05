@@ -95,10 +95,10 @@ Ergogen then uses the parameter's type to decide how to read text values:
   If a word like `yes` doesn't evaluate, Ergogen stops with an `Undefined symbol yes` error.
 - For an ***array***, ***object***, or ***anchor***, Ergogen reads the text as YAML, so `"[{{row}}, 2]"` becomes a list.
 
-Values given as plain YAML numbers, booleans, lists, or maps skip both steps.
+Ergogen skips templating and type conversion for plain YAML numbers, booleans, lists, or maps.
 A string that already reads as a number, like `"10"` or `2 * 3`, skips both steps too and reaches the footprint as text.
 On an `mx` switch, that means `reverse: "0"` turns reversing on.
-Use `10` or `6` for numbers and `true` or `false` for booleans.
+Use plain YAML numbers like `10` or `6` and plain YAML booleans like `true` or `false`.
 
 After both outlines and footprints are placed, only some fine-tuning is left for Ergogen to do:
 
