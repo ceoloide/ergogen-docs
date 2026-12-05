@@ -75,6 +75,31 @@ pcbs.<pcb_name>.footprints:
 ```
 :::
 
+A footprint's `params` can also hold a `mirror` object.
+Its values override the normal ones whenever the footprint lands on a [mirrored point](./points.md#mirroring), just like the key-level `mirror` attribute does for points.
+Say each half of a split board carries its own Pro Micro, mounted face up on the left and flipped face down on the right.
+Mirroring places the same footprint on the right without flipping it, so the flip has to come from the footprint's `orientation` parameter.
+
+In the following config, the `where` filter only matches the left `controller` point, so `asym: both` is what adds its mirrored copy:
+
+```yaml
+points:
+  zones.controller: # a single point for the left controller
+  mirror: 50 # mirror axis at x = 50
+pcbs.main.footprints:
+  mcu:
+    what: promicro
+    where: controller
+    asym: both
+    params:
+      orientation: up # face up on the left
+      mirror:
+        orientation: down # flipped face down on the right
+```
+
+Ergogen merges `mirror` onto the rest of `params` with the same rules as [inheritance](./preprocessing.md), so you only need to list what changes.
+The footprint only ever sees the merged result, never the `mirror` key itself.
+
 After both outlines and footprints are placed, only some fine-tuning is left for Ergogen to do:
 
 - Globally show or hide all footprint references on the final PCB according to the `references` key.
