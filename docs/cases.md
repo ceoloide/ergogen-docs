@@ -114,8 +114,9 @@ Here we build one for a unibody board, where both halves of a split layout sit o
 
 The points are a small matrix of three columns and two rows, and `mirror` copies it to the right, so the two index columns end up `3u` (57 mm) apart, center to center.
 `_keys` puts an 18 mm square on every key, and `bound: true` closes the 1 mm gaps between neighbors, so each half becomes one shape.
-`_bridge` is a `3u` wide, 24 mm tall rectangle centered halfway between the two index home keys (`aggregate.parts` averages the two points), so it reaches into both index columns and ties the halves together.
-`board` combines the two into the outline of the whole keyboard.
+`_bridge` is a `3u` wide, 24 mm tall rectangle that reaches into both index columns to tie the halves together.
+`aggregate.parts` averages the positions of the two index home keys to center the bridge between them.
+`board` combines `_keys` and `_bridge` into the outline of the whole keyboard.
 `_wall` is `board` grown by 3 mm on every side, which becomes the outer edge of the case.
 `_holes` puts a 14 mm square, the usual switch cutout, on every key.
 
