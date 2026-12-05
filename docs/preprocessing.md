@@ -50,7 +50,8 @@ This consists of four steps, run in order, each working on the result of the one
    Ergogen never appends items when merging arrays.
 
    `$extends` can take a list of targets, so we can layer thumb-key settings over a set of key defaults.
-   Ergogen applies the targets from left to right, so later targets override earlier ones, then applies the child's own values:
+   Ergogen applies the targets from left to right, with later targets overriding earlier ones.
+   It applies the child's own values last:
 
     ```yaml
     key_defaults: {padding: 19, spread: 19}
