@@ -207,7 +207,7 @@ Next to the usual outputs, it writes two files into the `source` folder.
 `raw.txt` holds the input exactly as given, and `canonical.yaml` holds the config after all the preprocessing steps.
 We can reuse the same two-key layout for wired and wireless versions of a split keyboard half.
 `tiny_wireless` keeps the switches from `tiny` with `$extends`, drops the TRRS jack with `$unset`, and adds a battery connector.
-`$concat` builds `meta.version`, which Ergogen writes into the KiCAD title block of both boards as the revision:
+`$concat` builds `meta.version`, which Ergogen writes into the KiCad title block of both boards as the revision:
 
 <Tabs>
 <TabItem value="config" label="Config" default>
