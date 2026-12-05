@@ -23,7 +23,7 @@ Throughout this doc, we'll often reference points in the form `[x, y, r°]`.
 </div>
 
 Points are an important part of keyboard creation as they can later be used to position shapes (to form board outlines) and PCB footprints &ndash; optionally by using filters to use only a subset.
-But thing would get pretty tedious if we had to lay out each point manually, and downright horrific if any kind of trigonometry came into play!
+But things would get pretty tedious if we had to lay out each point manually, and downright horrific if any kind of trigonometry came into play!
 So Ergogen tries to do as much of the heavy lifting as it can while providing more comfortable declaration alternatives.
 
 <br />
@@ -76,7 +76,10 @@ Anchors can be parsed from the following data types:
 
 ### Attributes
 
-In a full, object anchor declaration, the following fields can be used:
+When we declare an anchor as an object, we can use the following fields.
+Every number in them can also be a formula with [units](./units.md), so `shift: [u/2, -cy]` means `[9.5, -17]` with the default units.
+Any other key is an error.
+For example, a typo like `shfit` in the anchor of a zone named `matrix` stops Ergogen with `Unexpected key "shfit" within field "points.zones.matrix.anchor"!`.
 
 - **`ref`** is the starting point from where the anchor will perform its additional modifications.
   This field is parsed as an anchor itself, recursively.
@@ -84,7 +87,7 @@ In a full, object anchor declaration, the following fields can be used:
 
 - **`aggregate`** is an alternative to `ref` when the combination of several locations is required as the starting point for further adjustment.
   They're mutually exclusive, so we can use either `ref` or `aggregate` in any given anchor.
-  The aggregate field is always an object, containing:
+  The `aggregate` field is always an object that takes only these two keys (anything else is an error):
 
   - a `parts` array containing the sub-anchors we want to aggregate, and 
   - a `method` string to indicate *how* we want to aggregate them.
@@ -130,10 +133,11 @@ In a full, object anchor declaration, the following fields can be used:
   - a ***string*** containing a subset of the characters `x`, `y`, or `r` only; or
   - an ***array*** containing a subset of the one letter strings `"x"`, `"y"`, or `"r"` only.
 
-  <br/>
+  Anything else is an error.
+  In a zone named `matrix`, for example, `affect: xz` stops Ergogen with `Field "points.zones.matrix.anchor.affect[2]" should be one of [x, y, r]!`.
 
   :::tip
-  Let's say you have a point rotated 45° and want to shift is "visually right". You could either reset its rotation via `orient`, then shift, then reset the rotation with `rotate`; or, you could do the shift and then declare that this whole anchor only `affect`s `"x"`. The *amount* of shifting wouldn't be the same, but the important thing is that you could constrain the movement to the X axis this way.
+  Let's say you have a point rotated 45° and want to shift it "visually right". You could either reset its rotation via `orient`, then shift, then reset the rotation with `rotate`; or, you could do the shift and then declare that this whole anchor only `affect`s `"x"`. The *amount* of shifting wouldn't be the same, but the important thing is that you could constrain the movement to the X axis this way.
 
   Or let's say you want to copy the rotation of another, already existing point into your current anchor calculation. You can do so using a multi-anchor (see above), `ref`erencing the existing point in the second part, and then declare `affect: "r"` to prevent it from overwriting anything else, thereby setting just the rotation.
   :::
