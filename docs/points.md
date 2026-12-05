@@ -837,7 +837,8 @@ Once we have an existing zone (`matrix`), we can anchor further zones to it &nda
 
 Choc keycaps are smaller than MX ones, so Choc boards often use a tighter grid.
 The predefined `cx` and `cy` units give us 18 mm between columns and 17 mm between rows.
-Instead of setting `spread`, `padding`, `width`, and `height` on every key, we override their `$default_*` [internal variables](./units.md) once, and every key in every zone inherits the tighter spacing.
+Instead of setting `spread`, `padding`, `width`, and `height` on every key, we override their `$default_*` [internal variables](./units.md) once.
+Every key in every zone then inherits the tighter spacing.
 On the default 19 mm MX grid, `matrix_ring_home` would sit at `[19, 19, 0°]`.
 With Choc spacing, it lands at `[18, 17, 0°]`, and the demo keycaps shrink to 17 by 16 mm.
 The Visualization tab shows the MX grid faintly behind the keycaps.
