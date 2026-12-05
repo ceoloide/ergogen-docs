@@ -95,7 +95,8 @@ In a full, object anchor declaration, the following fields can be used:
     It averages the parts' `x`/`y` coordinates *and* their `r` rotation (with no parts at all, the result is `[0, 0, 0°]`).
   - **`intersect`** takes exactly two parts and draws a line through each, along the direction it's facing.
     The result is where the two lines cross, always facing up (0°).
-    Each line reaches 1000 mm either way from its part, so parallel parts, or ones that would only meet farther away than that, are an error.
+    Each line reaches 1000 mm in either direction from its part.
+    Ergogen stops with an error if the parts are parallel, or if their lines would only meet beyond that reach.
 
 - **`orient`** is a kind of pre-rotation, meaning it happens before any shifting is done.
   The value can be:
@@ -262,11 +263,12 @@ anchor:
 Averaging lands us between the parts, but sometimes we want the spot two parts are *pointing at* instead, like where the center lines of two splayed columns would meet.
 That's what `method: intersect` is for.
 The two parts here are sub-anchors rather than existing points: the first (green) ends up at `[-10, 0, -45°]` and the second (blue) at `[10, 0, 45°]`, so both face up and inwards.
-Ergogen draws a line through each part along the way it's facing, and the spot where the two lines cross, `[0, 10, 0°]`, becomes our starting point.
+The lines through those parts cross at `[0, 10, 0°]`, which becomes our starting point.
 
 From that starting point, we `shift` another 10 mm up and `rotate` 180° to land at `[0, 20, 180°]`.
 
-If the lines never meet, Ergogen stops with an error that names the anchor, for example `The points under "points.zones.matrix.anchor.aggregate.parts" do not intersect!` when this is the anchor of a zone called `matrix`.
+If the lines never meet, Ergogen stops with an error that names the anchor.
+For a zone named `matrix`, the error reads `The points under "points.zones.matrix.anchor.aggregate.parts" do not intersect!`
 A third part is an error too: `Intersect expects exactly two parts, but it got 3!`
 
 <Tabs>
