@@ -13,7 +13,8 @@
     Outlines from outlines/<name>.yaml: separate = [-7, 7] and [23, 37] by [-7, 7];
     larger_tiles = [-15, 45] by [-15, 15]; bound = [-7, 37] by [-7, 7].
     Panel 3 draws only the part of each binding rectangle outside its key square
-    (Ergogen builds it from the point out to the square's edge plus the bind value).
+    (Ergogen builds it from the point out to the square's edge plus the bind value),
+    filled pale red under the finished black outline.
     Scale 6 px per mm, same horizontal framing in all panels:
     px = 49 + 6 * (x + 15), py = panel centre - 6 * y, with (x, y) in Ergogen
     coordinates (y-up). Panel centres at py = 68, 240 and 412.
@@ -58,11 +59,11 @@
       <path d="M 97 370 L 181 370 L 181 454 L 97 454 Z" />
       <path d="M 277 370 L 361 370 L 361 454 L 277 454 Z" />
     </g>
-    <path id="outline-3" d="M 97 370 L 361 370 L 361 454 L 97 454 Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter" />
-    <g id="binding" fill="none" stroke="#ff2626" stroke-width="1.6" stroke-linejoin="miter">
+    <g id="binding" fill="#ffe3e3" stroke="#ff2626" stroke-width="1.6" stroke-linejoin="miter">
       <path d="M 181 370 L 229 370 L 229 454 L 181 454 Z" />
       <path d="M 229 370 L 277 370 L 277 454 L 229 454 Z" />
     </g>
+    <path id="outline-3" d="M 97 370 L 361 370 L 361 454 L 97 454 Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter" />
     <g id="reach" stroke="#ff2626" stroke-width="1.6" fill="none" marker-end="url(#arrowhead)">
       <path d="M 185 418 L 224 418" />
       <path d="M 273 418 L 234 418" />
