@@ -50,8 +50,11 @@ units:
   $default_autobind: 10
 ```
 
-Choc switches show why these come in handy.
-Their keys sit `cx` apart from column to column and `cy` apart from row to row, so instead of setting `spread` and `padding` on the keys themselves, we can point the defaults at those units once (and shrink the demo keycaps to match).
+With these defaults, we can set Choc spacing for the whole board in `units`.
+The columns sit `cx` apart and the rows sit `cy` apart.
+We make the keycaps 1 mm smaller than the spacing in each direction to leave a gap in the layout preview.
+
+To see the layout this config produces, check the "Choc spacing" example under [zones](./points.md#zones).
 The second tab shows the resolved values that Ergogen writes to `points/units.yaml` in debug mode (`-d`):
 
 <Tabs>
@@ -95,8 +98,6 @@ $default_autobind: 10
 
 </TabItem>
 </Tabs>
-
-The "Choc spacing" example under [zones](./points.md#zones) uses this same config and shows the layout it produces.
 
 ## Functions
 
