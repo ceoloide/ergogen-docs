@@ -115,10 +115,17 @@ This consists of four steps, run in order, each working on the result of the one
         $skip: true
     child:
         $extends: parent
-        $args: [,value2]
+        $args: [null, value2]
+        $skip: false
     ```
 
    Here, the grandparent defines two different parameters, but only the child knows both arguments that should be substituted. This would lead to an error at the parent's level, because it has two parameters, and only one argument. But, assuming that this is just an intermediary abstract declaration and we wouldn't want to use it anyway, we can just declare `$skip: true`.
+
+   The child then fills in the second argument.
+   Its `null` keeps the parent's `value1` in the first slot, because arrays inherit index by index and a `null` never overrides anything.
+   And since `$skip` is inherited like any other key, the child has to set it back to `false`, or it would be skipped along with its parent.
+   The grandparent goes away on its own: a declaration with `$params` but no `$args` counts as an unused template, so Ergogen drops it.
+   What's left is just `child`, with `a: value1`, `b: value2`, and the leftover `$skip: false`.
 
 
 4. **Concatenation**: use `$concat(...)` to join quoted text and values from other fields into one string.
