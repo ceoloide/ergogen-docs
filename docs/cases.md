@@ -6,7 +6,11 @@ sidebar_position: 7
 
 ## Overview
 
-TODO -> outline to case illustration
+<div style={{textAlign: 'center'}}>
+
+![An outline extruded into a block, a second extruded part shifted up inside it, and the subtraction that leaves a tray](./assets/cases_overview.png)
+
+</div>
 
 Cases add a pretty basic and minimal 3D aspect to the generation process.
 In this phase, we take different outlines (defined in the previous section, even the "private" ones), extrude and position them in space, and combine them into one 3D-printable object.
