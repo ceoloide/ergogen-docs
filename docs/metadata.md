@@ -7,7 +7,18 @@ sidebar_position: 3
 The `meta` top level key can contain arbitrary metadata documenting the keyboard in question.
 The only fields Ergogen interprets and uses from it are:
 
-- **`engine`**: A [semver](https://semver.org/) declaration in the usual form `[major].[minor].[patch]` (so, e.g., `3.1.4`), stating which Ergogen version the config is supposed to work with. The semver check is then performed for *compatibility*, not exact equality, so and `engine` value of `3.1.4` means "at least `3.1.4`, up to (and excluding) `4.0.0`". It is possible that you config would work even on an older or newer engine, but Ergogen will give you an error until you update either your config proper or the `engine` field to match the current environment.
+- **`engine`**: Set `engine` to the Ergogen version you wrote the config for, using [semver](https://semver.org/) in the usual `[major].[minor].[patch]` form (for example, `4.3.0`).
+  Ergogen checks for *compatibility*, not exact equality, so an `engine` value of `4.3.0` means "at least `4.3.0`, up to (and excluding) `5.0.0`".
+
+  Ergogen is a bit lenient with the spelling: a leading `v` is fine, as in `v4.3.0`.
+  It ignores a `-` and everything after it, so `4.3.0-beta` counts as `4.3.0`.
+  Ergogen also fills missing parts with zeros, so `"4.3"` becomes `4.3.0` and `"4"` becomes `4.0.0`.
+
+  :::caution
+  Quote the shorter forms.
+  YAML reads unquoted `engine: 4.3` and `engine: 5` as numbers, so Ergogen stops with `TypeError: str.split is not a function`, an error that doesn't name `meta.engine`.
+  A full `4.3.0` is safe without quotes, because it isn't a valid number.
+  :::
 
 - **`version`**: Not to be confused with `engine`, `version` is just a piece of string metadata Ergogen embeds in the KiCAD PCBs it generates.
 
