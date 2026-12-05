@@ -488,11 +488,13 @@ These are the following:
   For a more in-depth explanation, check the [outlines section](./outlines.md).
   The value can be a number (uniform reach in every direction), an array of two numbers (horizontal/vertical reach), or an array of four numbers (top, right, bottom, and left reach, respectively &ndash; similarly to how CSS would assign things).
   The default is no bind (represented by `-1`, to differentiate from `0` length reaches).
+  After layout, Ergogen uses autobind to fill in every direction left unset (the `autobind` value toward a neighbor, `0` elsewhere), so the final metadata shows four numbers.
 
 - **`autobind`**:
   Enables automatically assigned binding in relevant direction to combine traditional keywells.
   For a more in-depth explanation, check the [outlines section](./outlines.md).
   Its default value is `10` (also overrideable with the `$default_autobind` internal variable).
+  Setting it to `0` switches automatic binding off for that key, leaving its `bind` exactly as written.
 
 - **`skip`**:
   This field signals that the current point is just a "helper" and should not be included in the output.
@@ -505,7 +507,14 @@ These are the following:
 
 - **`mirror`**:
   Provides a way to override any key-level attributes for mirrored keys (see [Mirroring](#mirroring)).
+  Ergogen applies the override after placing the mirrored copy, so the copy stays where it is.
+  You can set custom fields or change `width` and `height` this way, with formulas like `1.5u` if you like.
   Empty by default.
+
+  :::caution
+  You can rename the copy's zone or column with a field like `zone.name`.
+  But autobind needs the fields inside `zone` and `col`, so replacing either with a plain value is an error.
+  :::
 
 - **`colrow`**:
   Built-in convenience variable to store a concatenated name of the column and the row, uniquely identifying a key **within a zone**.
@@ -525,16 +534,23 @@ These are the following:
   Helper values to signify the keycap width/height intended for the current position(s).
 
   :::caution
-  These values only apply to the **demo** representation of the calculated key positions.
-  For actual outlines to be cut (or used as a basis for cases), see the [outlines section](./outlines.md).
+  Ergogen uses `width` and `height` to draw the keycaps in the **demo**.
+  By default, the [`hull`](./outlines.md#shapes) shape also wraps each covered key's `width` by `height` rectangle.
+  Other shapes, like a `rectangle` on every key, ignore them and keep their own size settings (see the [outlines section](./outlines.md)).
   :::
 
 Other than these, any extra field can be specified, containing any value.
 These can become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
 
+Ergogen also sets `zone`, `col`, `row`, and the final `bind` on every key.
+`zone` and `col` hold the whole zone and column declarations (each with its `name` added), and `row` holds the row's name.
+And when Ergogen mirrors a key, it sets `mirrored` to `false` on the original and `true` on the copy.
+
 Basic **templating** is supported to make reusing existing key-level attributes easier.
-Anything within double curly braces (`{{` and `}}`) inside a string is interpreted as a reference to, and is replaced by the key-level attribute of the same name.
+In a string attribute, wrap a key-level attribute's path in double curly braces (`{{` and `}}`), using dots to reach nested fields.
+Ergogen replaces the braces and everything inside them with that field's value.
 This is how `{{col.name}}_{{row}}` automatically expands to something like `pinky_home` in the case of `colrow`, or how `{{zone.name}}_{{colrow}}` expands to something like `keywell_pinky_home` in the case of `name`.
+Numbers and booleans come through as text, `0` and `false` included, while an unknown path becomes empty text.
 
 For example, a simple one point config (**1**) creates the following internal representation with all key-level attributes filled out (**2**) &ndash; and of course, specifying custom key-level attributes in a config (**3**) reflects in the metadata as well (**4**):
 
