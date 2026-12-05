@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- "Asymmetry" example in docs/points.md, exported to docs/assets/points_asym.png.
+     Traced from Ergogen v4.3.0 output (points/points.yaml) for that config, at 3.0 px per mm
+     so both halves and their ghosts fit the 600 px width. Line weights, colours and the label font
+     match the other points_*.png figures. Key strokes sit just inside each 18 mm keycap so the
+     1 mm gaps stay visible at this scale. Coordinates were computed from those numbers with a script. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="225" viewBox="0 0 600 225">
+  <rect id="frame" x="0" y="0" width="600" height="225" style="fill:#ffffff;stroke:none" />
+  <rect id="ghost-mirror_matrix_outer_bottom" x="530.96" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 556.50 138.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:butt;stroke-dasharray:6.57,3.28" />
+  <rect id="ghost-mirror_matrix_outer_top" x="530.96" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 556.50 81.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:butt;stroke-dasharray:6.57,3.28" />
+  <rect id="ghost-matrix_inner_bottom" x="188.95" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 214.50 138.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:butt;stroke-dasharray:6.57,3.28" />
+  <rect id="ghost-matrix_inner_top" x="188.95" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 214.50 81.00)" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:butt;stroke-dasharray:6.57,3.28" />
+  <path id="axis" d="M 300.00,26.00 V 197.24" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
+  <rect id="key-matrix_outer_bottom" x="17.95" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 43.50 138.00)" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-matrix_outer_top" x="17.95" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 43.50 81.00)" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-matrix_pinky_bottom" x="74.95" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 100.50 138.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-matrix_pinky_top" x="74.95" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 100.50 81.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-matrix_index_bottom" x="131.95" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 157.50 138.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-matrix_index_top" x="131.95" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 157.50 81.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_pinky_bottom" x="473.95" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 499.50 138.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_pinky_top" x="473.95" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 499.50 81.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_index_bottom" x="416.95" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 442.50 138.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_index_top" x="416.95" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 442.50 81.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_inner_bottom" x="359.95" y="112.45" width="51.09" height="51.09" transform="rotate(0.00 385.50 138.00)" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_inner_top" x="359.95" y="55.45" width="51.09" height="51.09" transform="rotate(0.00 385.50 81.00)" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
+  <text id="label-outer" x="70.50" y="40.00" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:end">source</text>
+  <text id="label-pinky" x="100.50" y="40.00" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:middle">both</text>
+  <text id="label-index" x="157.50" y="40.00" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:middle">both</text>
+  <text id="label-inner" x="214.50" y="40.00" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:middle">clone</text>
+  <text id="label-side-left" x="129.00" y="197.24" style="font-size:24.0px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:middle">side: left</text>
+  <text id="label-side-right" x="471.00" y="197.24" style="font-size:24.0px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:middle">side: right</text>
+</svg>

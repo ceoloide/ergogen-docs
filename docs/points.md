@@ -1055,21 +1055,48 @@ arst neio
 <details><summary>Asymmetry</summary>
 <p>
 
-arst neio
-- don't forget a key-level mirror example here, too
+Here we mirror a four-column `matrix` zone with a global `mirror`, and use [`asym`](#mirroring) to leave one column off each half.
+`matrix_inner_bottom` sits at `[57, 0]`.
+Ergogen adds 28.5mm, half the `distance` of `3u`, to its `x`, which puts the mirror axis at `x = 85.5`.
+Ergogen places the axis before it drops any keys, so `matrix_inner_bottom` can serve as the reference even though `asym: clone` removes it from the output.
+
+The `outer` column sets `asym: source`, so `matrix_outer_bottom` and `matrix_outer_top` get no mirrored copies.
+The `inner` column sets `asym: clone`, so Ergogen drops `matrix_inner_bottom` and `matrix_inner_top`, and only their `mirror_` copies remain.
+`pinky` and `index` keep the default `both` and show up on both halves, so each half ends up with six keys.
+
+We set `side: left` in `points.key` for the source keys and use the key-level [`mirror`](#keys) override to set `side: right` on their mirrored copies.
+
+In the Visualization tab, the `both` keys are black on the source half and blue on the mirrored half.
+The keys that exist on one side only are red, and a dashed ghost marks each missing counterpart.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        outer.key.asym: source
+        pinky:
+        index:
+        inner.key.asym: clone
+      rows:
+        bottom:
+        top:
+  key:
+    side: left
+    mirror.side: right
+  mirror:
+    ref: matrix_inner_bottom
+    distance: 3u
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Asymmetry example, with the pinky and index columns in black on the source half and in blue on the mirrored half across a dashed axis, the outer column in red on the left only, the inner column in red on the right only, pale dashed ghosts where their counterparts would be, and side: left and side: right under the halves](./assets/points_asym.png)
 
 </div>
 </TabItem>
