@@ -612,7 +612,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![The eight keys of the layout drawn as gray squares with their points marked, and four black shapes on top: a rectangle with rounded corners on matrix_pinky_home labeled corner: 2, a rectangle with beveled corners on matrix_ring_home labeled bevel: 3, a circle on matrix_index_home labeled radius: 7, and a triangular polygon on matrix_pinky_bottom with its corners numbered 1, 2, and 3 in order](./assets/outlines_shapes.png)
+![Four black shapes on the gray eight-key layout: a rounded rectangle (corner: 2), a beveled rectangle (bevel: 3), and a circle (radius: 7) along the home row, with a triangle below the first whose corners are numbered 1 to 3](./assets/outlines_shapes.png)
 
 </div>
 </TabItem>
