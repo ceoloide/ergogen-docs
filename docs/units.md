@@ -77,10 +77,10 @@ points:
 ```
 
 `step` comes out at about `15.08`, and each thumb key center lands exactly one `pitch` from the next.
-The upstream [`solvers.yaml`](https://github.com/ergogen/ergogen/blob/v4.3.0/test/outlines/solvers.yaml) test config uses the same functions for a gusset with three known sides and a V notch with 75° base angles, next to this thumb fan.
+The upstream [`solvers.yaml`](https://github.com/ergogen/ergogen/blob/v4.3.0/test/outlines/solvers.yaml) test config uses the same functions for a gusset with three known sides and a V notch with `75°` base angles, next to this thumb fan.
 
 Both functions take exactly three positive, finite numbers.
-Anything else stops Ergogen with one of these errors:
+If the arguments break those rules or can't form a triangle, Ergogen stops with one of these errors:
 
 - `Function "triangle_sss" expects 3 arguments, got 2!` if the count is off, as in `triangle_sss(3, 4)`,
 - `Argument "opposite_side" of "triangle_sss" must be a positive finite number!` for a zero, negative, or infinite argument, as in `triangle_sss(0, 4, 5)` (the message names the argument at fault),
