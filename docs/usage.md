@@ -35,6 +35,8 @@ A run on a small config, with the output folder cleaned first, looks like this:
 ergogen first.yaml -o out --clean
 ```
 
+The command prints:
+
 ```
 Ergogen v4.3.0 CLI
 
@@ -61,12 +63,18 @@ For what each of these looks like, see the [input](./formats.md#input) and [bund
 
 Here's the full set of command line options, which `ergogen --help` lists too:
 
-- **`-o`**, **`--output`**: the folder to write to. Without it, Ergogen writes to `output` in the folder you run the command from.
-- **`-d`**, **`--debug`**: debug mode. Ergogen also writes the files it works from, like the preprocessed config and a drawing of the points, and includes "private" items whose names start with `_`. The first line of the log then reads `Ergogen v4.3.0 CLI (Debug Mode)`.
-- **`--clean`**: empties the output folder before writing, so files from an earlier run don't linger. The folder itself stays put. Ergogen only cleans once the config has gone through, so a failed run leaves the old output alone.
-- **`--svg`**, **`--generate-svg`**: writes an SVG next to the DXF of every outline. Debug mode does this anyway.
-- **`--help`**: lists the options.
-- **`--version`**: prints the version number.
+- **`-o`**, **`--output`**: Ergogen writes to `output` in the folder you run the command from.
+  Give a different folder here to send the results elsewhere.
+- **`-d`**, **`--debug`**: A normal run writes the outlines, cases, and PCBs.
+  In debug mode, Ergogen also writes the files it works from, like the preprocessed config and a drawing of the points, and includes "private" items whose names start with `_`.
+  The first line of the log then reads `Ergogen v4.3.0 CLI (Debug Mode)`.
+- **`--clean`**: Files left over from an earlier run normally stay in the output folder.
+  With `--clean`, Ergogen empties the folder before writing, but keeps the folder itself.
+  It only cleans once the config has gone through, so a failed run leaves the old output alone.
+- **`--svg`**, **`--generate-svg`**: Outlines are written as DXF files by default.
+  This option adds an SVG next to each DXF (debug mode does this anyway).
+- **`--help`** lists these options.
+- **`--version`** prints the version number.
 
 For which files land in the output folder in each mode, see the [output section](./formats.md#output).
 
@@ -75,7 +83,8 @@ Otherwise the exit code says where it stopped, which comes in handy when you cal
 
 - `1` means no config was given.
 - `2` means the config is missing or can't be read (a broken bundle lands here too).
-- `3` means something went wrong while processing the config. The error is printed right above.
+- `3` means something went wrong while processing the config.
+  The error is printed right above.
 
 ### For development
 
