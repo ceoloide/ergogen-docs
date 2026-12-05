@@ -56,9 +56,19 @@ Apart from those, *anything* can be declared as a key-level attribute, and some 
 ### Automatic
 
 To spare us the `bind` declaration whenever possible, Ergogen offers an `autobind` key-level attribute as well.
-Its value is a single number (`10` by default), and the relevant directions are calculated automatically (by looking at intra- and inter-column bounding boxes).
+Its value is a single number (`10` by default) that sets how far each key grows, while the directions come from where the key sits in its column and relative to the columns next to it.
 Basically, if we want bound shapes, we only need to say so (by setting `bound: true`, see [below](#common-attributes)) in most cases &ndash; or specify a larger `autobind` value once if `10` wasn't enough to bridge the gaps.
+
+Within a column, a key binds up unless it's the topmost key, and down unless it's the lowest, so neighbors in a column grow towards each other while the column's two ends stay put.
+Sideways, a key binds towards the column declared right before or after its own, but only if its y position falls within that column's range, from the column's lowest key to its highest.
+This stops a key that hangs below a staggered neighbor from growing into the empty space beside it.
+Ergogen only compares columns within one zone, and a mirrored zone counts as a zone of its own.
+So a thumb cluster in its own zone won't autobind to the matrix, and the two halves of a mirrored board won't autobind to each other.
+
 And if autobinding fails for a more complex shape, we can always fall back to explicit `bind` declarations.
+Autobind only fills the directions that `bind` leaves unset.
+Since every form of `bind` sets all four, a key with its own `bind` keeps exactly what we declared (a direction set to `-1` counts as unset, so that one alone goes back to autobind).
+To turn autobinding off for a key altogether, set its `autobind` to `0`.
 
 ### Examples
 
@@ -95,20 +105,42 @@ explicit bind and how it's smaller than just placing larger tiles
 <details><summary>Autobind</summary>
 <p>
 
-autobind explanation/illustration
+Both outlines place the same 14 mm squares on a staggered block of six keys, but only `bound` turns binding on, leaving every direction to autobind.
+`plain` comes out as six separate squares, and `bound` as a single 52×40 mm shape.
+That's the same overall size as the six squares, since none of the outer sides grow.
+In the Visualization tab, a red arrow marks each side that autobind grew.
+The bottom pinky key sits lower than every ring key, so it doesn't bind right.
+The bottom ring key binds left instead and closes that gap.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones.matrix:
+  columns:
+    pinky:
+    ring.key.stagger: 5
+    index.key.stagger: 2
+  rows:
+    bottom:
+    home:
+outlines:
+  plain:
+    - what: rectangle
+      where: true
+      size: 14
+  bound:
+    - what: rectangle
+      where: true
+      size: 14
+      bound: true
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Six separate 14 mm squares on a staggered block, and the same squares autobound into one outline, with a red arrow on each side that grew](./assets/outlines_autobind.png)
 
 </div>
 </TabItem>
