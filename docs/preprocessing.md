@@ -10,13 +10,13 @@ This consists of four steps, run in order, each working on the result of the one
 1. **Unnesting**: any object key containing dots (as in, `.`s) will be unnested. This allows the use of the so called "dot notation". For example, `nested.key.definition: value` will turn into `{nested: {key: {definition: value}}}` in the preprocessed config object.
 
 
-2. **Inheritance**: the `$extends` key can be used in any declaration to inherit values from another declaration. Extension happens according to the following rules:
-    - if the new value is missing or `null`, the old value is kept (an empty YAML value like `key:` is `null`, so it doesn't erase anything);
-    - if the new value is `$unset`, the key is removed, whatever the old value was;
-    - if the two values have different types, the new value replaces the old one;
-    - if both values are objects, Ergogen applies these same rules to each key;
-    - if both values are arrays, Ergogen applies these same rules to each index, so a `null` element keeps the old element in its slot;
-    - and if both values are plain values of the same type (two numbers, say), the new one wins.
+2. **Inheritance**: the `$extends` key can be used in any declaration to inherit values from another declaration. Extension happens according to the following rules, checked in this order:
+    1. if the new value is missing or `null`, the old value is kept (an empty YAML value like `key:` is `null`, so it doesn't erase anything);
+    2. if the new value is `$unset`, the key is removed, whatever the old value was;
+    3. if the two values have different types, the new value replaces the old one;
+    4. if both values are objects, Ergogen applies these same rules to each key;
+    5. if both values are arrays, Ergogen applies these same rules to each index, so a `null` element keeps the old element in its slot;
+    6. and if both values are plain values of the same type (two numbers, say), the new one wins.
 
    The actual value of the `$extends` key should be the full absolute path of the declaration we wish to inherit from (using the above mentioned, nested "dot notation" if necessary). For example:
 
