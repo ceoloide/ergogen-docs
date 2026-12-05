@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- "Row overrides" example in docs/points.md, exported to docs/assets/points_rows.png.
+     Traced from Ergogen v4.3.0 output (points/points.yaml) for that config, at the
+     scale of helpers/zone_layout.svg's layout_*.png frames. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="467" viewBox="0 0 600 467">
+  <rect id="frame" x="0" y="0" width="600" height="467" style="fill:#ffffff;stroke:none" />
+  <rect id="key-pinky_bottom" x="30.00" y="317.90" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-pinky_home" x="30.00" y="222.48" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-ring_bottom" x="125.42" y="317.90" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-ring_home" x="125.42" y="222.48" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-ring_top" x="125.42" y="112.00" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-middle_bottom" x="220.83" y="317.90" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-middle_top" x="220.83" y="112.00" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-middle_home" x="196.98" y="222.48" width="138.10" height="90.39" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-pinky_top-unset" x="30.00" y="112.00" width="90.39" height="90.39" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:round;stroke-dasharray:6.57,3.28" />
+  <path id="ghost-cross" d="M 66.20,148.20 L 84.20,166.20 M 84.20,148.20 L 66.20,166.20" style="fill:none;stroke:#ffcccc;stroke-width:4.36;stroke-linecap:round" />
+  <path id="extension-home" d="M 266.03,267.68 H 365.08" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
+  <path id="extension-top" d="M 266.03,157.20 H 365.08" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
+  <path id="dimension-padding" d="M 357.08,265.68 V 159.20" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
+  <path id="dimension-head-top" d="M 366.93,165.89 L 357.08,158.20 L 347.23,165.89" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="dimension-head-home" d="M 347.23,258.98 L 357.08,266.68 L 366.93,258.98" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <g id="point-pinky_bottom"><circle cx="75.20" cy="363.09" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="72.15" y="340.92" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-pinky_home"><circle cx="75.20" cy="267.68" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="72.15" y="245.50" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-ring_bottom"><circle cx="170.61" cy="363.09" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="167.57" y="340.92" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-ring_home"><circle cx="170.61" cy="267.68" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="167.57" y="245.50" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-ring_top"><circle cx="170.61" cy="157.20" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="167.57" y="135.02" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-middle_bottom"><circle cx="266.03" cy="363.09" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="262.98" y="340.92" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-middle_top"><circle cx="266.03" cy="157.20" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="262.98" y="135.02" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-middle_home"><circle cx="266.03" cy="267.68" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="262.98" y="245.50" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <text id="label-row-wide" x="373.08" y="216.44" style="font-size:41.02px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">Row-wide</text>
+  <text id="label-padding" x="373.08" y="250.44" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">u + 3</text>
+  <text id="label-key-specific" x="588.00" y="420.00" style="font-size:41.02px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:end">Key-specific</text>
+  <path id="arrow-key-specific" d="M 366.00,378.00 C 368.00,344.00 367.08,307.81 341.08,297.81" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="arrow-key-specific-head" d="M 351.80,291.38 L 341.08,297.81 L 344.72,309.76" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <text id="label-unset" x="175.00" y="68.00" style="font-size:41.02px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">$unset</text>
+  <path id="arrow-unset" d="M 165.00,54.00 C 125.00,56.00 89.20,71.00 83.20,105.00" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="arrow-unset-head" d="M 74.83,95.71 L 83.20,105.00 L 94.23,99.13" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+</svg>
