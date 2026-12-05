@@ -262,18 +262,46 @@ So, for example, writing `[something, other]` would mean that all points are ret
 <details><summary>Negation</summary>
 <p>
 
+Negation is handy when a part should cover all but a few keys, for example because the pinky column gets its own cutouts in a separate part.
+Using the layout from the Tags example, `where: -/pinky/` leaves out the two keys with `pinky` in their name, `matrix_pinky_bottom` and `matrix_pinky_home`.
+Ergogen places a 14 mm square on the other six: the four `ring` and `index` keys of the `matrix` zone and the two thumb keys.
+The `-` works the same way in front of a plain name or tag, so `where: -thumb` selects only the six `matrix` keys.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  negation:
+    - what: rectangle
+      where: -/pinky/
+      size: 14
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![The eight keys of the layout drawn as grey squares, with six of them filled pale red because the filter where: -/pinky/ selects every key except the two pinky keys; matrix_pinky_bottom and matrix_pinky_home stay grey, each marked with a small grey cross](./assets/outlines_filter_negation.png)
 
 </div>
 </TabItem>
