@@ -76,10 +76,10 @@ Anchors can be parsed from the following data types:
 
 ### Attributes
 
-In a full, object anchor declaration, the following fields can be used.
+In a full, object anchor declaration, we can use the following fields.
 Every number in them can also be a formula with [units](./units.md), so `shift: [u/2, -cy]` means `[9.5, -17]` with the default units.
 Any other key is an error.
-For example, a typo like `shfit` in the anchor of a zone named `matrix` stops Ergogen with `Unexpected key "shfit" within field "points.zones.matrix.anchor"!`
+For example, a typo like `shfit` in the anchor of a zone named `matrix` stops Ergogen with `Unexpected key "shfit" within field "points.zones.matrix.anchor"!`.
 
 - **`ref`** is the starting point from where the anchor will perform its additional modifications.
   This field is parsed as an anchor itself, recursively.
@@ -87,7 +87,7 @@ For example, a typo like `shfit` in the anchor of a zone named `matrix` stops Er
 
 - **`aggregate`** is an alternative to `ref` when the combination of several locations is required as the starting point for further adjustment.
   They're mutually exclusive, so we can use either `ref` or `aggregate` in any given anchor.
-  The aggregate field is always an object that takes only these two keys (anything else is an error):
+  The `aggregate` field is always an object that takes only these two keys (anything else is an error):
 
   - a `parts` array containing the sub-anchors we want to aggregate, and 
   - a `method` string to indicate *how* we want to aggregate them.
@@ -138,7 +138,7 @@ For example, a typo like `shfit` in the anchor of a zone named `matrix` stops Er
   - an ***array*** containing a subset of the one letter strings `"x"`, `"y"`, or `"r"` only.
 
   Anything else is an error.
-  In a zone named `matrix`, for example, `affect: xz` stops Ergogen with `Field "points.zones.matrix.anchor.affect[2]" should be one of [x, y, r]!`
+  In a zone named `matrix`, for example, `affect: xz` stops Ergogen with `Field "points.zones.matrix.anchor.affect[2]" should be one of [x, y, r]!`.
 
   :::tip
   Let's say you have a point rotated 45° and want to shift it "visually right". You could either reset its rotation via `orient`, then shift, then reset the rotation with `rotate`; or, you could do the shift and then declare that this whole anchor only `affect`s `"x"`. The *amount* of shifting wouldn't be the same, but the important thing is that you could constrain the movement to the X axis this way.
