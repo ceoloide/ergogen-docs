@@ -40,18 +40,20 @@ The config sits at the top of the bundle and is read just like a standalone conf
 If Ergogen finds no `config` file there, or more than one, it stops with `Ambiguous config in bundle!`.
 (A zip that holds the `my-board` folder itself, instead of its contents, gives the same error.)
 
-Every other file gets its name from its path below `footprints/`, `templates/`, or `outlines/`, without the extension, so sub-folders become part of the name.
+Ergogen names each file in `footprints/`, `templates/`, or `outlines/` after its path inside that folder, minus the extension, so sub-folders become part of the name.
 For footprints and templates, Ergogen cuts the name at the first dot, so a file called `switch.v2.js` ends up as just `switch`.
-A bundled file with the same name as a built-in one replaces it, so a `footprints/mx.js` takes over every `what: mx` in the config.
+If a bundled file shares a name with a built-in one, Ergogen uses the bundled file.
+For example, with `footprints/mx.js` in the bundle, Ergogen uses that footprint wherever the config says `what: mx`.
 
 Footprints and templates are JavaScript modules, written as described in the [PCBs section](./pcbs.md).
 Outlines are either SVG files or JavaScript modules that export a function (see the [outlines section](./outlines.md)).
-Each outline name can only be used once, so a `logo.svg` next to a `logo.js` stops with `Duplicate outline "brand/logo" in bundle!`.
+Ergogen allows each outline name only once.
+If you put both `brand/logo.svg` and `brand/logo.js` in `outlines/`, Ergogen stops with `Duplicate outline "brand/logo" in bundle!`.
 Bundled JavaScript can `require('makerjs')`, plus Ergogen's own `package.json` to read its version, but nothing else.
-Any other module stops with `Unknown dependency "<module>" among the requirements of injection "<name>"!`.
+If your bundled JavaScript tries to load any other module, Ergogen stops with `Unknown dependency "<module>" among the requirements of injection "<name>"!`.
 
 When the bundle is a folder, Ergogen follows symbolic links to other folders, which is handy for sharing one footprint library between several boards.
-A link that loops back into its own parent stops with `Symlink cycle detected at "<folder>"!`.
+If a link loops back into its own parent, Ergogen stops with `Symlink cycle detected at "<folder>"!`.
 
 For a complete example, take a look at the [test bundle](https://github.com/ergogen/ergogen/tree/v4.3.0/test/fixtures/bundle) in the Ergogen repo.
 
