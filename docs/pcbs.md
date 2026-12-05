@@ -202,24 +202,27 @@ If you're creating a custom Ergogen footprint, your best bet is looking at how a
 
 As you saw in the previous section, the `body` function of a footprint gets a `parsed_params` object from which it can use the pre-parsed, footprint-specific, and potentially overridden parameter values declared in its `params` section, plus a few other values/functions Ergogen uniformly provides for all footprints:
 
-- `ref`: the reference name of the component, which is the footprint's designator plus a running number (so, for example, `D4` for the fourth diode, assuming `D` is the designator for diodes).
-  If the footprint doesn't declare a `designator`, Ergogen falls back to `_`, so the names become `_1`, `_2`, and so on.
+- `ref`: The component's reference name combines the footprint's designator with a running number, so the fourth diode is `D4` if its designator is `D`.
+  If the footprint doesn't declare a `designator`, Ergogen falls back to `_`, giving names like `_1`, `_2`, and so on.
 
-- `ref_hide`: the text that shows or hides the above `ref` on the silkscreen, ready to drop straight into the reference's `fp_text` line, as in `(layer F.SilkS) ${parsed_params.ref_hide}`.
-  It's `hide` when `pcbs.<pcb_name>.references` is off (the default) and an empty string when it's on.
+- `ref_hide`: Use this text in the `fp_text` line for `ref` to show or hide the reference on the silkscreen.
+  It's `hide` when `pcbs.<pcb_name>.references` is `false` (the default) and an empty string when it's `true`.
+  For example, write `(layer F.SilkS) ${parsed_params.ref_hide}` in that line.
 
 - `x`/`y`/`r`/`rot`/`xy`/`at`: values to help position the footprint where it needs to go.
-  - `x`/`y`/`r` contain plain numbers with the appropriate values for the current point (`rot` being a deprecated synonym for `r`), except that `y` is already flipped (negated) because KiCAD's y axis points down,
+  - `x`/`y`/`r` give the current point's position and rotation as plain numbers (`rot` is a deprecated synonym for `r`), with the sign of `y` already flipped for KiCAD's downward Y axis,
   - `xy` is a string representation of `x` and `y` together, defined as `${x} ${y}`, and
   - `at` is the full `at` positioning clause expected by KiCAD containing all three coordinates, defined as `(at ${x} ${y} ${r})`.
 
-- `point`: the full point the footprint is placed at (after any `adjust`), with its `x`, `y`, `r`, and `meta`, handy when the footprint needs to know more than where it goes, like the point's `meta.name` or whether it's `meta.mirrored`.
-  Note that `point.y` is in Ergogen's own system, where y points up, so it's the opposite of the flipped `y` above.
+- `point`: This is the full point Ergogen uses to place the footprint after any `adjust`, with its `x`, `y`, `r`, and `meta`.
+  You can read the point's name from `meta.name` or check whether it's mirrored with `meta.mirrored`.
+  Ergogen's Y axis points up, so `point.y` has the opposite sign from the flipped `y` above.
 
 - `isxy`, `iaxy`, `esxy`, `eaxy`: these functions help with positioning sub-elements inside and outside the main `module`/`footprint` context. See the next section for details.
 
-- `local_net`: this function helps define nets that are local to each footprint instance, implemented as nets whose names are prefixed by the `ref`erence of the footprint they're local to.
-  For example, the call `local_net('trace')` within a diode footprint with designator `D` leads to (a properly indexed) `D1_trace` net object in the first instance, `D2_trace` in the second, etc. (so that you don't have to worry about ambiguous references when using a footprint multiple times).
+- `local_net`: This function defines nets local to each footprint instance by prefixing each net name with that instance's `ref`.
+  For example, in a diode footprint with designator `D`, `local_net('trace')` returns an indexed net object named `D1_trace` for the first instance, `D2_trace` for the second, and so on.
+  That keeps net references unambiguous when you reuse the footprint.
 
 
 
