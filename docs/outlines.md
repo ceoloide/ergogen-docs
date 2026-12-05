@@ -583,7 +583,7 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 <p>
 
 We combine the same bound block of `matrix` keys with a second shape once per `operation`, to see side by side what each one does.
-The block is the private `_keys` outline, pulled in by name with the [string shorthand](#syntactic-sugar).
+The block is the "private" outline `_keys`, which we reuse by name with the [string shorthand](#syntactic-sugar).
 The second shape changes size from one outline to the next: the small circle that cuts a hole in `subtract` would vanish inside the block in `add`.
 Note that `stack` keeps the six smaller squares as separate shapes on top of the block instead of merging them, which is handy for checking where parts land.
 
