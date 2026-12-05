@@ -55,7 +55,7 @@ Angles are in degrees, both going in and coming out.
 </div>
 
 The thumb fan's pivot and two neighboring key centers form an isosceles triangle.
-The key pitch is opposite the angle at the pivot, so we can use `triangle_sss` with the pitch and two radii to find the splay:
+The key pitch is opposite the angle at the pivot, so we can use `triangle_sss` with the pitch and two radii to find the `splay`:
 
 ```yaml
 units:
