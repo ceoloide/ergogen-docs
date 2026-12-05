@@ -13,7 +13,7 @@ import TabItem from '@theme/TabItem';
 
 ![Six points, an 18 mm square at each point, the squares bound and added into one outline, and that outline with a 14 mm switch hole subtracted at each point](./assets/outlines_overview.png)
 
-Each point gets an 18 mm square, binding and adding join the squares into one outline, and subtracting a 14 mm square at each point cuts the switch holes.
+We place an 18 mm square at each point, bind and add the squares to make one outline, and subtract a 14 mm square at each point to cut the switch holes.
 
 </div>
 
