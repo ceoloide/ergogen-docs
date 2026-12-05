@@ -55,7 +55,7 @@ my-board/
     └── brand/logo.svg   # used as what: brand/logo
 ```
 
-The config sits at the top of the bundle and is read just like a standalone config file.
+Ergogen reads the config at the top of the bundle just like a standalone config file.
 If Ergogen finds no `config` file there, or more than one, it stops with `Ambiguous config in bundle!`.
 (A zip that holds the `my-board` folder itself, instead of its contents, gives the same error.)
 
@@ -68,7 +68,7 @@ Footprints and templates are JavaScript modules, written as described in the [PC
 Outlines are either SVG files or JavaScript modules that export a function (see the [outlines section](./outlines.md)).
 Ergogen allows each outline name only once.
 If you put both `brand/logo.svg` and `brand/logo.js` in `outlines/`, Ergogen stops with `Duplicate outline "brand/logo" in bundle!`.
-Bundled JavaScript can `require('makerjs')`, plus Ergogen's own `package.json` to read its version, but nothing else.
+In bundled JavaScript, Ergogen lets you use `require()` to load only `makerjs` and the engine's own `package.json` (to read its version).
 If your bundled JavaScript tries to load any other module, Ergogen stops with `Unknown dependency "<module>" among the requirements of injection "<name>"!`.
 
 When the bundle is a folder, Ergogen follows symbolic links to other folders, which is handy for sharing one footprint library between several boards.
