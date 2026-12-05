@@ -60,8 +60,7 @@ Its value is a single number in millimeters (`10` by default) that sets how far 
 Ergogen works out the directions from where the key sits in its column and next to the neighboring columns.
 Basically, if we want bound shapes, we only need to say so (by setting `bound: true`, see [below](#common-attributes)) in most cases &ndash; or specify a larger `autobind` value once if `10` wasn't enough to bridge the gaps.
 
-Within a column, a key binds up unless it's the top key and down unless it's the bottom key.
-So neighbors in a column grow towards each other, and the column's two ends stay put.
+Within a column, each key binds up if there's a key above it and down if there's a key below it.
 For sideways binding, Ergogen looks at the columns declared right before and after this one.
 A key binds towards a neighboring column if its `y` position falls within that column's range, from its lowest key to its highest.
 This stops a key that hangs below a staggered neighbor from growing into the empty space beside it.
@@ -70,7 +69,7 @@ So a thumb cluster in its own zone won't autobind to the matrix, and the two hal
 
 And if autobinding fails for a more complex shape, we can always fall back to explicit `bind` declarations.
 If a key has no `bind`, all four directions start at `-1`.
-Autobind fills only the directions set to `-1`.
+During autobinding, Ergogen fills only the directions set to `-1`.
 To turn autobinding off for a key altogether, set its `autobind` to `0`.
 
 ### Examples
@@ -137,7 +136,7 @@ outlines:
 <summary>Autobind</summary>
 
 We place the same 14 mm squares on six staggered keys in both outlines.
-In `bound`, we set `bound: true` and let autobind pick which sides grow.
+In `bound`, we set `bound: true` and let Ergogen pick which sides grow.
 `plain` comes out as six separate squares, and `bound` as a single 52×40 mm shape.
 That's the same overall size as the six squares, since none of the outer sides grow.
 In the Visualization tab, a red arrow marks each side that autobind grew.
