@@ -34,7 +34,7 @@ For the full set command line options available, see `ergogen --help`.
 
 :::info
 Ergogen needs Node.js 24 or newer.
-`npm install` also needs git, because it fetches two dependencies (`hull` and `kle-serial`) straight from GitHub.
+`npm install` also needs `git` to fetch two dependencies (`hull` and `kle-serial`) straight from GitHub.
 :::
 
 If you want to sneak a peek of the features being developed on the cutting edge, or would like to contribute stuff, you can clone the repo locally by:
@@ -63,5 +63,8 @@ npm test
 For a coverage report as well, use `npm run coverage` instead.
 It prints a summary table and writes a browsable HTML report to the `coverage` folder.
 
-If you'd like to contribute a change, open the pull request against `develop`, as a straight chain of commits rebased on its latest state, and keep the test coverage at 100%.
-The [contributions](https://github.com/ergogen/ergogen#contributions) section of the README has the details.
+If you'd like to contribute a change, the [contributions](https://github.com/ergogen/ergogen#contributions) section of the README asks for three things, so the Git history stays linear and the test suite comprehensive:
+
+- Keep the commits a straight chain.
+- Rebase them on the current `develop`.
+- Keep the test coverage at 100%.
