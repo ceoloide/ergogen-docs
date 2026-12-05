@@ -892,7 +892,7 @@ We create the new column anchor by `spread`ing/`stagger`ing/`splay`ing the old o
 
 
 
-Once we have an existing zone (`matrix`), we can anchor further zones to it &ndash; like, say, a thumbfan.
+Now that we have the `matrix`, we can anchor further zones to its keys, like a thumb fan:
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -939,19 +939,19 @@ points.zones:
 <TabItem value="1" label="1">
 <div style={{textAlign: 'center'}}>
 
-![Thumbfan - step 1](./assets/thumbfan_1.png)
+![Zone anchor shifted down and left from the inner matrix key](./assets/thumbfan_1.png)
 
 </div>
 
 **Step 1**: Ergogen lays out zones in the order we declare them, so by the time it gets to `thumbfan`, every `matrix` key is already a point we can reference.
-Our `anchor` takes `matrix_inner_bottom` (the green key, at `[75.75, 9.82, 0째]`) as its `ref` and `shift`s it by `[-7, -19]`, so the thumbfan starts at `[68.75, -9.18, 0째]`, below and slightly to the left of that key.
+Our `anchor` takes `matrix_inner_bottom` (the key marked in green, at `[75.75, 9.82, 0째]`) as its `ref` and `shift`s it by `[-7, -19]`, so the thumb fan starts at `[68.75, -9.18, 0째]`, below and slightly to the left of that key.
 Just like with the `matrix`, this blue point is our running column anchor.
 
 </TabItem>
 <TabItem value="2" label="2">
 <div style={{textAlign: 'center'}}>
 
-![Thumbfan - step 2](./assets/thumbfan_2.png)
+![First thumb key at the row anchor](./assets/thumbfan_2.png)
 
 </div>
 
@@ -964,14 +964,15 @@ That key would be called `thumbfan_near_default`, but Ergogen trims the `_defaul
 <TabItem value="3" label="3">
 <div style={{textAlign: 'center'}}>
 
-![Thumbfan - step 3](./assets/thumbfan_3.png)
+![Home thumb key spread and pivoted clockwise](./assets/thumbfan_3.png)
 
 </div>
 
 **Step 3**: For the `home` column, we `spread` by 21.25mm instead of the default 19mm, to give the fanned keys a bit more room.
 That takes the column anchor to `[90, -9.18, 0째]` (shown gray).
-Then the `-28` `splay` turns the column 28째 clockwise (negative angles turn clockwise) around the `origin`.
-At `[-11.75, -9]` from the column anchor, that's the green circle at `[78.25, -18.18]`: in the gap between the two keys, level with their bottom edges, just past the bottom right corner of `near`.
+Then `splay: -28` turns the column 28째 clockwise around its `origin`.
+We set `origin` to `[-11.75, -9]` from the column anchor.
+The green circle marks the pivot at `[78.25, -18.18]`, just past the bottom right corner of `near` and level with both keys' bottom edges.
 Hinging there keeps `home` clear of `near` as it swings down (around its own center, its lower left corner would end up almost touching `near`'s right edge).
 The column anchor, and with it `thumbfan_home`, ends up at `[92.85, -15.75, -28째]`.
 
@@ -979,7 +980,7 @@ The column anchor, and with it `thumbfan_home`, ends up at `[92.85, -15.75, -28�
 <TabItem value="4" label="4">
 <div style={{textAlign: 'center'}}>
 
-![Thumbfan - step 4](./assets/thumbfan_4.png)
+![Far thumb key with cumulative clockwise splay](./assets/thumbfan_4.png)
 
 </div>
 
