@@ -301,7 +301,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![The eight keys of the layout drawn as grey squares, with six of them filled pale red because the filter where: -/pinky/ selects every key except the two pinky keys; matrix_pinky_bottom and matrix_pinky_home stay grey, each marked with a small grey cross](./assets/outlines_filter_negation.png)
+![The where: -/pinky/ filter highlights six keys in pale red with red borders. The two pinky keys, matrix_pinky_bottom and matrix_pinky_home, keep grey outlines and small crosses](./assets/outlines_filter_negation.png)
 
 </div>
 </TabItem>
