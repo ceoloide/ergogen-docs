@@ -98,8 +98,22 @@ This consists of four steps, run in order, each working on the result of the one
         $args: [3]
     ```
 
-   In this case, every occurrence of the value "placeholder" will be replaced with "3", which allows us to define it only once and still use it in multiple places (kind of like a pseudo-variable).
+   In this case, every occurrence of "placeholder" will be replaced with "3", which allows us to define it only once and still use it in multiple places (kind of like a pseudo-variable).
+   So `top` ends up as `{value: '3', double_value: 3 * 2}`.
+   The argument goes in as text, so `value` is now the string `'3'`, but both values still work as numbers wherever Ergogen expects one.
    Since inheritance has already run by then, `$params` and `$args` can also come from a parent declaration.
+
+   Under the hood, Ergogen turns the whole declaration into JSON text and treats each `$params` entry as a regular expression, replacing every match.
+   So a parameter also matches inside keys and longer words: a `size` parameter would turn a `size_key` key into `10_key`.
+   Characters like `.`, `*`, or `$` keep their regex meaning, too, so a parameter named `$width` never matches anything.
+   Distinctive names such as `placeholder` or `__width__` stay out of trouble.
+
+   A few cases don't go the usual way:
+
+    - `$params` without `$args` marks an unused template, and Ergogen drops the whole declaration.
+    - `$args` without `$params` stops Ergogen with `Trying to parameterize through "<declaration>.$args", but the corresponding "$params" field is missing!`.
+    - `$params` and `$args` of different lengths stop it with `The number of "$params" and "$args" don't match for "<declaration>"!`.
+    - If the text after replacement is no longer valid JSON (say, an argument containing a `"`), Ergogen stops with `Replacements didn't lead to a valid JSON object at "<declaration>"!`.
 
    Skipping also happens during this step: you can use `$skip` anywhere to, well, skip (or "comment out") an entire declaration.
    This comes in handy when a parent supplies some of the arguments and its child supplies the rest:
