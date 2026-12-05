@@ -52,9 +52,9 @@ Uses the specified `points` to generate plate, case, and PCB outlines.
 Details how the case outlines are to be 3D-ized to form a 3D-printable object.  
 
 ### [`pcbs`](./pcbs.md)
-Ergogen places footprints on the points and adds outlines, such as the edge cut, to the board layers.
-It then writes everything out as a KiCAD PCB, ready for routing.
-The template is `kicad5` by default, and you can pick `kicad8` instead.
+Describes a KiCad PCB.
+Ergogen lets you place footprints on points and add outlines, such as the edge cut, to the board layers.
+By default, the template is `kicad5`, but you can pick `kicad8` instead.
 
 
 <hr/>
