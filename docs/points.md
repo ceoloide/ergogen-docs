@@ -262,7 +262,9 @@ anchor:
 
 Averaging lands us between the parts, but sometimes we want the spot two parts are *pointing at* instead, like where the center lines of two splayed columns would meet.
 That's what `method: intersect` is for.
-The two parts here are sub-anchors rather than existing points: the first (green) ends up at `[-10, 0, -45°]` and the second (blue) at `[10, 0, 45°]`, so both face up and inwards.
+This time, the parts are sub-anchors rather than existing points.
+The green part ends up at `[-10, 0, -45°]` and the blue one at `[10, 0, 45°]`.
+Both face up and inwards.
 The lines through those parts cross at `[0, 10, 0°]`, which becomes our starting point.
 
 From that starting point, we `shift` another 10 mm up and `rotate` 180° to land at `[0, 20, 180°]`.
