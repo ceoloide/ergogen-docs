@@ -360,7 +360,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![The eight keys of the layout drawn as grey squares, with the three home-row keys matrix_pinky_home, matrix_ring_home, and matrix_index_home filled pale red because the filter where: /^matrix_.*_home$/ selects them](./assets/outlines_filter_regex.png)
+![The eight keys of the layout drawn as gray squares, with the three home-row keys matrix_pinky_home, matrix_ring_home, and matrix_index_home filled pale red because the filter where: /^matrix_.*_home$/ selects them](./assets/outlines_filter_regex.png)
 
 </div>
 </TabItem>
