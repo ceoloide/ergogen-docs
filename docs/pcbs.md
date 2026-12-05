@@ -89,7 +89,7 @@ pcbs.<pcb_name>.footprints:
 
 When Ergogen fills in a template like `{{from_net}}`, the result is always text, even for `0` and `false`.
 If the name is unknown, Ergogen substitutes empty text.
-So once the templates are filled in, Ergogen converts any value given as a string to the parameter's type:
+Ergogen then uses the parameter's type to decide how to read text values:
 
 - For a ***string*** or ***net***, Ergogen keeps the text as is.
   For a net, empty text means "no net", so a typo like `{{form_net}}` leaves the pad unconnected without an error.
