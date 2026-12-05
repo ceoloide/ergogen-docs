@@ -16,7 +16,7 @@ To get acquainted with Ergogen quickly, your best bet is following these steps i
     </div>
 
 1. Read the docs, starting with the [config overview](./config-overview.md) and then following the sidebar through [preprocessing](./preprocessing.md), [metadata](./metadata.md), [units](./units.md), [points](./points.md), [outlines](./outlines.md), [cases](./cases.md), and [PCBs](./pcbs.md).
-    They're still in progress, and might be a bit dense and dry, but they do walk you through the full functionality and contain plenty of examples.
+    They're still in progress and might be a bit dense and dry, but every part of the config gets its own page, and most pages come with YAML examples.
 
 1. Try one of the web-based deployments ([official](https://ergogen.xyz); [unofficial](https://ergogen.ceoloide.com/) but probably better and soon to be official) - no need to download the CLI unless you want to A) preview in-development features, B) use custom modifications, or C) contribute code. Click things, look at outputs; see if things start to make sense.
 
