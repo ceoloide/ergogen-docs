@@ -189,7 +189,9 @@ This consists of four steps, run in order, each working on the result of the one
    Ergogen stops with an error when a `$concat` call has a path that leads to an object or a list.
 
    :::tip
-   Inside a YAML flow collection (`[...]` or `{...}`), the commas in a `$concat` call would split the value, so wrap the whole expression in quotes: `['$concat(meta.name, "_a")']`.
+   YAML can also write lists and maps inline, in "flow" style, like `[a, b]` or `{k: v}`, where commas separate the items.
+   Without quotes, YAML splits `[$concat(meta.name, '_a')]` at the comma before Ergogen sees it, and the file no longer parses.
+   With the whole call in quotes, as in `['$concat(meta.name, "_a")']`, Ergogen gets it in one piece and the list becomes `[tiny_a]`.
    :::
 
 The result of the preprocessor is *almost* just a plain JSON object.
