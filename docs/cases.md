@@ -40,18 +40,15 @@ cases:
 ```
 
 When the `what` is `outline`, `name` specifies which outline to import onto the xy plane, while `extrude` specifies how much it should be extruded along the z axis.
-Leaving `extrude` out gives 1 mm, and so does `extrude: 0` (Ergogen treats zero as not set).
-If `name` doesn't match any outline, Ergogen stops with `Field "cases.<case_name>.<part>.name" does not name a valid outline!`.
 
 When the `what` is `case`, `name` specifies which case to reuse.
 Ergogen builds cases from top to bottom, so that case has to appear earlier in the config.
 It already has its height, so the part takes no `extrude`.
-If you set one anyway, Ergogen stops with `Field "cases.<case_name>.<part>.extrude" should not be used when what=case!`.
 
 Once we have our base 3D object, Ergogen first `rotate`s it, then `shift`s it, and finally combines it with what we have so far according to `operation`.
 The rotation is relative: the part turns around the center of its own bounding box in x and y, at z = 0.
 So `rotate: [0, 0, 90]` spins a part in place instead of swinging it around the origin.
-Both `rotate` and `shift` accept formulas and units, so something like `shift: [1u, 0, 2]` works too.
+Both `rotate` and `shift` accept formulas and units, so `shift: [1u, 0, 2]` moves the part one `u` (19 mm by default) along x and 2 mm up.
 Ergogen ignores the first part's `operation`, since there's nothing to combine it with yet.
 That part simply becomes the starting solid.
 
@@ -61,6 +58,10 @@ Individual case parts can again be listed as an object instead of an array, if t
 And speaking of outline similarities, the `[+, -, ~]` plus name shorthand is available again.
 First it will try to look up cases, and then outlines by the name given.
 Stacking is omitted as it makes no sense here.
+
+Ergogen treats `extrude: 0` as if you left `extrude` out.
+If `name` doesn't match any outline, Ergogen stops with `Field "cases.<case_name>.<part>.name" does not name a valid outline!`.
+If you set `extrude` on a `what: case` part, Ergogen stops with `Field "cases.<case_name>.<part>.extrude" should not be used when what=case!`.
 If a part has an unrecognized key, Ergogen stops with an `Unexpected key` error.
 
 ## Examples
