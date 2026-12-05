@@ -57,11 +57,11 @@ Angles are in degrees, both going in and coming out.
 - **`triangle_sss(opposite_side, side, other_side)`** takes the three sides of a triangle and returns the angle opposite the first one.
   For example, `triangle_sss(3, 4, 5)` gives about `36.87`.
 - **`triangle_asa(opposite_angle, side, other_angle)`** takes two angles and the `side` between them, and returns the length of the side opposite the first angle.
-  For example, `triangle_asa(30, 10, 60)` gives `5`.
+  So `triangle_asa(30, 10, 60)` gives `5`.
 
 <div style={{textAlign: 'center'}}>
 
-![Two triangles drawn to scale: triangle_sss returns the angle facing opposite_side as a red arc, and triangle_asa returns the side facing opposite_angle as a red line, with side between the two input angles](./assets/units_triangles.png)
+![In the triangle_sss panel, a red arc marks the angle opposite the edge labeled opposite_side. In the triangle_asa panel, the red edge lies opposite the angle labeled opposite_angle. The black edge labeled side joins the two input angles.](./assets/units_triangles.png)
 
 </div>
 
