@@ -5,9 +5,16 @@ sidebar_position: 1
 # Config overview
 
 The heart of Ergogen is a single YAML config file.
-If you prefer JSON over YAML, feel free to use it, conversion is trivial and the generator will detect the input format.
-You can even use javascript which, when evaluated in place, produces the config object.
-The important thing is that the data you give Ergogen can contain the following keys:
+If you prefer JSON, feel free to use it instead: any JSON document is also valid YAML, so Ergogen reads it the same way.
+You can even write the config in JavaScript.
+When the input isn't valid YAML, Ergogen runs it as the body of a function, so your code has to `return` the config object.
+A JSON export from the [Keyboard Layout Editor](http://www.keyboard-layout-editor.com/) (KLE) works too.
+Ergogen recognizes it, converts its keys into points, and switches on debug mode, since at that stage you're usually only after the points.
+Ergogen tells these formats apart by what's in the file, not by its extension.
+On the command line, you can also hand over a bundle instead of a single file: a `.zip` or `.ekb` archive, or a folder, holding the config along with custom footprints, templates, or outlines.
+For the details, check the [file formats section](./formats.md).
+
+Whatever the format, the data you give Ergogen can contain the following keys:
 
 ```yaml
 meta: <metadata> # optional
