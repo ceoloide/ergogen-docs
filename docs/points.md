@@ -1012,7 +1012,7 @@ So `matrix_outer_bottom` stays at `[0, 0]` and only turns to `-20°`.
 Meanwhile, `matrix_inner_bottom` swings down from `[19, 0, 0°]` to `[17.85, -6.5, -20°]`.
 
 The zone's `mirror` runs after its `rotate`, so `ref` finds `matrix_inner_bottom` in that new spot.
-Adding half of `distance: 3u` (28.5mm) to its x puts the [mirror axis](#mirroring) at `x = 46.35`.
+We add 28.5mm, half the `distance` of `3u`, to its `x` to put the [mirror axis](#mirroring) at `x = 46.35`.
 `mirror_matrix_inner_bottom` lands at `[74.85, -6.5, 20°]`, 57mm (`3u`) away from its source.
 `mirror_matrix_outer_bottom` ends up furthest out, at `[92.71, 0, 20°]`.
 The mirrored keys turn 20° counterclockwise instead, so both halves lean in towards the axis.
