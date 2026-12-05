@@ -496,7 +496,8 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     Each item of the array is a regular anchor &ndash; the only difference is that if its `ref` is unspecified, the polygon's previous point will be assumed (to simulate a continuous chain).
     For the first point, `[0, 0, 0°]` is assumed to be the starting point by default (as the polygon will be placed using a `[0, 0]` origin anyway).
     There's no need to repeat the first point at the end, since Ergogen joins the last point back to the first to close the shape.
-    On a mirrored point, each vertex's `shift` flips horizontally too, so the polygon comes out as a mirror image.
+
+    On a mirrored point, Ergogen flips each vertex's `shift` horizontally so the polygon mirrors with the point.
     A vertex with `resist: true` keeps its shift as written.
   
 - **`outline`**: Allows reuse of an already existing outline as a primitive for further outlines.
