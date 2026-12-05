@@ -969,7 +969,7 @@ Like any mirrored point, those copies turn the other way.
 
 The origin of the rotation is always assumed to be `[0, 0]`.
 This should be considered for zone-level rotations, and for global ones when a zone has its own `mirror`.
-In that case, the zone's two sides only stay mirror images if its mirror axis is at `x = 0`.
+In that case, the zone's two sides only stay symmetric if its mirror axis is at `x = 0`.
 
 
 
