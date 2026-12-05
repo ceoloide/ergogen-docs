@@ -516,6 +516,62 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
 
 
+### Outlines from a bundle
+
+Some shapes are easier to draw than to piece together from parts, such as a logo for the case or a plate cutout we reuse on every board.
+If the config lives in a [bundle](./formats.md#bundles), we can save these shapes as `.svg` or `.js` files in its `outlines/` folder and place them by name, just like a built-in shape.
+Ergogen names each file after its path inside `outlines/`, minus the extension, so sub-folders become part of the name:
+
+```text
+my-board/
+├── config.yaml
+└── outlines/
+    ├── brand/logo.svg   # what: brand/logo
+    └── plate.js         # what: plate
+```
+
+If a name matches a built-in shape, Ergogen uses the bundled file instead.
+So `outlines/rectangle.svg` takes over every `what: rectangle` in the config.
+Each name can come from only one file, so Ergogen stops if it finds both `brand/logo.svg` and `brand/logo.js`.
+
+For an SVG outline, Ergogen reads each `<path>` element's `d` data and treats its numbers as millimeters.
+A part that places the outline takes the same options as an [`svg`](#shapes) part, apart from `paths`, which the file provides.
+Ergogen isn't an SVG renderer, so it's picky about what else the file holds:
+
+- `width` and `height` have to be unitless or in `mm`, and they never rescale the paths.
+- A `viewBox` has to start at `0 0` and match `width` and `height`.
+- Other visible elements, such as `<rect>`, `<circle>`, `<polygon>`, or `<text>`, stop the run with a hint to convert objects to paths before exporting.
+- Transforms, clipping, masks, markers, filters, and nested `<svg>` elements stop the run too.
+- Comments, editor-specific elements (such as Inkscape's), and unused `<defs>` are ignored.
+- Ergogen ignores whether a path is visible, so paths in a hidden layer are imported too.
+
+Ergogen checks every SVG file while it loads the bundle, so a file that breaks these rules stops the run even if no part uses it.
+
+A JavaScript file is for shapes that need code, such as one that takes its size from the part.
+It exports a function that builds the shape with [MakerJS](https://maker.js.org/), the same way the built-in shapes do:
+
+```js
+const makerjs = require('makerjs')
+
+module.exports = (config, name, points, outlines, units) => {
+    // config holds the part's own keys (where, bound, and the other common ones are already gone)
+    const [width, height] = config.size || [20, 10]
+    return [point => {
+        // draw around [0, 0]; Ergogen moves the shape to the point afterwards
+        const model = makerjs.model.center(new makerjs.models.Rectangle(width, height))
+        const bbox = makerjs.measure.modelExtents(model)
+        return [model, {low: bbox.low, high: bbox.high}]
+    }, units]
+}
+```
+
+Ergogen calls the outer function once per part, then the inner one for each point the part's `where` selects.
+The bounding box tells `bound` where the shape's edges are.
+On a mirrored point, `point.meta.mirrored` is `true`, so the function can flip the shape the way the [upstream example](https://github.com/ergogen/ergogen/blob/v4.3.0/test/fixtures/bundle/outlines/outline_injected_js.js) does.
+The only module the file can `require` is `makerjs`, and anything else stops the run.
+
+If we call Ergogen from our own JavaScript instead of the CLI, `ergogen.inject('outline', name, fn)` registers the same kind of function without a bundle.
+
 ### Syntactic sugar
 
 At this point, we're done with actual outline functionality, but there are some extra shorthands and conveniences worth mentioning.
