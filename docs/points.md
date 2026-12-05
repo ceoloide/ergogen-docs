@@ -101,7 +101,7 @@ In a full, object anchor declaration, the following fields can be used:
   - a ***number***, in which case that number is simply added to the current rotation of the in-progress point calculation; or
   - a ***sub-anchor***, in which case the point "turns towards" the point we reference (meaning its rotations will be exactly set to hit that point if a line was projected from it).
 
-  A sub-anchor here starts from the same point as the anchor it belongs to, unless it has its own `ref`.
+  A sub-anchor without its own `ref` starts from the same point as the anchor it belongs to.
   In a multi-anchor, that's the result of the previous step, not `[0, 0]`.
   To turn towards a fixed spot, name a point or give the sub-anchor its own `ref`.
 
