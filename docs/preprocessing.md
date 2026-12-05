@@ -98,8 +98,23 @@ This consists of four steps, run in order, each working on the result of the one
         $args: [3]
     ```
 
-   In this case, every occurrence of the value "placeholder" will be replaced with "3", which allows us to define it only once and still use it in multiple places (kind of like a pseudo-variable).
+   Ergogen pastes `3` in as text wherever `placeholder` appears, so we can set the argument once and reuse it (kind of like a pseudo-variable).
+   So `top` ends up as `{value: '3', double_value: '3 * 2'}`.
+   Both strings still work as numbers wherever Ergogen expects one.
    Since inheritance has already run by then, `$params` and `$args` can also come from a parent declaration.
+
+   Ergogen turns the whole declaration into JSON text, then uses each `$params` entry as a regular expression and replaces every match.
+   Parameters also match inside keys and longer words.
+   With `size` as the parameter and `10` as the argument, `size_key` becomes `10_key`.
+   Characters like `.`, `*`, or `$` keep their regex meaning, too, so a parameter named `$width` never matches anything.
+   Use a distinctive name like `__width__` to avoid replacing text you meant to keep.
+
+   Here's when Ergogen drops a declaration or stops with an error:
+
+    - `$params` without `$args` marks an unused template, and Ergogen drops the whole declaration.
+    - `$args` without `$params` stops Ergogen with an error.
+    - If `$params` and `$args` have different lengths, Ergogen stops with an error.
+    - If a replacement leaves invalid JSON (say, because an argument contains a `"`), Ergogen stops with an error.
 
    Skipping also happens during this step: you can use `$skip` anywhere to, well, skip (or "comment out") an entire declaration.
    This comes in handy when a parent supplies some of the arguments and its child supplies the rest:
