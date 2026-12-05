@@ -103,7 +103,7 @@ In a full, object anchor declaration, the following fields can be used:
 
   A sub-anchor without its own `ref` starts from the same point as the anchor it belongs to.
   In a multi-anchor, that's the result of the previous step, not `[0, 0]`.
-  To turn towards a fixed spot, name a point or give the sub-anchor its own `ref`.
+  To turn towards a fixed spot, use an existing point's name or give the sub-anchor its own `ref`.
 
   :::note
   Orienting only affects the `r` value of the point we're calculating.
