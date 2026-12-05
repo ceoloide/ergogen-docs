@@ -296,7 +296,7 @@ Let's take the same starting point we have in the Averaging example, only now th
 Read more on [mirroring](#mirroring) later.
 
 So, if we do an ordinary right shift and some counter-clockwise (positive) rotation on a "normal" point, we get the normal result.
-Remember, though, that since `left` is facing towards the middle, a "rightward" shift from its perspective is going to be moving "visually down" (see panel 1 in the Visualization tab).
+Since `left` faces the middle, a shift to its right moves it down in the diagram (see panel 1 in the Visualization tab).
 This first point ends at `[-1, -1]` and faces `-45°`.
 
 Now the interesting part: when we do the same "rightward" shift + positive rotation on a mirrored point, what actually happens is a seemingly leftward shift and a negative rotation, to keep the mirror image in sync with its source (see 2).
