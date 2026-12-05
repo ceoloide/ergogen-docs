@@ -121,11 +121,12 @@ The points are a small matrix of three columns and two rows, and `mirror` copies
 
 The `unibody` case then carves the tray out of these outlines in three parts:
 
-1. `_wall` extruded 8 mm gives a solid block.
-2. `board` extruded 6.4 mm, shifted up 1.6 mm and subtracted, hollows the block out down to a 1.6 mm floor and leaves a 3 mm wall all around.
-3. `_holes` extruded 1.6 mm and subtracted cuts all twelve switch holes through that floor.
+1. We extrude `_wall` 8 mm to make a solid block.
+2. We extrude `board` 6.4 mm, shift it up 1.6 mm, and subtract it to leave a 1.6 mm floor and a 3 mm wall all around.
+3. We extrude `_holes` 1.6 mm and subtract it to cut all twelve switch holes through the floor.
 
 The pocket ends exactly at the top of the block (1.6 + 6.4 = 8), so the tray is open on top.
+Put together, the config looks like this:
 
 <Tabs>
 <TabItem value="config" label="Config" default>
