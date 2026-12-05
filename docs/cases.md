@@ -25,9 +25,9 @@ cases:
     case_name:
         - what: outline # default option
           name: <outline ref>
-          extrude: num # default = 1, in mm
-          shift: [x, y, z] # default = [0, 0, 0], in mm
-          rotate: [ax, ay, az] # default = [0, 0, 0], in degrees
+          extrude: <number> # default = 1, in mm
+          shift: [<x>, <y>, <z>] # default = [0, 0, 0], in mm
+          rotate: [<ax>, <ay>, <az>] # default = [0, 0, 0], in degrees
           operation: add | subtract | intersect # default = add
         - what: case
           name: <case_ref>
