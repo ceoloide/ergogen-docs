@@ -67,7 +67,8 @@ And if autobinding fails for a more complex shape, we can always fall back to ex
 
 Say we have two keys 30 mm apart, each in a zone of its own (a lone thumb key next to the matrix, for example), and we want one outline around both.
 When binding automatically, Ergogen only looks for neighbors within each zone, so it won't join these two and we set `bind` ourselves.
-Each key reaches 8 mm towards the other, which is half of the 16 mm gap between their 14 mm squares, so the two reaches meet in the middle.
+Each 14 mm square grows 8 mm towards the other.
+They meet halfway across the 16 mm gap.
 
 We then place shapes on the same two points three ways:
 
