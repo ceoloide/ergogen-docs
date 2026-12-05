@@ -24,7 +24,7 @@ cases:
           operation: add | subtract | intersect # default = add
         - what: case
           name: <case_ref>
-          # no extrude here, the case already has its height
+          # no extrude here
           shift: # same as above
           rotate: # same as above
           operation: # same as above
@@ -44,8 +44,7 @@ If you set one anyway, Ergogen stops with `Field "cases.<case_name>.<part>.extru
 Once we have our base 3D object, Ergogen first `rotate`s it, then `shift`s it, and finally combines it with what we have so far according to `operation`.
 The rotation is relative: the part turns around the center of its own bounding box in x and y, at z = 0.
 So `rotate: [0, 0, 90]` spins a part in place instead of swinging it around the origin.
-`rotate` takes one angle per axis, in degrees, while `shift` is in mm.
-Both accept formulas and units, so something like `shift: [1u, 0, 2]` works too.
+Both `rotate` and `shift` accept formulas and units, so something like `shift: [1u, 0, 2]` works too.
 Ergogen ignores the first part's `operation`, since there's nothing to combine it with yet.
 That part simply becomes the starting solid.
 
