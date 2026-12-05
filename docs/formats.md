@@ -53,4 +53,4 @@ Here's which files each mode writes:
 If a normal run would write nothing at all, for example because the config only has `points` so far, Ergogen reruns itself in debug mode (and says `Output would be empty, rerunning in debug mode...`), so we still get the points to look at.
 A Keyboard Layout Editor (KLE) layout given as input always runs in debug mode, since it converts into points and nothing else.
 
-All 2D output, from the outlines to the points demo, is in millimetres.
+All 2D output, from the outlines to the points demo, is in millimeters.
