@@ -24,9 +24,13 @@
     <path id="cx-extension" d="M 88.4 193.0 V 280.0 M 196.4 193.0 V 280.0"/>
     <path id="cy-extension" d="M 304.4 193.0 H 403.4 M 304.4 91.0 H 403.4"/>
   </g>
-  <g id="dimensions" fill="none" stroke="#808080" stroke-width="3.28" stroke-linecap="round" stroke-linejoin="round">
-    <path id="cx-arrow" d="M 90.58 271.0 H 194.22 M 99.77 263.29 L 90.58 271.0 L 99.77 278.71 M 185.03 278.71 L 194.22 271.0 L 185.03 263.29"/>
-    <path id="cy-arrow" d="M 394.4 190.82 V 93.18 M 386.69 181.63 L 394.4 190.82 L 402.11 181.63 M 402.11 102.37 L 394.4 93.18 L 386.69 102.37"/>
+  <g id="guides-spread-padding" fill="none" stroke="#808080" stroke-width="3.28" stroke-dasharray="6.57 3.28">
+    <path id="cx-guide" d="M 88.4 271.0 H 196.4"/>
+    <path id="cy-guide" d="M 394.4 193.0 V 91.0"/>
+  </g>
+  <g id="label-arrows" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path id="cx-label-arrow" d="M 292.0 306.0 C 240.0 312.0 165.0 306.0 148.0 280.0 M 148.3 294.0 L 148.0 280.0 L 160.7 285.9"/>
+    <path id="cy-label-arrow" d="M 440.0 82.0 C 422.0 84.0 414.0 124.0 404.0 140.0 M 416.6 133.9 L 404.0 140.0 L 404.0 126.0"/>
   </g>
   <g id="points" fill="none" stroke="#000000">
     <g id="matrix_pinky_bottom-marker" transform="translate(88.4 193.0)">
@@ -55,7 +59,7 @@
     </g>
   </g>
   <g id="labels" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#000000">
-    <text id="cx-label" x="142.4" y="308.92" text-anchor="middle">cx = 18</text>
-    <text id="cy-label" x="417.4" y="154.96">cy = 17</text>
+    <text id="cx-label" x="302" y="318">cx = 18</text>
+    <text id="cy-label" x="448" y="95">cy = 17</text>
   </g>
 </svg>
