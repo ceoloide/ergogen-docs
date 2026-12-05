@@ -733,7 +733,7 @@ points.zones.matrix.key:
 </TabItem>
 </Tabs>
 
-To get this listing for your own config, run Ergogen with `-d` and open `points/points.yaml` in the output folder.
+Run `ergogen` with `-d` and open `points/points.yaml` in the output folder to see the point metadata for your own config.
 It holds the same data in YAML; the page shows it as JSON.
 
 
