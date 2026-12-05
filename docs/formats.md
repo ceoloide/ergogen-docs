@@ -6,7 +6,7 @@ sidebar_position: 9
 
 ## Input
 
-Ergogen reads the config as plain text, and most configs (including every example in these docs) are written in YAML.
+Ergogen reads the config as plain text, and most configs are written in YAML.
 A config with a single zone looks like this:
 
 ```yaml
