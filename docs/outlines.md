@@ -57,7 +57,7 @@ Apart from those, *anything* can be declared as a key-level attribute, and some 
 
 To spare us the `bind` declaration whenever possible, Ergogen offers an `autobind` key-level attribute as well.
 Its value is a single number in millimeters (`10` by default) that sets how far each key grows.
-Ergogen works out the directions from where the key sits in its column and next to the neighboring columns.
+Ergogen works out the directions from the key's place in its column and from the columns next to it.
 Basically, if we want bound shapes, we only need to say so (by setting `bound: true`, see [below](#common-attributes)) in most cases &ndash; or specify a larger `autobind` value once if `10` wasn't enough to bridge the gaps.
 
 Within a column, each key binds up if there's a key above it and down if there's a key below it.
@@ -111,7 +111,7 @@ We place the same 14 mm squares on six staggered keys in both outlines.
 In `bound`, we set `bound: true` and let Ergogen pick which sides grow.
 `plain` comes out as six separate squares, and `bound` as a single 52×40 mm shape.
 That's the same overall size as the six squares, since none of the outer sides grow.
-In the Visualization tab, a red arrow marks each side that autobind grew.
+In the Visualization tab, a red arrow marks each side that Ergogen grew.
 The bottom pinky key sits lower than every ring key, so it doesn't bind right.
 The bottom ring key binds left instead and closes that gap.
 
