@@ -898,7 +898,8 @@ The column anchor, and with it `thumbfan_home`, ends up at `[92.85, -15.75, -28�
 
 **Step 4**: The `far` column repeats the recipe, starting from the `home` column anchor, which is still turned 28° clockwise.
 So the 21.25mm `spread` follows that tilt and takes us to `[111.61, -25.73, -28°]`.
-The `origin` is measured in the same tilted frame, so `[-9.5, -9]` puts the hinge in the gap between `home` and `far` again, level with their bottom edges and just left of `far`'s bottom left corner.
+We measure `origin` in the same tilted frame.
+With `[-9.5, -9]`, the hinge sits between `home` and `far`, level with their bottom edges and just left of `far`'s bottom left corner.
 Since `splay` is cumulative, this second -28° stacks on top of the first, and `thumbfan_far` ends up at `[111.77, -32.06, -56°]`.
 
 </TabItem>
