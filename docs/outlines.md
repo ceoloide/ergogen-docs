@@ -679,7 +679,6 @@ Options include:
 ### Shapes
 
 Shapes can have their own, shape-specific attributes on top of the ones already discussed above.
-Ergogen rejects keys a shape doesn't know, so a `radius` on a `rectangle` stops the run with an error like `Unexpected key "radius" within field "outlines.board.0"!`.
 Additionally, each shape can introduce shape-specific units to the evaluation context to further avoid repetition.
 
 :::tip
@@ -687,6 +686,9 @@ Say we'd want to express that a rectangle of size `10` should be adjusted half o
 We could write `adjust.shift: [5, 0]`, of course, but then if the size changes, the shift needs to change as well.
 Instead, we could write `adjust.shift: [.5 sx, 0]`, referencing the size's x value (i.e., its width).
 :::
+
+Ergogen rejects keys that don't belong to the shape.
+For example, setting `radius` on a `rectangle` stops the run with an error like `Unexpected key "radius" within field "outlines.board.0"!`.
 
 With this, let's see a list of what actual shapes we can place, what extra attributes they have, and what extra units they introduce:
 
@@ -788,7 +790,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 At this point, we're done with actual outline functionality, but there are some extra shorthands and conveniences worth mentioning.
 
 The first kind are `string shorthands`, where a part within an outline is given by a single string instead of a whole object.
-This is a streamlined way to refer to outlines defined earlier in the config and combine them further.
+We can use this shorthand to combine outlines defined earlier in the config.
 The format of this string should start with a symbol from `[+, -, ~, ^]`, followed by a name, and is equivalent to adding/subtracting/intersecting/stacking an outline of that name, respectively.
 More specifically, `~something` is equivalent to:
 
@@ -811,7 +813,7 @@ joints: beveled
 
 Finally, "private" outlines: if we only want to use an outline as a building block for further outlines, we can start its name with an underscore (e.g., `_my_name`) to prevent it from being actually exported.
 (By convention, a starting underscore is kind of like a "private" marker.)
-In debug mode (`-d` or `--debug` on the command line), Ergogen exports private outlines too, so we can check each building block on its own.
+In debug mode (`-d` or `--debug` on the command line), Ergogen exports "private" outlines too, so we can check each building block on its own.
 
 
 
