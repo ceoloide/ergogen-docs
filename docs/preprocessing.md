@@ -98,15 +98,16 @@ This consists of four steps, run in order, each working on the result of the one
         $args: [3]
     ```
 
-   In this case, every occurrence of "placeholder" will be replaced with "3", which allows us to define it only once and still use it in multiple places (kind of like a pseudo-variable).
-   So `top` ends up as `{value: '3', double_value: 3 * 2}`.
-   The argument goes in as text, so `value` is now the string `'3'`, but both values still work as numbers wherever Ergogen expects one.
+   Ergogen pastes `3` in as text wherever `placeholder` appears, so we can set the argument once and reuse it (kind of like a pseudo-variable).
+   So `top` ends up as `{value: '3', double_value: '3 * 2'}`.
+   Both strings still work as numbers wherever Ergogen expects one.
    Since inheritance has already run by then, `$params` and `$args` can also come from a parent declaration.
 
    Under the hood, Ergogen turns the whole declaration into JSON text and treats each `$params` entry as a regular expression, replacing every match.
-   So a parameter also matches inside keys and longer words: a `size` parameter would turn a `size_key` key into `10_key`.
+   Parameters also match inside keys and longer words.
+   With `size` as the parameter and `10` as the argument, `size_key` becomes `10_key`.
    Characters like `.`, `*`, or `$` keep their regex meaning, too, so a parameter named `$width` never matches anything.
-   Distinctive names such as `placeholder` or `__width__` stay out of trouble.
+   Use a distinctive name like `__width__` to avoid replacing text you meant to keep.
 
    A few cases don't go the usual way:
 
