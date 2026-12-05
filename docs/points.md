@@ -553,7 +553,7 @@ points.zones.matrix:
   rows.home.width: 2u
 ```
 
-Inside a key-level `mirror` override, Ergogen only checks for the four structural names, so `mirror.row` can still give mirrored keys a different `row`.
+Inside a key-level `mirror` override, Ergogen only checks for `key`, `zones`, `columns`, and `rows`, so `mirror.row` can still give mirrored keys a different `row`.
 And Ergogen only looks at the top level of each block, so custom fields holding nested data, such as `custom.key`, are fine.
 
 Basic **templating** is supported to make reusing existing key-level attributes easier.
