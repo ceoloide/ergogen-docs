@@ -854,7 +854,8 @@ points.zones:
 </div>
 
 **Step 1**: Ergogen lays out zones in the order we declare them, so by the time it gets to `thumbfan`, every `matrix` key is already a point we can reference.
-Our `anchor` takes `matrix_inner_bottom` (the key marked in green, at `[75.75, 9.82, 0°]`) as its `ref` and `shift`s it by `[-7, -19]`, so the thumb fan starts at `[68.75, -9.18, 0°]`, below and slightly to the left of that key.
+We set the `anchor`'s `ref` to `matrix_inner_bottom`, the key marked in green at `[75.75, 9.82, 0°]`.
+With `shift: [-7, -19]`, the thumb fan starts at `[68.75, -9.18, 0°]`, below and slightly left of that key.
 Just like with the `matrix`, this blue point is our running column anchor.
 
 </TabItem>
@@ -883,7 +884,8 @@ That takes the column anchor to `[90, -9.18, 0°]` (shown gray).
 Then `splay: -28` turns the column 28° clockwise around its `origin`.
 We set `origin` to `[-11.75, -9]` from the column anchor.
 The green circle marks the pivot at `[78.25, -18.18]`, just past the bottom right corner of `near` and level with both keys' bottom edges.
-Hinging there keeps `home` clear of `near` as it swings down (around its own center, its lower left corner would end up almost touching `near`'s right edge).
+Hinging there keeps `home` clear of `near` as it swings down.
+If `home` swung around its own center, its lower left corner would nearly touch `near`'s right edge.
 The column anchor, and with it `thumbfan_home`, ends up at `[92.85, -15.75, -28°]`.
 
 </TabItem>
