@@ -515,10 +515,11 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
   - **`concavity`** sets how far the hull digs into the gaps between keys (`50` by default).
     Ergogen starts from the convex hull, the shape a rubber band would take, and tries to dig inward along every edge that's `concavity` millimeters or longer.
-    Lower values follow the gaps more closely, but at the key size (18 millimeters by default) or below, the hull can cut into the keys themselves.
+    Lower values follow the gaps more closely, but if `concavity` is at or below the key size (`18` millimeters by default), the hull can cut into the keys themselves.
 
-  - **`extend`** makes the hull wrap each point's whole key instead of just its center (`true` by default), sized by the key's [`width` and `height`](./points.md#keys).
+  - **`extend`** defaults to `true`, so the hull wraps each key at its full [`width` and `height`](./points.md#keys).
     Sides longer than 18 millimeters get extra points along them, so the hull can't fold into a wide or tall key.
+    Set `extend: false` to run the hull through the key centers instead.
 
   - **`symmetric`** makes the hull depend only on where the points are, not on the order we list them in (`true` by default).
     So mirrored points give a mirrored hull.
