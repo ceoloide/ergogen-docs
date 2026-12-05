@@ -888,10 +888,6 @@ We create the new column anchor by `spread`ing/`stagger`ing/`splay`ing the old o
 </TabItem>
 </Tabs>
 
-<hr/>
-
-
-
 Now that we have the `matrix`, we can anchor further zones to its keys, like a thumb fan:
 
 <Tabs>
@@ -995,7 +991,6 @@ Since `splay` is cumulative, this second -28° stacks on top of the first, and `
 </TabItem>
 </Tabs>
 
-<hr/>
 
 
 
