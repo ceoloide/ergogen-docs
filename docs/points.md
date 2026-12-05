@@ -1342,9 +1342,7 @@ The `inner` column sets `asym: clone`, so Ergogen drops `matrix_inner_bottom` an
 The axis still comes from `matrix_inner_bottom`, even though that key is gone from the output.
 Ergogen places the axis before it drops any keys.
 
-The global `points.key` also gives every key a custom `side: left` field.
-Its key-level [`mirror`](#keys) override changes that to `side: right`, but only on the mirrored copies.
-So every source key on the left reads `side: left`, and every `mirror_` key on the right reads `side: right`.
+We set `side: left` in `points.key` for the source keys and use the key-level [`mirror`](#keys) override to set `side: right` on their mirrored copies.
 
 In the Visualization tab, the `both` keys are black on the source half and blue on the mirrored half.
 The keys that exist on one side only are red, and a dashed ghost marks each missing counterpart.
