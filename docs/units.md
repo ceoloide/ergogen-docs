@@ -2,6 +2,9 @@
 sidebar_position: 4
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Units
 
 In the optional `units` clause, we can define units to use in relative calculations.
@@ -35,3 +38,52 @@ $default_width: 'u-1',
 $default_padding: 'u',
 $default_autobind: 10
 ```
+
+With these defaults, we can set Choc spacing for the whole board in `units`.
+The columns sit `cx` apart and the rows sit `cy` apart.
+We make the keycaps 1 mm smaller than the spacing in each direction to leave a gap in the layout preview.
+
+To see the layout this config produces, check the "Choc spacing" example under [zones](./points.md#zones).
+The Config tab shows how we set the defaults, and the Resolved units tab shows what Ergogen writes to `points/units.yaml` in debug mode (`-d`):
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+units:
+  $default_spread: cx
+  $default_padding: cy
+  $default_width: cx - 1
+  $default_height: cy - 1
+points.zones.matrix:
+  columns:
+    pinky:
+    ring:
+    middle:
+  rows:
+    bottom:
+    home:
+```
+
+</TabItem>
+<TabItem value="units" label="Resolved units">
+
+```yaml
+U: 19.05
+u: 19
+cx: 18
+cy: 17
+$default_stagger: 0
+# highlight-next-line
+$default_spread: 18
+$default_splay: 0
+# highlight-start
+$default_height: 16
+$default_width: 17
+$default_padding: 17
+# highlight-end
+$default_autobind: 10
+```
+
+</TabItem>
+</Tabs>
