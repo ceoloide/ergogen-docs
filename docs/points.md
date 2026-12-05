@@ -76,7 +76,7 @@ Anchors can be parsed from the following data types:
 
 ### Attributes
 
-In a full, object anchor declaration, we can use the following fields.
+When we declare an anchor as an object, we can use the following fields.
 Every number in them can also be a formula with [units](./units.md), so `shift: [u/2, -cy]` means `[9.5, -17]` with the default units.
 Any other key is an error.
 For example, a typo like `shfit` in the anchor of a zone named `matrix` stops Ergogen with `Unexpected key "shfit" within field "points.zones.matrix.anchor"!`.
