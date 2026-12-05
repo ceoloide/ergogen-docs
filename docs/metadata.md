@@ -30,7 +30,7 @@ The only fields Ergogen interprets and uses from it are:
   A full `4.3.0` is safe without quotes, because it isn't a valid number.
   :::
 
-- **`version`**: Not to be confused with `engine`, `version` is just a piece of string metadata Ergogen embeds in the KiCAD PCBs it generates.
+- **`version`**: Not to be confused with `engine`, `version` is just a piece of string metadata Ergogen embeds in the KiCad PCBs it generates.
   It becomes the revision (`rev`) in the title block of each PCB, and defaults to `v1.0.0` if you leave it out.
 
 - **`author`**: Like `version`, this one ends up in the title block, in its `company` field.

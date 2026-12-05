@@ -7,7 +7,7 @@ sidebar_position: 8
 ## Overview
 
 Everything should be ready for a handwire at this point, but if you'd like the design to be more accessible to, and easily replicable by others, you might want to design a PCB as well.
-To help you get started, Ergogen can automatically position the necessary footprints and an edge cut (or, other markings) so that all you need to do manually in KiCAD is the routing.
+To help you get started, Ergogen can automatically position the necessary footprints and an edge cut (or, other markings) so that all you need to do manually in KiCad is the routing.
 (Or, not even that, if you decide to use an auto-router.)
 
 <br />
@@ -25,7 +25,7 @@ pcbs:
   <pcb_name>:
     outlines:
       - outline: <reference to existing outline> # required
-        layer: <which KiCAD layer to draw on> # default = Edge.Cuts
+        layer: <which KiCad layer to draw on> # default = Edge.Cuts
       ...
     footprints:
       - where: <filter> # same as for outlines
@@ -56,7 +56,7 @@ As for what parameters the chosen footprint can take, please refer to the footpr
 
 Footprint parameters can be simple values like booleans/numbers/strings, aggregate values like arrays/objects, or custom Ergogen-specific values like "net" or "anchor".
 
-- **Nets** are identified by a unique string name, but they are also indexed internally so that KiCAD knows what should connect where. Every component designated to the same net should be connected together once the PCB is routed.
+- **Nets** are identified by a unique string name, but they are also indexed internally so that KiCad knows what should connect where. Every component designated to the same net should be connected together once the PCB is routed.
 
 - **Anchors** can be used to pass points to the footprint other than the position it will be placed at.
 
@@ -85,14 +85,14 @@ After both outlines and footprints are placed, only some fine-tuning is left for
 
 - Paste the calculated outlines and footprints into the correct PCB template (specified via `pcbs.<pcb_name>.template`).
 
-The result is an **un-routed** KiCAD PCB, meaning that while everything knows what it **should** connect to, nothing's actually connected yet.
+The result is an **un-routed** KiCad PCB, meaning that while everything knows what it **should** connect to, nothing's actually connected yet.
 It's because the logistics (or, more like, the "topology") of potentially intersecting traces is not exactly trivial for a machine to automatically figure out.
 From this point on, we can either trust an auto-router program to try and figure it out anyway (which is entirely possible for a simple keyboard project, even if not trivial), or we can route the connections manually (which is not nearly as hard as these disclaimers make it sound, by the way).
 
 :::tip
 Keyboards tend to incorporate lots of keys, while microcontrollers tend to lack that many general purpose I/O pins.
 The most common solution is matrix wiring, which you can learn about [**here**](http://blog.komar.be/how-to-make-a-keyboard-the-matrix/) or [**here**](https://www.dairequinlan.com/2020/12/the-keyboard-part-2-the-matrix/).
-Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-part-1---preparations)'s a very good introductory KiCAD tutorial covering most bases.
+Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-part-1---preparations)'s a very good introductory KiCad tutorial covering most bases.
 :::
 
 <br />
@@ -142,7 +142,7 @@ Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-p
 ## Footprints
 
 Ergogen provides a set of default, built-in footprints for the most common use-cases (again, found and documented in [this folder](https://github.com/ergogen/ergogen/tree/master/src/footprints)), designers might want to (or need to) extend this set with custom footprints.
-And while they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), they do need to provide an "Ergogen-ized" version of the raw KiCAD footprint file.
+And while they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), they do need to provide an "Ergogen-ized" version of the raw KiCad footprint file.
 <!-- Note auto-parse option here once it's available -->
 
 Each Ergogen-ized footprint is a `.js` file that looks something like the following:
@@ -163,7 +163,7 @@ module.exports = {
     anchor_param: {type: 'anchor', value: 'existing_point_name'}
   },
   body: parsed_params => {
-    // any procedural code returning "filled out" KiCAD footprint
+    // any procedural code returning "filled out" KiCad footprint
     return `
       (module something (layer something)
         ${parsed_params.at}
@@ -176,7 +176,7 @@ module.exports = {
 }
 ```
 
-So the main export is an object containing A) a `params` sub-object declaring what can be / should be supplied to this footprint as a parameter (as well as default values for these, hinging at the type of the param), and then a `body` function that gets the parsed (and potentially, user-overridden) parameters and spits out a KiCAD module that can be inserted into a template as a raw string.
+So the main export is an object containing A) a `params` sub-object declaring what can be / should be supplied to this footprint as a parameter (as well as default values for these, hinging at the type of the param), and then a `body` function that gets the parsed (and potentially, user-overridden) parameters and spits out a KiCad module that can be inserted into a template as a raw string.
 
 Of the `params`, only the `designator` is shared among all footprint types, as the footprint needs to be called *something* on the generated PCB. By default, it's just an underscore (`_`). This then acts as a prefix that gets a number suffix to make the name for each footprint of this kind unique. All other parameters are optional and footprint-specific, which users can override in their configs.
 
@@ -186,13 +186,13 @@ Boolean, string, number, array and object parameters can be used intuitively (si
 
 - `net` type parameters return net-objects that have the following fields:
   - `name` - the name of the net
-  - `index` - the numeric index of the net (sometimes KiCAD needs this info, too)
+  - `index` - the numeric index of the net (sometimes KiCad needs this info, too)
   - `str` - a string representation, containing both name and index, defined as `(net ${index} "${name}")` (and this is also the default string representation of the whole object, if printed directly).
 
 - `anchor` type parameters get points that have the expected `x`/`y`/`r` fields, plus the corresponding metadata of the point under the `meta` key.
 
 :::tip
-If you're creating a custom Ergogen footprint, your best bet is looking at how an existing footprint incorporates the actual KiCAD footprint text and wraps it with its own minimal "infrastructure". From there, you can just A) make the positioning parametric, B) decouple a few parameters you want the users to be able to specify in their configs, and C) swap out the occurrences of those values in the footprint text for references to the corresponding parameter values.
+If you're creating a custom Ergogen footprint, your best bet is looking at how an existing footprint incorporates the actual KiCad footprint text and wraps it with its own minimal "infrastructure". From there, you can just A) make the positioning parametric, B) decouple a few parameters you want the users to be able to specify in their configs, and C) swap out the occurrences of those values in the footprint text for references to the corresponding parameter values.
 :::
 
 
@@ -209,7 +209,7 @@ As you saw in the previous section, the `body` function of a footprint gets a `p
 - `x`/`y`/`r`/`rot`/`xy`/`at`: values to help position the footprint where it needs to go.
   - `x`/`y`/`r` contain plain numbers with the appropriate values for the current point (`rot` being a deprecated synonym for `r`),
   - `xy` is a string representation of `x` and `y` together, defined as `${x} ${y}`, and
-  - `at` is the full `at` positioning clause expected by KiCAD containing all three coordinates, defined as `(at ${x} ${y} ${r})`.
+  - `at` is the full `at` positioning clause expected by KiCad containing all three coordinates, defined as `(at ${x} ${y} ${r})`.
 
 - `isxy`, `iaxy`, `esxy`, `eaxy`: these functions help with positioning sub-elements inside and outside the main `module`/`footprint` context. See the next section for details.
 
@@ -221,14 +221,14 @@ As you saw in the previous section, the `body` function of a footprint gets a `p
 ### Footprint Coordinates
 
 
-Footprint coordinate behavior has to be divided along the internal/external, and the symmetric/asymmetric axes. In this context, internal means coordinates within a KiCAD `module`/`footprint`, which are already going to be affected by the module's overall position and rotation, while external means coordinates outside of modules (for example, traces, segments, zones that accompany the main module in the same shared footprint file). Symmetric means that we want a clockwise rotation or a right-pointing trace to be counter-clockwise and left-pointing, respectively, when applied to a mirrored point, while asymmetric means that we don't want this special treatment. This leads to a nice 2x2 matrix:
+Footprint coordinate behavior has to be divided along the internal/external, and the symmetric/asymmetric axes. In this context, internal means coordinates within a KiCad `module`/`footprint`, which are already going to be affected by the module's overall position and rotation, while external means coordinates outside of modules (for example, traces, segments, zones that accompany the main module in the same shared footprint file). Symmetric means that we want a clockwise rotation or a right-pointing trace to be counter-clockwise and left-pointing, respectively, when applied to a mirrored point, while asymmetric means that we don't want this special treatment. This leads to a nice 2x2 matrix:
 
 - Internal Symmetric: use the `isxy` function (read **I**nternal **S**ymmetric **XY**-position), which just takes the input x and y values, inverts the x if the source is a mirrored point, and that's it.
 
 - Internal Asymmetric: use the `iaxy` function (read **I**nternal **A**symmetric **XY**-position) to ignore whether a point is mirrored or not, so rightward shifts will be rightward, even on mirrored points (leading to an asymmetric end result, hence the name of this category).
 
   :::note
-  This case doesn't need any functions, strictly speaking, as hardcoding the x and y values directly into the KiCAD string (within a module!) would behave like this by default anyway.
+  This case doesn't need any functions, strictly speaking, as hardcoding the x and y values directly into the KiCad string (within a module!) would behave like this by default anyway.
   `iaxy` is available mostly to complete the pattern and to prevent the author's OCD from flaring up.
   :::
 
@@ -250,22 +250,22 @@ All four of these are used in the form `[i/e][s/a]xy(x, y)` - so, a function cal
 
 ## Templates
 
-Besides footprints, Ergogen also provides a set of default, built-in templates for different KiCAD versions (found in [this folder](https://github.com/ergogen/ergogen/tree/master/src/templates)). But, again, designers might want a custom template. And, again, they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), only supply a `.js` file that looks something like the following:
+Besides footprints, Ergogen also provides a set of default, built-in templates for different KiCad versions (found in [this folder](https://github.com/ergogen/ergogen/tree/master/src/templates)). But, again, designers might want a custom template. And, again, they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), only supply a `.js` file that looks something like the following:
 
 ```js
 module.exports = {
-  // convert MakerJS shapes into KiCAD shapes
+  // convert MakerJS shapes into KiCad shapes
   convert_outline: (model, layer) => {
     // ...
   },
-  // create the final KiCAD PCB from the precomputed parts
+  // create the final KiCad PCB from the precomputed parts
   body: parts => {
     // ...
   }
 }
 ```
 
-This stuff is really technical, but if you're this deep, you probably (need to) know that Ergogen relies on MakerJS for its 2D geometry. It's the template's job to convert these shapes to a format that KiCAD can understand for the Edge.Cuts (or any other silkscreen markings). It's also the template's job to take these converted shapes, along with the already prepared footprints, nets and other metadata, and combine them into a single text representation that is KiCAD's `.kicad_pcb` file. Or something else, if you're targeting another format...
+This stuff is really technical, but if you're this deep, you probably (need to) know that Ergogen relies on MakerJS for its 2D geometry. It's the template's job to convert these shapes to a format that KiCad can understand for the Edge.Cuts (or any other silkscreen markings). It's also the template's job to take these converted shapes, along with the already prepared footprints, nets and other metadata, and combine them into a single text representation that is KiCad's `.kicad_pcb` file. Or something else, if you're targeting another format...
 
 `convert_outline` gets the shape in MakerJS format as `model` plus the `layer` onto which this shape needs to print, and returns a text representation of the shape in the PCB's language.
 
