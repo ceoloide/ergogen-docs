@@ -1081,20 +1081,35 @@ points.zones.matrix:
 <details>
 <summary>Column arcs</summary>
 
-arst neio
+Since key-level [`orient`/`shift`/`rotate`](#keys) add up within a column, a small `orient` on every key bends the whole column into an arc.
+Every key turns 8° further than the one below it, and `padding` then carries us up along that new heading.
+A negative angle turns clockwise, so the column curves to the right as it climbs.
+That puts `left` at `[0, 0, -8°]`, `[2.64, 18.82, -16°]`, and `[7.88, 37.08, -24°]`.
+Each column starts over from the upright column anchor, so `right` repeats the same arc 30.4mm to the right.
+We widen its `spread` to `1.6u`, since the two top keys would collide at the default `u`.
+`splay` turns a whole column at once instead, so all its keys share one angle and the column stays straight.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones.arc:
+  key:
+    orient: -8
+  columns:
+    left:
+    right.key.spread: 1.6u
+  rows:
+    bottom:
+    home:
+    top:
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Column arcs example, with two columns of three keys that each turn another 8° clockwise, so both columns curve to the right along a dashed arc](./assets/points_arcs.png)
 
 </div>
 </TabItem>
