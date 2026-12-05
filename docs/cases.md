@@ -75,18 +75,86 @@ Stacking is omitted as it makes no sense here.
 <details><summary>Unibody Case</summary>
 <p>
 
+A simple way to get a printable case is a tray: a solid block, hollowed out from the top, with the switch holes cut through the floor that's left.
+Here we build one for a unibody board, where both halves of a split layout sit on a single piece.
+
+The points are a small matrix of three columns and two rows, and `mirror` copies it to the right, so the two index columns end up `3u` (57 mm) apart, center to center.
+`_keys` puts an 18 mm square on every key, and `bound: true` closes the 1 mm gaps between neighbors, so each half becomes one shape.
+`_bridge` is a `3u` wide, 24 mm tall rectangle that reaches into both index columns to tie the halves together.
+`aggregate.parts` averages the positions of the two index home keys to center the bridge between them.
+`board` combines `_keys` and `_bridge` into the outline of the whole keyboard.
+`_wall` is `board` grown by 3 mm on every side, which becomes the outer edge of the case.
+`_holes` puts a 14 mm square, the usual switch cutout, on every key.
+
+The `unibody` case then carves the tray out of these outlines in three parts:
+
+1. We extrude `_wall` 8 mm to make a solid block.
+2. We extrude `board` 6.4 mm, shift it up 1.6 mm, and subtract it to leave a 1.6 mm floor and a 3 mm wall all around.
+3. We extrude `_holes` 1.6 mm and subtract it to cut all twelve switch holes through the floor.
+
+The pocket ends exactly at the top of the block (1.6 + 6.4 = 8), so the tray is open on top.
+Put together, the config looks like this:
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+  mirror:
+    ref: matrix_index_bottom
+    distance: 3u
+outlines:
+  _keys:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  _bridge:
+    - what: rectangle
+      where:
+        aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+      size: [3u, 24]
+  board:
+    - _keys
+    - _bridge
+  _wall:
+    - what: outline
+      name: board
+      expand: 3
+  _holes:
+    - what: rectangle
+      where: true
+      size: 14
+cases:
+  unibody:
+    - what: outline
+      name: _wall
+      extrude: 8
+    - what: outline
+      name: board
+      extrude: 6.4
+      shift: [0, 0, 1.6]
+      operation: subtract
+    - what: outline
+      name: _holes
+      extrude: 1.6
+      operation: subtract
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![The wall outline extruded into a solid block, the board volume above a 1.6 mm floor hatched for removal, and the finished tray with twelve switch holes through its floor](./assets/cases_unibody.png)
 
 </div>
 </TabItem>
