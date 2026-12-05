@@ -823,18 +823,59 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 <details>
 <summary>Shapes</summary>
 
+For a quick tour of the basic shapes, we place one of each on its own key of the layout from the filter examples.
+Each rectangle keeps its full `size` whether `corner` rounds its corners or `bevel` cuts them, so the rounded one still spans the whole `18` millimeter width of its key.
+The polygon's `points` form a chain: the first `shift` starts from `matrix_pinky_bottom`, and each later one from the corner before it.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  shapes:
+    - what: rectangle
+      where: matrix_pinky_home
+      size: [18, 14]
+      corner: 2
+    - what: rectangle
+      where: matrix_ring_home
+      size: 16
+      bevel: 3
+    - what: circle
+      where: matrix_index_home
+      radius: 7
+    - what: polygon
+      where: matrix_pinky_bottom
+      points:
+        - shift: [-7, -7]
+        - shift: [14, 0]
+        - shift: [-7, 14]
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![The eight keys of the layout drawn as gray squares with their points marked, and four black shapes on top: a rectangle with rounded corners on matrix_pinky_home labeled corner: 2, a rectangle with beveled corners on matrix_ring_home labeled bevel: 3, a circle on matrix_index_home labeled radius: 7, and a triangular polygon on matrix_pinky_bottom with its corners numbered 1, 2, and 3 in order](./assets/outlines_shapes.png)
 
 </div>
 </TabItem>
