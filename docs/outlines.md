@@ -592,7 +592,7 @@ Each part has the following common attributes:
 
 - **`what`** tells Ergogen which shape to place (`outline` by default, so a part with only a `name` reuses an existing outline).
   Valid values are the [shapes](#shapes) `rectangle`, `circle`, `polygon`, `outline`, `path`, `hull`, and `svg`, plus the names of the built-in library outlines and of any outlines from a bundle.
-  If we misspell it, Ergogen's error message lists every valid name.
+  If we misspell a `what` value, Ergogen's error message lists every valid name.
 
 - **`where`**: declares *where* we want to place those shapes &ndash; this is where we can use the previously discussed filters.
 
@@ -653,7 +653,7 @@ If `true`, the corresponding binding rectangles are added to each relevant side 
   - `1` or `pointy` means the corners will stay (thereby still having **one** joint); and
   - `2` or `beveled` means the corners will get beveled (thereby having **two** joints).
 
-- **`fillet`** rounds the outline's corners with the given radius, if it's above the default of `0`.
+- **`fillet`** rounds the outline's corners when the radius is greater than the default of `0`.
   It comes last, after `scale` and `expand`, and like them it works on the whole outline built so far.
   If the radius is larger than either of the corner's neighboring line segments, that corner is skipped.
 
