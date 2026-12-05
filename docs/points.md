@@ -488,7 +488,7 @@ These are the following:
   For a more in-depth explanation, check the [outlines section](./outlines.md).
   The value can be a number (uniform reach in every direction), an array of two numbers (horizontal/vertical reach), or an array of four numbers (top, right, bottom, and left reach, respectively &ndash; similarly to how CSS would assign things).
   The default is no bind (represented by `-1`, to differentiate from `0` length reaches).
-  After layout, autobind fills in every direction left unset (the `autobind` value toward a neighbor, `0` elsewhere), so the final metadata shows four numbers.
+  After layout, Ergogen uses autobind to fill in every direction left unset (the `autobind` value toward a neighbor, `0` elsewhere), so the final metadata shows four numbers.
 
 - **`autobind`**:
   Enables automatically assigned binding in relevant direction to combine traditional keywells.
