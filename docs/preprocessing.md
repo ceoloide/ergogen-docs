@@ -165,8 +165,9 @@ This consists of four steps, run in order, each working on the result of the one
     - another `$concat(...)` call;
     - or nothing at all, since an empty argument adds nothing.
 
-   To add a literal number, write `'2'`.
-   Ergogen treats an unquoted `2` as a field path.
+   Quotes are what tell text and paths apart.
+   `meta.name` adds the board's name (`tiny`), while `'meta.name'` adds the words `meta.name` themselves.
+   Numbers follow the same rule, so an unquoted `2` is a path too, and `'2'` adds the digit.
 
    The whole value has to be the call, so text after the closing parenthesis is an error.
    If a referenced field is itself a `$concat`, Ergogen resolves that one first.
