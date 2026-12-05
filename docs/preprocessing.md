@@ -169,15 +169,23 @@ This consists of four steps, run in order, each working on the result of the one
    `meta.name` adds the board's name (`tiny`), while `'meta.name'` adds the words `meta.name` themselves.
    Numbers follow the same rule, so an unquoted `2` is a path too, and `'2'` adds the digit.
 
-   The whole value has to be the call, so text after the closing parenthesis is an error.
-   If a referenced field is itself a `$concat`, Ergogen resolves that one first.
+   The whole value has to be the call.
+   `$concat(meta.name) v2` stops Ergogen with an error, so move the extra text inside the call: `$concat(meta.name, ' v2')`.
+   And if anything comes before `$concat(`, Ergogen doesn't treat the value as a call at all and keeps it as plain text.
 
-   Ergogen stops with an error when a `$concat` call has:
+   A reference can also point to another `$concat` field.
+   Ergogen works that one out first, so we can build a name for each half of a split board on top of a shared title:
 
-    - broken syntax, such as a missing parenthesis or an unterminated quote;
-    - a path that doesn't exist;
-    - a path that leads to an object or a list;
-    - or references that loop back on themselves.
+    ```yaml
+    meta:
+        name: tiny
+        title: $concat(meta.name, ' v2')
+        left: $concat(meta.title, ' left half')
+    ```
+
+   `meta.left` ends up as `tiny v2 left half`, and it would even if `left` came before `title`.
+
+   Ergogen stops with an error when a `$concat` call has a path that leads to an object or a list.
 
    :::tip
    Inside a YAML flow collection (`[...]` or `{...}`), the commas in a `$concat` call would split the value, so wrap the whole expression in quotes: `['$concat(meta.name, "_a")']`.
