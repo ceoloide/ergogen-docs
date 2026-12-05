@@ -890,8 +890,10 @@ Key-level [`orient`, `shift`, and `rotate`](#keys) all add up within a column, s
 Then `padding` carries us up along that new heading.
 A negative angle turns clockwise, so the column curves to the right as it climbs.
 That puts `left` at `[0, 0, -8°]`, `[2.64, 18.82, -16°]`, and `[7.88, 37.08, -24°]`.
+
 Each column starts over from the upright column anchor, so `right` repeats the same arc 30.4mm to the right.
 We widen its `spread` to `1.6u`, since the two top keys would collide at the default `u`.
+
 `splay` turns a whole column at once instead, so all its keys share one angle and the column stays straight.
 
 <Tabs>
