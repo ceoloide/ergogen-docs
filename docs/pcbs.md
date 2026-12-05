@@ -173,16 +173,7 @@ On the mirrored half, `colrow` gets a `mirror_` prefix, so those pairs get nets 
 `{{col.name}}` and `{{row}}` stay the same, so both halves end up on the same `pinky` and `home` nets.
 The footprints themselves aren't flipped, which is why the pins sit in the same spot on both halves.
 
-That's plenty for a first look, but a real board needs two changes.
-With shared column nets, the left and right pinky home keys both connect `pinky` to `home`, so the controller can't tell them apart.
-Each half needs its own column nets instead, like `left_pinky` and `right_pinky`.
-One way is two switch entries: `where: /^matrix_/` matches only the left keys, and the same filter with `asym: clone` picks their mirror images, so each entry can name its own columns.
-The matrix also has to reach the controller.
-`promicro` takes one net parameter per pin, and each defaults to a net named after the pin (`P21`, `P20`, and so on), so right now nothing connects the two.
-Setting `P21: left_pinky` in its `params` puts that pin on the left pinky column, and so on for the other columns and the rows.
-
-In the Visualization tab, the enlarged key shows `pinky_home` joining the switch and the diode, while `pinky` and `home` head off to the rest of the matrix.
-Those dashed lines are connections, not traces, since nothing is routed yet.
+Here's the full config, with the placed footprints in the Visualization tab:
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -248,8 +239,25 @@ pcbs:
 ![Un-routed PCB for a mirrored board: an edge cut around both halves, a switch with a diode below its pins at every key, a ProMicro between the halves, and one enlarged pinky home key with its pinky_home, pinky, and home nets](./assets/pcbs_simple.png)
 
 </div>
+
+The gray dashed guides point to the enlarged pinky home key.
+Inside the inset, the dashed lines show what will connect when we route the board.
+`pinky_home` joins the switch and diode, while `pinky` and `home` continue to the rest of the matrix.
+
 </TabItem>
 </Tabs>
+
+To make the board work, we first give each half its own column nets, like `left_pinky` and `right_pinky`.
+With shared column nets, both pinky home keys connect `pinky` to `home`, so the controller can't tell them apart.
+We can use two switch entries and give each one its own column nets.
+Set `where: /^matrix_/` on the first entry to pick the left keys.
+Use the same filter with `asym: clone` on the second entry to pick their mirror images.
+
+Then we connect the matrix to the controller.
+`promicro` takes one net parameter per pin.
+Each defaults to the pin's name (`P21`, `P20`, and so on), so the matrix and controller are separate in this config.
+Set `P21: left_pinky` in the controller's `params` to put that pin on the left pinky column.
+Assign the other column and row nets the same way.
 
 </details>
 
