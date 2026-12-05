@@ -171,7 +171,8 @@ This consists of four steps, run in order, each working on the result of the one
 
    The whole value has to be the call.
    `$concat(meta.name) v2` stops Ergogen with an error, so move the extra text inside the call: `$concat(meta.name, ' v2')`.
-   And if anything comes before `$concat(`, Ergogen doesn't treat the value as a call at all and keeps it as plain text.
+   And if anything comes before `$concat(`, Ergogen doesn't treat the value as a call at all.
+   So `v2 $concat(meta.name)` stays exactly that, as plain text.
 
    A reference can also point to another `$concat` field.
    Ergogen works that one out first, so we can build a name for each half of a split board on top of a shared title:
