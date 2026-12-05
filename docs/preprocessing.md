@@ -112,9 +112,9 @@ This consists of four steps, run in order, each working on the result of the one
    Here's when Ergogen drops a declaration or stops with an error:
 
     - `$params` without `$args` marks an unused template, and Ergogen drops the whole declaration.
-    - `$args` without `$params` stops Ergogen with `Trying to parameterize through "<declaration>.$args", but the corresponding "$params" field is missing!`.
-    - If `$params` and `$args` have different lengths, Ergogen stops with `The number of "$params" and "$args" don't match for "<declaration>"!`.
-    - If a replacement leaves invalid JSON (say, because an argument contains a `"`), Ergogen stops with `Replacements didn't lead to a valid JSON object at "<declaration>"!`.
+    - `$args` without `$params` stops Ergogen with an error.
+    - If `$params` and `$args` have different lengths, Ergogen stops with an error.
+    - If a replacement leaves invalid JSON (say, because an argument contains a `"`), Ergogen stops with an error.
 
    Skipping also happens during this step: you can use `$skip` anywhere to, well, skip (or "comment out") an entire declaration.
    This comes in handy when a parent supplies some of the arguments and its child supplies the rest:
