@@ -196,7 +196,7 @@ This consists of four steps, run in order, each working on the result of the one
 
 The result of the preprocessor is *almost* just a plain JSON object.
 The only semantic difference is how numbers are handled. For example, the value `3 * 2` would lead to a string type in JSON, but since it's a mathematical formula, it can also be interpreted as a number.
-Ergogen tries this interpretation for every string value, and if it succeeds, it calculates the results and converts them to JSON numbers.
-This syntax also works with variables, which we can use to define units (see below).
+The formula stays a string through preprocessing.
+When a field expects a number, Ergogen evaluates the formula using the [units](./units.md) defined so far as variables.
 
 Otherwise, we can begin with the actual keyboard-related layout...
