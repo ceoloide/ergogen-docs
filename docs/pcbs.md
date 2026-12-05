@@ -103,6 +103,7 @@ Write `6` rather than `"6"` or `2 * 3`, and `false` rather than `"0"`.
 
 A footprint's `params` can also hold a `mirror` object.
 Its values override the normal ones whenever the footprint lands on a [mirrored point](./points.md#mirroring), just like the key-level `mirror` attribute does for points.
+
 Say we're putting a Pro Micro on each half of a split board, face up on the left and face down on the right.
 Mirroring places the same footprint on the right but doesn't flip it, so we flip it with its `orientation` parameter.
 
