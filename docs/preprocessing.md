@@ -32,6 +32,9 @@ This consists of four steps, run in order, each working on the result of the one
     ```
 
    This declaration will lead to `child` containing all three letter keys: `{a: 1, b: 2, c: 3}`.
+   `top.parent` stays in the config, too.
+   If you only use a parent as a template, give it `$skip: true`.
+   Its children inherit `$skip` like any other key, so set `$skip: false` on the ones you want to keep.
 
    Suppose a child sets a shorter list than its parent:
 
@@ -45,6 +48,44 @@ This consists of four steps, run in order, each working on the result of the one
 
    `child.list` ends up as `[x, b, c]`.
    Ergogen never appends items when merging arrays.
+
+   `$extends` can take a list of targets, so we can layer thumb-key settings over a set of key defaults.
+   Ergogen applies the targets from left to right, with later targets overriding earlier ones.
+   It applies the child's own values last:
+
+    ```yaml
+    key_defaults: {padding: 19, spread: 19}
+    thumb_defaults: {spread: 18, stagger: 3}
+    inner_thumb:
+        $extends: [key_defaults, thumb_defaults]
+        stagger: 5
+    ```
+
+   `inner_thumb` ends up with `{padding: 19, spread: 18, stagger: 5}`.
+
+   You can use `$extends` at any depth, even inside a parent declaration.
+   Ergogen resolves the parent's nested `$extends` first, so `derived` inherits the finished `shape`:
+
+    ```yaml
+    shared:
+        shape:
+            corner: 1
+            pad: 2
+    base:
+        margin: 4
+        shape:
+            $extends: shared.shape
+            pad: 3
+    derived:
+        $extends: base
+        margin: 5
+    ```
+
+   This gives `derived` the value `{margin: 5, shape: {corner: 1, pad: 3}}`.
+
+   Use an index in the target path to inherit from a list item.
+   For example, `$extends: some.list.0` picks the first item in `some.list`.
+   If a declaration contains only `$extends`, Ergogen copies the target as-is, even if it's a plain value or a list.
 
 
 3. **Parameterization**: allows regex replacements within declarations. Take the following declaration as a starting point:
