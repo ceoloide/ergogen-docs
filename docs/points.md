@@ -297,13 +297,13 @@ Read more on [mirroring](#mirroring) later.
 
 So, if we do an ordinary right shift and some counter-clockwise (positive) rotation on a "normal" point, we get the normal result.
 Remember, though, that since `left` is facing towards the middle, a "rightward" shift from its perspective is going to be moving "visually down" (see panel 1 in the Visualization tab).
-This first point ends at `[-1, -1, -45°]`.
+This first point ends at `[-1, -1]` and faces `-45°`.
 
 Now the interesting part: when we do the same "rightward" shift + positive rotation on a mirrored point, what actually happens is a seemingly leftward shift and a negative rotation, to keep the mirror image in sync with its source (see 2).
-So the mirrored point ends at `[1, -1, 45°]`.
+So the mirrored point ends at `[1, -1]` and faces `45°`.
 
 If we don't want this, we can specify the same with an additional `resist: true` and now the mirrored point will also do a rightward shift (from its perspective!) and counter-clockwise rotation (see 3).
-This time, it ends at `[1, 1, 135°]`.
+This time, it ends at `[1, 1]` and faces `135°`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
