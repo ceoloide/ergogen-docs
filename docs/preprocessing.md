@@ -103,13 +103,13 @@ This consists of four steps, run in order, each working on the result of the one
    Both strings still work as numbers wherever Ergogen expects one.
    Since inheritance has already run by then, `$params` and `$args` can also come from a parent declaration.
 
-   Under the hood, Ergogen turns the whole declaration into JSON text and treats each `$params` entry as a regular expression, replacing every match.
+   Ergogen turns the whole declaration into JSON text, then uses each `$params` entry as a regular expression and replaces every match.
    Parameters also match inside keys and longer words.
    With `size` as the parameter and `10` as the argument, `size_key` becomes `10_key`.
    Characters like `.`, `*`, or `$` keep their regex meaning, too, so a parameter named `$width` never matches anything.
    Use a distinctive name like `__width__` to avoid replacing text you meant to keep.
 
-   A few cases don't go the usual way:
+   Here's when Ergogen drops a declaration or stops with an error:
 
     - `$params` without `$args` marks an unused template, and Ergogen drops the whole declaration.
     - `$args` without `$params` stops Ergogen with `Trying to parameterize through "<declaration>.$args", but the corresponding "$params" field is missing!`.
