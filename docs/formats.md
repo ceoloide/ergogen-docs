@@ -34,10 +34,9 @@ output/
 All 2D output is in millimeters.
 
 Two flags add more files.
-`--svg` writes an SVG next to each outline's DXF, which is handy for a quick look in the browser.
+Use `--svg` for a quick look at your outlines in a browser.
 (The flag arrived in v4.2.0; before that, SVGs only came with debug mode.)
 Debug mode (`-d` or `--debug`) lets you check where your keys landed and what changed during preprocessing.
-It also keeps the "private" outlines, cases, and PCBs whose names start with `_`, which a normal run leaves out.
 Here's which files each mode writes:
 
 | File | Default | `--svg` | `--debug` |
@@ -50,7 +49,7 @@ Here's which files each mode writes:
 | `source/raw.txt`, `source/canonical.yaml` (config before and after preprocessing) | no | no | yes |
 | `points/units.yaml`, `points/points.yaml` | no | no | yes |
 | `points/demo.dxf`, `demo.svg`, `demo.yaml` (points drawing) | no | no | yes |
-| items whose name starts with `_` | no | no | yes |
+| "Private" outlines, cases, and PCBs (names starting with `_`) | no | no | yes |
 
 :::note
 If a normal run would write no files, Ergogen prints `Output would be empty, rerunning in debug mode...` and tries again in debug mode.
