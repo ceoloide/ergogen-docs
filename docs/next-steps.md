@@ -10,8 +10,9 @@ sidebar_position: 11
 If you want to look at further examples, take a peek at the [`#ergogen`](https://github.com/topics/ergogen) topic on GitHub.
 There are also super cool 3rd party tutorials and content on Ergogen, if you're interested in reading/watching further:
 
-- [Let's Design A Keyboard With Ergogen v4](https://flatfootfox.com/ergogen-introduction/) - tutorial series by FlatFootFox
-- [The REAL Ergonomic Keyboard Endgame!](https://www.youtube.com/watch?v=UKfeJrRIcxw) - a video touching on an older Ergogen version by Ben Vallack
+- [Let's Design A Keyboard With Ergogen v4](https://flatfootfox.com/ergogen-introduction/), a tutorial series by FlatFootFox.
+  It targets v4.1 and earlier, so it doesn't cover the `path`, `hull`, and `svg` outline shapes or `$concat`.
+- [The REAL Ergonomic Keyboard Endgame!](https://www.youtube.com/watch?v=UKfeJrRIcxw), a video by Ben Vallack touching on an older Ergogen version.
 
 Alternatively, if you'd like to talk to a "certified Ergogen representative", come join us [on Discord](http://discord.ergogen.xyz)!
 It's also a great place to get in touch if you are already somewhat familiar with this whole shebang, and would like to contribute examples, tests, features, whatever.
