@@ -37,8 +37,8 @@
   <g id="p2-point-matrix_inner_top" transform="rotate(20.00 200.99 465.51)"><circle cx="200.99" cy="465.51" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="197.95" y="443.34" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
   <circle id="p2-origin" cx="91.41" cy="516.61" r="34.00" style="fill:none;stroke:#52b413;stroke-width:4.36" />
   <text id="p2-label-origin" x="82.41" y="640.46" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:middle">[0, 0]</text>
-  <path id="p2-arrow-origin" d="M 78.41,614.10 C 68.41,592.10 62.40,575.70 76.40,553.70" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
-  <path id="p2-arrow-origin-head" d="M 64.00,557.61 L 76.40,553.70 L 78.10,566.59" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="p2-arrow-origin" d="M 76.41,614.10 C 48.00,600.00 43.16,550.39 61.18,537.77" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="p2-arrow-origin-head" d="M 51.20,538.30 L 61.18,537.77 L 57.28,546.98" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
   <rect id="p3-key-matrix_outer_bottom" x="50.91" y="805.34" width="81.00" height="81.00" transform="rotate(20.00 91.41 845.84)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
   <rect id="p3-key-matrix_outer_top" x="80.15" y="724.99" width="81.00" height="81.00" transform="rotate(20.00 120.65 765.49)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
   <rect id="p3-key-matrix_inner_bottom" x="131.25" y="834.58" width="81.00" height="81.00" transform="rotate(20.00 171.75 875.08)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
