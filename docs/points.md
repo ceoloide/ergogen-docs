@@ -885,8 +885,9 @@ arst neio
 <details><summary>Column arcs</summary>
 <p>
 
-Since key-level [`orient`/`shift`/`rotate`](#keys) add up within a column, a small `orient` on every key bends the whole column into an arc.
-Every key turns 8° further than the one below it, and `padding` then carries us up along that new heading.
+To bend a column into an arc, we give every key `orient: -8`.
+Key-level [`orient`](#keys) adds up within a column, so every key turns 8° further than the one below it.
+Then `padding` carries us up along that new heading.
 A negative angle turns clockwise, so the column curves to the right as it climbs.
 That puts `left` at `[0, 0, -8°]`, `[2.64, 18.82, -16°]`, and `[7.88, 37.08, -24°]`.
 Each column starts over from the upright column anchor, so `right` repeats the same arc 30.4mm to the right.
@@ -913,7 +914,7 @@ points.zones.arc:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Column arcs example, with two columns of three keys that each turn another 8° clockwise, so both columns curve to the right along a dashed arc](./assets/points_arcs.png)
+![Column arcs example, with two columns of three keys, each column following a dashed arc that curves to the right, and a red −8° arrow at each key for its added clockwise turn](./assets/points_arcs.png)
 
 </div>
 </TabItem>
