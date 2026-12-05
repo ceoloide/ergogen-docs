@@ -63,14 +63,14 @@ Basically, if we want bound shapes, we only need to say so (by setting `bound: t
 Within a column, a key binds up unless it's the top key and down unless it's the bottom key.
 So neighbors in a column grow towards each other, and the column's two ends stay put.
 For sideways binding, Ergogen looks at the columns declared right before and after this one.
-A key binds towards a neighboring column if its y position falls within that column's range, from its lowest key to its highest.
+A key binds towards a neighboring column if its `y` position falls within that column's range, from its lowest key to its highest.
 This stops a key that hangs below a staggered neighbor from growing into the empty space beside it.
 Ergogen only compares columns within one zone, and a mirrored zone counts as a zone of its own.
 So a thumb cluster in its own zone won't autobind to the matrix, and the two halves of a mirrored board won't autobind to each other.
 
 And if autobinding fails for a more complex shape, we can always fall back to explicit `bind` declarations.
-Autobind only fills the directions that `bind` leaves at `-1`, which is where every direction starts if a key has no `bind`.
-A key with its own `bind` keeps the values we declared, apart from any direction we set to `-1`.
+If a key has no `bind`, all four directions start at `-1`.
+Autobind fills only the directions set to `-1`.
 To turn autobinding off for a key altogether, set its `autobind` to `0`.
 
 ### Examples
