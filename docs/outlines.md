@@ -507,6 +507,28 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     Both options are available for flexibility, feel free to use either (or both in conjunction, if appropriate).
     :::
 
+- **`hull`** wraps one outline around a group of keys, such as a whole half with its thumb cluster, without listing every corner the way a `polygon` would.
+  The [upstream examples](https://github.com/ergogen/ergogen/blob/v4.3.0/test/outlines/hull.yaml) have more hulls to try, including mirrored points and extra-wide keys.
+
+  - **`points`** is the mandatory list of anchors to wrap, usually just point names.
+    They chain like `polygon` points, so an item without a `ref` starts from the previous one.
+
+  - **`concavity`** sets how far the hull digs into the gaps between keys (`50` by default).
+    Ergogen starts from the convex hull, the shape a rubber band would take, and tries to dig inward along every edge that's `concavity` millimeters or longer.
+    Lower values follow the gaps more closely, but if `concavity` is at or below the key size (`18` millimeters by default), the hull can cut into the keys themselves.
+
+  - **`extend`** defaults to `true`, so the hull wraps each key at its full [`width` and `height`](./points.md#keys).
+    Sides longer than 18 millimeters get extra points along them, so the hull can't fold into a wide or tall key.
+    Set `extend: false` to run the hull through the key centers instead.
+
+  - **`symmetric`** makes the hull depend only on where the points are, not on the order we list them in (`true` by default).
+    So mirrored points give a mirrored hull.
+
+    :::caution
+    Configs that used `hull` before v4.3.0 can come out slightly different now.
+    Set `symmetric: false` to get the old shape back.
+    :::
+
 
 
 
@@ -571,6 +593,85 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 <div style={{textAlign: 'center'}}>
 
 <!-- ![name](./assets/file.png) -->
+
+</div>
+</TabItem>
+</Tabs>
+
+</p>
+</details>
+
+<details><summary>Hull</summary>
+<p>
+
+A hull gives us one outline around a whole half, a quick starting point for a plate or case.
+We list the seven keys around the edge of our layout and leave out `matrix_ring_bottom`, since it ends up inside all three hulls anyway.
+`wrap` keeps the defaults and `centers` sets `extend: false` to run through the key centers.
+`tight` lowers `concavity` to `30`, so it dips in between the `pinky` column and the thumb keys, and again beside the `index` column.
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  wrap:
+    - what: hull
+      points:
+        - matrix_pinky_bottom
+        - matrix_pinky_home
+        - matrix_ring_home
+        - matrix_index_home
+        - matrix_index_bottom
+        - thumbs_tucky
+        - thumbs_reachy
+  centers:
+    - what: hull
+      extend: false
+      points:
+        - matrix_pinky_bottom
+        - matrix_pinky_home
+        - matrix_ring_home
+        - matrix_index_home
+        - matrix_index_bottom
+        - thumbs_tucky
+        - thumbs_reachy
+  tight:
+    - what: hull
+      concavity: 30
+      points:
+        - matrix_pinky_bottom
+        - matrix_pinky_home
+        - matrix_ring_home
+        - matrix_index_home
+        - matrix_index_bottom
+        - thumbs_tucky
+        - thumbs_reachy
+```
+
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+<div style={{textAlign: 'center'}}>
+
+![Three panels over the same eight keys drawn as gray squares, with red dots on the seven listed keys: wrap draws a black hull around the key squares, centers draws a smaller black hull through the red dots, and tight follows the wrap hull but dips in between the pinky column and the thumb keys and beside the index column](./assets/outlines_hull.png)
 
 </div>
 </TabItem>
