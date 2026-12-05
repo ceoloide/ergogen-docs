@@ -42,7 +42,8 @@ This consists of four steps, run in order, each working on the result of the one
         list: [x]
     ```
 
-   `child.list` ends up as `[x, b, c]`: `x` takes the first slot, `b` and `c` keep theirs, and nothing gets appended.
+   `child.list` ends up as `[x, b, c]`.
+   Ergogen never appends items when merging arrays.
 
 
 3. **Parameterization**: allows regex replacements within declarations. Take the following declaration as a starting point:
