@@ -1001,7 +1001,9 @@ Another `splay: -28` turns the column a further 28° clockwise.
 
 Choc keycaps are smaller than MX ones, so Choc boards often space their keys 18 mm from column to column and 17 mm from row to row, exactly what the predefined `cx` and `cy` units hold.
 Instead of setting `spread`, `padding`, `width`, and `height` on every key, we override their `$default_*` [internal variables](./units.md) once, and every key in every zone inherits the tighter spacing.
-So `matrix_ring_home` lands at `[18, 17, 0°]` instead of `[19, 19, 0°]`, and the demo keycaps shrink to 17 by 16 mm (the Visualization tab draws the default 19 mm MX grid faintly behind them).
+On the default 19 mm MX grid, `matrix_ring_home` would sit at `[19, 19, 0°]`.
+With Choc spacing, it lands at `[18, 17, 0°]`, and the demo keycaps shrink to 17 by 16 mm.
+The Visualization tab shows the MX grid faintly behind the keycaps.
 Setting `spread: cx`, `padding: cy`, `width: cx - 1`, and `height: cy - 1` under the global `points.key` gives the same points, so use whichever is more convenient.
 
 <Tabs>
