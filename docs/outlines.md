@@ -1009,7 +1009,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Three panels: the first draws the black L in its own SVG coordinates with gray x and y axes (y pointing down), ticks at 4 and 6, and a green dot labeled origin 4, -6; the second shows the black L on the left gray point and a flipped blue copy on the right gray point, across a dashed gray mirror axis; the third shows the same pair with the blue copy unflipped](./assets/outlines_svg.png)
+![Three panels: the black L on gray SVG axes with y pointing down and a green dot at (4, 6), which the config writes as origin: [4, -6]; the L on a point and a flipped blue copy on its mirror across a dashed gray axis; and the same pair with the blue copy unflipped by resist: true](./assets/outlines_svg.png)
 
 </div>
 </TabItem>
