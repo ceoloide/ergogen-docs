@@ -391,7 +391,9 @@ Now let's see how those `<part>`s are made.
 
 Each part has the following common attributes:
 
-- **`what`**: declares *what* shape we want to place &ndash; see [Shapes](#shapes).
+- **`what`** tells Ergogen which shape to place (`outline` by default, so a part with only a `name` reuses an existing outline).
+  Valid values are the [shapes](#shapes) `rectangle`, `circle`, `polygon`, `outline`, `path`, `hull`, and `svg`, plus the names of the built-in library outlines and of any outlines from a bundle.
+  If we misspell a `what` value, Ergogen's error message lists every valid name.
 
 - **`where`**: declares *where* we want to place those shapes &ndash; this is where we can use the previously discussed filters.
 
@@ -408,15 +410,19 @@ Options include:
     :::
 
 - **`bound`**: boolean value, representing whether we want to activate binding on the shapes or not.
-If `false`, the shapes are placed as-is.
+If `false` (the default), the shapes are placed as-is.
 If `true`, the corresponding binding rectangles are added to each relevant side of each shape and the results union'ed.
 
 - **`asym`**: the field is a companion to the `where` filter and represents how filtering should treat mirrored points.
   The same values are available that we've discussed in the [Mirroring](./points.md#mirroring) section &ndash; the canonical choices are `source`/`clone`/`both`.
 
-  - The default `source` only returns the points matched by the filter.
+  - The default `source` returns the points the filter matches, as they are.
+    Mirrored points can match as well, so a broad filter such as `true`, a tag, or a regex that also fits `mirror_` names picks up both halves.
+    Its `left` alias is just another name for `source`, not "left half only".
 
-  - `clone` returns only the mirrored versions of the points that would be matched by the filter.
+  - `clone` returns the mirror images of the points the filter matches.
+    If a filter matches both halves of a mirrored pair, only the source half gets cloned.
+    So `where: true` with `asym: clone` gives just the mirrored half (before v4.3.0, it gave every point).
 
   - `both` returns both the regular matches and their mirror images.
 
@@ -426,16 +432,20 @@ If `true`, the corresponding binding rectangles are added to each relevant side 
     :::
 
 - **`adjust`**: a relative anchor by which to adjust the position of each shape &ndash; similarly to the key-level `adjust` attribute.
+  Ergogen evaluates it once per matched point, starting from that point, so a shift follows each point's rotation.
+  We can also use the shape's own units (`sx` and `sy` for a rectangle, `r` for a circle).
 
   :::tip
   This field makes it possible to place shapes not only **at** certain filtered points, but also **below** or **next to** those points.
   :::
 
-- **`scale`**: an optional multiplier by which to scale the resulting shape.
-  The default is `1` for no scaling.
+- **`scale`** multiplies the size of the whole outline built so far, earlier parts included (`1` by default, for no scaling).
+  Ergogen scales about `[0, 0]`, so shapes away from it move as well.
+  At `scale: 2`, a shape centered 30 millimeters to the right of `[0, 0]` doubles in size, and its center moves to 60 millimeters to the right of `[0, 0]`.
 
-- **`expand`**: a number in mm's by which to expand (or shrink, if the number is negative) the current outline.
-  Differs from `scale`ing because it draws and external (or internal) "outline" for the starting shape, thereby usually changing the shape itself, too, not just its size.
+- **`expand`** grows the outline by the given distance in millimeters, after any `scale`.
+  A negative value shrinks it.
+  Unlike `scale`, it draws a new boundary outside (or inside) the starting shape, so it usually changes the shape as well as its size.
   For more info, see the relevant [Maker.JS docs](https://maker.js.org/docs/advanced-drawing/#Expanding%20paths).
 
 - **`joints`**: a companion to `expand`, specifying which type of treatment to apply to the joints during expansion/shrinking.
@@ -444,11 +454,17 @@ If `true`, the corresponding binding rectangles are added to each relevant side 
   - `1` or `pointy` means the corners will stay (thereby still having **one** joint); and
   - `2` or `beveled` means the corners will get beveled (thereby having **two** joints).
 
-- **`fillet`**: this number (if greater than the default zero) triggers a filleting operation on the (almost-)completed part and rounds its corners with the given radius.
+- **`fillet`** rounds the outline's corners when the radius is greater than the default of `0`.
+  Ergogen applies it last, after `scale` and `expand`.
   If the radius is larger than either of the corner's neighboring line segments, that corner is skipped.
 
   :::tip
   Once a corner is filleted, it won't be filleted again, so it's safe to apply a `fillet` with increasingly smaller radii to catch every sharp corner if desired.
+  :::
+
+  :::tip
+  To round (or scale, or expand) just one part, build it in its own outline first, then add that outline as a part.
+  Making that outline ["private"](#syntactic-sugar) keeps it out of the exports.
   :::
 
 
