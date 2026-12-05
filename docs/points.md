@@ -529,7 +529,30 @@ These are the following:
   For actual outlines to be cut (or used as a basis for cases), see the [outlines section](./outlines.md).
   :::
 
-Other than these, any extra field can be specified, containing any value.
+Other than these, any extra field can be specified, containing any value, as long as its name isn't one of seven reserved ones.
+The structural names `key`, `zones`, `columns`, and `rows` only make sense higher up in the points hierarchy, while `zone`, `col`, and `row` hold metadata that Ergogen fills in for every point.
+Using any of them as an attribute name in one of the five places that take key-level attributes (levels 2 to 6 in the [inheritance](#inheritance) list) stops Ergogen with an error.
+
+The easiest one to trip over is `key` inside a row, since rows don't take a `.key` suffix (see the caution under [inheritance](#inheritance)).
+For example, the following zone puts `width` one level too deep:
+
+```yaml
+points.zones.matrix:
+  columns.pinky:
+  rows.home.key.width: 2u
+```
+
+Ergogen stops with `Error: Reserved key "key" within field "points.zones.matrix.rows.home": this block is already a key-level config; move its fields up one level!`.
+Moving `width` up one level, just like the message says, gives a `2u` wide home key:
+
+```yaml
+points.zones.matrix:
+  columns.pinky:
+  rows.home.width: 2u
+```
+
+Inside a key-level `mirror` override, Ergogen only checks for the four structural names, so `mirror.row` can still give mirrored keys a different `row`.
+And Ergogen only looks at the top level of each block, so custom fields holding nested data, such as `custom.key`, are fine.
 These can become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
 
 Basic **templating** is supported to make reusing existing key-level attributes easier.
