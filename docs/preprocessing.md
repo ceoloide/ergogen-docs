@@ -87,9 +87,6 @@ This consists of four steps, run in order, each working on the result of the one
    For example, `$extends: some.list.0` picks the first item in `some.list`.
    If a declaration contains only `$extends`, Ergogen copies the target as-is, even if it's a plain value or a list.
 
-   A typo in a target path stops Ergogen with `"<path>" (reached from "<declaration>.$extends") does not name a valid inheritance target!`.
-   And if `$extends` chains loop back on themselves (say, `a` extends `b` and `b` extends `a`), the error is `"<path>" leads to a circular dependency!`.
-
 
 3. **Parameterization**: allows regex replacements within declarations. Take the following declaration as a starting point:
 
