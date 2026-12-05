@@ -36,7 +36,7 @@ Ergogen accepts extra top-level keys and leaves them alone.
 ### [`meta`](./metadata.md)
 Provides a place to declare metadata about the board, the author, the required Ergogen version, etc.
 
-### [`units` and `variables`](./units.md)
+### [`units`](./units.md)
 Allows users to set additional units (read, variables) which can be used in the rest of the config.
 Ergogen adds the definitions from `variables` after those from `units`.
 If both keys define the same name, the value from `variables` wins.
