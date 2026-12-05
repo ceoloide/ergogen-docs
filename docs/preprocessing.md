@@ -67,7 +67,7 @@ This consists of four steps, run in order, each working on the result of the one
 
 4. **Concatenation**: use `$concat(...)` to join quoted text and values from other fields into one string.
    Refer to those fields by their full paths in "dot notation".
-   Ergogen reads them after inheritance and parameterization, since this step runs last.
+   Ergogen uses the field values as they stand after inheritance and parameterization.
 
 The result of the preprocessor is *almost* just a plain JSON object.
 The only semantic difference is how numbers are handled. For example, the value `3 * 2` would lead to a string type in JSON, but since it's a mathematical formula, it can also be interpreted as a number.
