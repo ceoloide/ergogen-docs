@@ -49,9 +49,9 @@ units:
 
 ## Functions
 
-Some parts of a keyboard are easier to describe by their lengths than by their angles.
+Formulas can also solve triangles for us, which helps when a part of the keyboard is easier to describe by its lengths than by its angles.
 Take a thumb fan on a fixed radius: we know how far apart the keys should sit and how far away the pivot is, but the `splay` between neighboring keys takes a bit of trigonometry.
-So Ergogen adds two triangle solvers to its math, and they work in any formula, whether that's a unit, an anchor, or an outline field.
+Ergogen has two triangle solvers for this, and they work in any formula, whether that's a unit, an anchor, or an outline field.
 Angles are in degrees, both going in and coming out.
 
 - **`triangle_sss(opposite_side, side, other_side)`** takes the three sides of a triangle and returns the angle opposite the first one.
@@ -96,9 +96,9 @@ Anything else stops Ergogen with one of these errors:
 - `Function "triangle_sss" expects 3 arguments, got 2!` if the count is off, as in `triangle_sss(3, 4)`,
 - `Argument "opposite_side" of "triangle_sss" must be a positive finite number!` for a zero, negative, or infinite argument, as in `triangle_sss(0, 4, 5)` (the message names the argument at fault),
 - `Sides in "triangle_sss" must form a numerically resolvable non-degenerate triangle!` if one side is at least as long as the other two together, as in `triangle_sss(1, 2, 3)`, or
-- `Angles in "triangle_asa" must form a numerically resolvable triangle with a sum below 180 degrees!` if the two angles add up to 180 or more, as in `triangle_asa(90, 10, 90)`.
+- `Angles in "triangle_asa" must form a numerically resolvable triangle with a sum below 180 degrees!` if the two angles add up to `180°` or more, as in `triangle_asa(90, 10, 90)`.
 
 :::caution
 Inside a YAML flow array (`[...]`), commas separate the items, so quote any formula that has commas of its own: `shift: ["triangle_asa(75, 30, 75)", 0]`.
-Without the quotes, YAML splits the call into four items, and Ergogen complains that `shift` should be an array of length 2.
+Without the quotes, YAML splits the call into four items, and Ergogen complains that `shift` should be an array of length `2`.
 :::
