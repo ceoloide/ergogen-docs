@@ -205,9 +205,9 @@ When a field expects a number, Ergogen evaluates the formula using the [units](.
 To see what the preprocessor actually did, run Ergogen in debug mode (`ergogen config.yaml -d`).
 Next to the usual outputs, it writes two files into the `source` folder.
 `raw.txt` holds the input exactly as given, and `canonical.yaml` holds the config after all the preprocessing steps.
-We can try it on a small two-key board.
-Through `$extends`, the switches and diodes land on the same keys and share the `{{colrow}}` net, which joins each switch to its diode.
-`$concat` builds `meta.version`, which Ergogen writes into the KiCAD title block as the board's revision:
+We can reuse the same two-key layout for wired and wireless versions of a split keyboard half.
+`tiny_wireless` keeps the switches from `tiny` with `$extends`, drops the TRRS jack with `$unset`, and adds a battery connector.
+`$concat` builds `meta.version`, which Ergogen writes into the KiCAD title block of both boards as the revision:
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -221,19 +221,28 @@ points.zones.matrix:
     columns.pinky:
     columns.ring:
     rows.home:
-templates.per_key:
-    where: true
-    params.from: "{{colrow}}"
-pcbs.tiny.footprints:
-    switch:
-        $extends: templates.per_key
-        what: mx
-        params.to: "{{col.name}}"
-    diode:
-        $extends: templates.per_key
-        what: diode
-        adjust.shift: [0, -5]
-        params.to: "{{row}}"
+pcbs:
+    tiny:
+        footprints:
+            switch:
+                what: mx
+                where: true
+                params.from: "{{colrow}}"
+                params.to: GND
+            trrs:
+                what: trrs
+                where: matrix_ring_home
+                adjust.shift: [25, 0]
+                params: {A: GND, B: DATA, C: VCC, D: VCC}
+    tiny_wireless:
+        $extends: pcbs.tiny
+        footprints:
+            trrs: $unset
+            battery:
+                what: jstph
+                where: matrix_ring_home
+                adjust.shift: [25, 0]
+                params: {pos: BAT, neg: GND}
 ```
 
 </TabItem>
@@ -252,41 +261,51 @@ points:
                 ring: null
             rows:
                 home: null
-templates:
-    per_key:
-        where: true
-        params:
-            from: '{{colrow}}'
 pcbs:
     tiny:
         footprints:
             switch:
-                where: true
-                params:
-                    from: '{{colrow}}'
-                    to: '{{col.name}}'
                 what: mx
-            diode:
                 where: true
                 params:
                     from: '{{colrow}}'
-                    to: '{{row}}'
-                what: diode
+                    to: GND
+            trrs:
+                what: trrs
+                where: matrix_ring_home
                 adjust:
                     shift:
+                        - 25
                         - 0
-                        - -5
+                params:
+                    A: GND
+                    B: DATA
+                    C: VCC
+                    D: VCC
+    tiny_wireless:
+        footprints:
+            switch:
+                what: mx
+                where: true
+                params:
+                    from: '{{colrow}}'
+                    to: GND
+            battery:
+                what: jstph
+                where: matrix_ring_home
+                adjust:
+                    shift:
+                        - 25
+                        - 0
+                params:
+                    pos: BAT
+                    neg: GND
 ```
 
 </TabItem>
 </Tabs>
 
-In `canonical.yaml`, the dotted keys are nested, and `switch` and `diode` each have their own `where` and `params.from`.
-`meta.version` reads `tiny rev 2`.
-
-We keep the shared settings under a top-level `templates` key.
-Ergogen ignores top-level keys it doesn't know, so `templates` stays in `canonical.yaml` without adding anything to the board.
-Under `footprints`, the template would need `$skip: true` from step 2, but `switch` and `diode` would inherit the key.
-Ergogen rejects a footprint with any `$skip` key, even `$skip: false`.
+In `canonical.yaml`, `points.zones.matrix` expands into nested keys.
+Under `pcbs.tiny_wireless.footprints`, the only entries are `switch` and `battery`.
 
 Otherwise, we can begin with the actual keyboard-related layout...
