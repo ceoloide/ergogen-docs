@@ -101,7 +101,9 @@ In a full, object anchor declaration, the following fields can be used:
   - a ***number***, in which case that number is simply added to the current rotation of the in-progress point calculation; or
   - a ***sub-anchor***, in which case the point "turns towards" the point we reference (meaning its rotations will be exactly set to hit that point if a line was projected from it).
 
-  <br/>
+  A sub-anchor without its own `ref` starts from the same point as the anchor it belongs to.
+  In a multi-anchor, that's the result of the previous step, not `[0, 0]`.
+  To turn towards a fixed spot, use an existing point's name or give the sub-anchor its own `ref`.
 
   :::note
   Orienting only affects the `r` value of the point we're calculating.
@@ -190,6 +192,7 @@ Only now, the result of the basic example won't be the end, only the starting po
 Shifting with a positive `x` coordinate usually means "visually right", but remember that our starting point (resulting from the first sub-anchor) faces down, so positive `x` values here mean "visually left".
 
 On top of this, we demonstrate how `rotate` (or `orient`) works when given a sub-anchor instead of a number, turning towards the center, automatically calculating the degrees of rotation it requires.
+Here, `center` is an existing point at `[0, 0]`, which we can define with a single-key zone at `points.zones.center`.
 Hopefully this demonstrates how easy it is to get to very non-obvious coordinates using nice "round" numbers only &ndash; no &pi; in sight!
 For the record, the final result is a point at `[-0.293, 0.707, -157.5°]`.
 
@@ -202,7 +205,7 @@ anchor:
     shift: [1, 0]
     rotate: 135
   - shift: [1, 0]
-    rotate.shift: [0, 0]
+    rotate: center
 ```
 
 </TabItem>
