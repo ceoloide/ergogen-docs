@@ -54,34 +54,20 @@ The `where`/`asym`/`adjust` keys do the exact same thing they did for [Outlines]
 For a list of built-in footprints available, please check the contents of [this folder](https://github.com/ergogen/ergogen/tree/master/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
 As for what parameters the chosen footprint can take, please refer to the footprint file's top comment (or the `params` section within the module exports).
 
-Footprint parameters can be simple values like a ***boolean***, ***number***, or ***string***, aggregate values like an ***array*** or ***object***, or custom Ergogen-specific values like a "net" or an "anchor".
+Footprint parameters can take simple values like a ***boolean***, ***number***, or ***string***, or groups of values like an ***array*** or ***object***.
+Ergogen also supports its own types, such as ***net*** and ***anchor***.
 The footprint declares which parameters it takes, and each one's default value also sets its type (see [Footprints](#footprints)).
 If you set a parameter the footprint doesn't declare (a typo like `hotswp`, say), Ergogen stops with an `Unexpected key "hotswp"` error.
 
-- **Nets** are identified by a unique string name, but they are also indexed internally so that KiCAD knows what should connect where.
-  Every component designated to the same net should be connected together once the PCB is routed.
-  Some nets have no default, like `from` and `to` on the built-in switch and diode footprints, so if you leave one out, Ergogen stops with a `should be of type string` error.
-  A name that reads as a number, like `1` or the unit `u`, gets the same error.
+- **Nets** have unique string names and internal numbers that tell KiCAD which components to connect when you route the PCB.
+  Some nets, like `from` and `to` on the built-in switch and diode footprints, have no default.
+  Ergogen gives a `should be of type string` error if you leave one out or use a name that reads as a number, like `1` or the unit `u`.
 
 - **Anchors** can be used to pass points to the footprint other than the position it will be placed at.
   Ergogen resolves them starting from the footprint's own point, so an anchor with just a `shift` and no `ref` lands relative to the footprint.
 
-Parameter parsing also supports templating, as discussed under [Points](./points.md#keys).
-This means that key-level attributes can be passed along as footprint parameters, so when placing a footprint at multiple points, each footprint instance will have its appropriate parameter value overridden by the current point.
-Templating always produces text, even for `0` and `false`, and an unknown name becomes empty text.
-So once the templates are filled in, Ergogen converts any value given as a string to the parameter's type:
-
-- A ***string*** or net parameter keeps the text as is.
-  For a net, empty text means "no net", so a typo like `{{form_net}}` leaves the pad unconnected instead of raising an error.
-- A ***number*** parameter evaluates the text like any other Ergogen number, so [units](./units.md) and math work (`2u`, `"{{width}} / 2"`).
-  Text that doesn't evaluate to a number stops with a `should be of type number` error.
-- A ***boolean*** parameter is true for `true` or anything that evaluates to `1`, and false for anything else that evaluates (`false`, `0`, or empty text).
-  A word that doesn't evaluate, like `yes`, stops with an `Undefined symbol yes` error.
-- An ***array***, ***object***, or anchor parameter parses the text as YAML, so `"[{{row}}, 2]"` becomes a list.
-
-Values given as plain YAML numbers, booleans, lists, or maps skip both steps.
-One quirk: a string that already reads as a plain number, like `"10"` or `2 * 3`, skips them too and reaches the footprint as text (so `reverse: "0"` on an `mx` switch actually turns reversing on).
-Write `10` or `6` instead, and `true` or `false` for booleans.
+Use [templating](./points.md#keys) to pass key-level attributes to a footprint.
+When you place the same footprint at several points, Ergogen uses each point's key-level attributes to override the templated parameters for that copy.
 
 :::info
 For example: assuming custom `from_net` and `to_net` attributes have been filled out in the points section, all keys on the keyboard can be placed by a single footprint declaration through templating, like so:
@@ -95,6 +81,23 @@ pcbs.<pcb_name>.footprints:
       to: "{{to_net}}" # so, reading from the point's key-level attributes
 ```
 :::
+
+Templating always produces text, even for `0` and `false`, and an unknown name becomes empty text.
+So once the templates are filled in, Ergogen converts any value given as a string to the parameter's type:
+
+- For a ***string*** or ***net***, Ergogen keeps the text as is.
+  For a net, empty text means "no net", so a typo like `{{form_net}}` leaves the pad unconnected without an error.
+- For a ***number***, Ergogen evaluates the text like any other number in the config, so you can use [units](./units.md) and math, like `2u` or `"{{width}} / 2"`.
+  If the text doesn't evaluate to a number, Ergogen stops with a `should be of type number` error.
+- For a ***boolean***, Ergogen uses `true` for the text `true` or anything that evaluates to `1`.
+  Anything else that evaluates, including `false`, `0`, and empty text, becomes `false`.
+  If a word like `yes` doesn't evaluate, Ergogen stops with an `Undefined symbol yes` error.
+- For an ***array***, ***object***, or ***anchor***, Ergogen reads the text as YAML, so `"[{{row}}, 2]"` becomes a list.
+
+Values given as plain YAML numbers, booleans, lists, or maps skip both steps.
+A string that already reads as a number, like `"10"` or `2 * 3`, skips both steps too and reaches the footprint as text.
+On an `mx` switch, that means `reverse: "0"` turns reversing on.
+Use `10` or `6` for numbers and `true` or `false` for booleans.
 
 After both outlines and footprints are placed, only some fine-tuning is left for Ergogen to do:
 
@@ -181,8 +184,8 @@ module.exports = {
     array_param: ['a', 'b', 'c'], // regular array
     object_param: {a: 1, b: 2, c: 3}, // regular object
     required_net: undefined, // no default, so the config has to supply this net
-    // expanded definitions set the type explicitly, so we know these are not just regular objects
-    // (a net with a default value, and any anchor, needs this form)
+    // Ergogen reads an object with just type and value as an explicit parameter definition
+    // use this form for any anchor and for a net with a default
     net_param: {type: 'net', value: 'GND'},
     anchor_param: {type: 'anchor', value: 'existing_point_name'} // the body gets it with y flipped for KiCAD
   },
