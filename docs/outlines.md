@@ -411,7 +411,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![The where: -/pinky/ filter highlights six keys in pale red with red borders. The two pinky keys, matrix_pinky_bottom and matrix_pinky_home, keep grey outlines and small crosses](./assets/outlines_filter_negation.png)
+![The where: -/pinky/ filter highlights six keys in pale red with red borders. The two pinky keys, matrix_pinky_bottom and matrix_pinky_home, keep gray outlines and small crosses](./assets/outlines_filter_negation.png)
 
 </div>
 </TabItem>
