@@ -82,7 +82,8 @@ pcbs.<pcb_name>.footprints:
 ```
 :::
 
-Templating always produces text, even for `0` and `false`, and an unknown name becomes empty text.
+When Ergogen fills in a template like `{{from_net}}`, the result is always text, even for `0` and `false`.
+If the name is unknown, Ergogen substitutes empty text.
 So once the templates are filled in, Ergogen converts any value given as a string to the parameter's type:
 
 - For a ***string*** or ***net***, Ergogen keeps the text as is.
@@ -90,7 +91,7 @@ So once the templates are filled in, Ergogen converts any value given as a strin
 - For a ***number***, Ergogen evaluates the text like any other number in the config, so you can use [units](./units.md) and math, like `2u` or `"{{width}} / 2"`.
   If the text doesn't evaluate to a number, Ergogen stops with a `should be of type number` error.
 - For a ***boolean***, Ergogen uses `true` for the text `true` or anything that evaluates to `1`.
-  Anything else that evaluates, including `false`, `0`, and empty text, becomes `false`.
+  Other text that Ergogen can evaluate becomes `false`, including the text `false`, `0`, and empty text.
   If a word like `yes` doesn't evaluate, Ergogen stops with an `Undefined symbol yes` error.
 - For an ***array***, ***object***, or ***anchor***, Ergogen reads the text as YAML, so `"[{{row}}, 2]"` becomes a list.
 
