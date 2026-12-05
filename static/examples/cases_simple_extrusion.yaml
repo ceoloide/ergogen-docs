@@ -1,0 +1,38 @@
+points.zones.matrix:
+  # we skew left a bit by default
+  anchor.rotate: 5
+  columns:
+    pinky:
+    ring.key:
+      # inter-column splay resets subsequent columns to "upright"
+      splay: -5
+      stagger: 12
+      # hinge at the bottom left corner of the key
+      origin: [-u/2, -u/2]
+    middle.key.stagger: 5
+    index.key.stagger: -6
+    inner.key.stagger: -2
+  rows:
+    bottom:
+    home:
+    top:
+
+outlines:
+  perimeter:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  plate:
+    - what: outline
+      name: perimeter
+    - what: rectangle
+      where: true
+      size: 14
+      operation: subtract
+
+cases:
+  base:
+    - what: outline
+      name: plate
+      extrude: 3
