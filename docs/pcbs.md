@@ -108,18 +108,92 @@ Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-p
 <details><summary>Simple Keys + MCU</summary>
 <p>
 
+Here we put a switch and a diode at every key of a small mirrored board, plus a ProMicro between the two halves.
+Each half has three columns and two rows, and the `board` outline (the key rectangles plus a bridge) becomes the edge cut.
+The bridge and the controller both sit at the average of the two index home keys, right on the mirror line.
+
+The switch and diode nets come from templating.
+`{{colrow}}` is different at every key, so each switch and its diode share a net of their own, like `pinky_home`.
+`{{col.name}}` and `{{row}}` repeat along a column or a row, so they form the matrix: every pinky switch connects to `pinky`, and every home-row diode to `home`.
+The diodes use the same points as the switches, so `adjust` shifts each one 4.7 mm down, below the switch's two pins.
+
+On the mirrored half, `colrow` gets a `mirror_` prefix, so those pairs get nets of their own too (`mirror_pinky_home`).
+`{{col.name}}` and `{{row}}` stay the same, so both halves end up on the same `pinky` and `home` nets.
+The footprints themselves aren't flipped, which is why the pins sit in the same spot on both halves.
+
+That's plenty for a first look, but a real board needs two changes.
+With shared column nets, the left and right pinky home keys both connect `pinky` to `home`, so the controller can't tell them apart.
+Each half needs its own column nets instead, like `left_pinky` and `right_pinky`.
+One way is two switch entries: `where: /^matrix_/` matches only the left keys, and the same filter with `asym: clone` picks their mirror images, so each entry can name its own columns.
+The matrix also has to reach the controller.
+`promicro` takes one net parameter per pin, and each defaults to a net named after the pin (`P21`, `P20`, and so on), so right now nothing connects the two.
+Setting `P21: left_pinky` in its `params` puts that pin on the left pinky column, and so on for the other columns and the rows.
+
+In the Visualization tab, the enlarged key shows `pinky_home` joining the switch and the diode, while `pinky` and `home` head off to the rest of the matrix.
+Those dashed lines are connections, not traces, since nothing is routed yet.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+  mirror:
+    ref: matrix_index_bottom
+    distance: 3u
+outlines:
+  _keys:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  _bridge:
+    - what: rectangle
+      where:
+        aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+      size: [3u, 24]
+  board:
+    - _keys
+    - _bridge
+pcbs:
+  main:
+    outlines:
+      edge:
+        outline: board
+    footprints:
+      keys:
+        what: mx
+        where: /matrix_/
+        params:
+          from: "{{colrow}}"
+          to: "{{col.name}}"
+      diodes:
+        what: diode
+        where: /matrix_/
+        adjust:
+          shift: [0, -4.7]
+        params:
+          from: "{{colrow}}"
+          to: "{{row}}"
+      mcu:
+        what: promicro
+        where:
+          aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Un-routed PCB for a mirrored board: an edge cut around both halves, a switch with a diode below its pins at every key, a ProMicro between the halves, and one enlarged pinky home key with its pinky_home, pinky, and home nets](./assets/pcbs_simple.png)
 
 </div>
 </TabItem>
