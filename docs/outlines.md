@@ -824,7 +824,8 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 <summary>Shapes</summary>
 
 We place each basic shape on its own key in the layout from the filter examples.
-Each rectangle keeps its full `size` whether `corner` rounds its corners or `bevel` cuts them, so the rounded one still spans the whole `18` millimeter width of its key.
+Both rectangles keep their full `size` when we round corners with `corner` or trim them with `bevel`.
+The rounded rectangle is still `18` millimeters wide, spanning the full width of its key.
 The polygon's `points` form a chain: the first `shift` starts from `matrix_pinky_bottom`, and each later one from the corner before it.
 
 <Tabs>
