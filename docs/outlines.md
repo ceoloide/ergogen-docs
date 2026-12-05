@@ -47,9 +47,9 @@ bind: num | [num_x, num_y] | [num_t, num_r, num_b, num_l] # defer to autobind by
 To recap, key-level declaration means that `bind` should be specified in the `points` section, benefiting from the same extension process every key-level attribute does.
 Valid values follow CSS standards, so `num` applies to all directions, `num_x` horizontally, `num_y` vertically, and the `t`/`r`/`b`/`l` versions to top/right/bottom/left, respectively.
 
-:::tip
-`bind` and `autobind` both have entries in the [Keys](./points.md#keys) list on the points page, next to the other key-level attributes.
-They don't move the points at all; they only come into play here, once the shapes are placed.
+:::note
+Both `bind` and `autobind` are listed with the other key-level attributes in [Keys](./points.md#keys).
+Ergogen uses them only to grow the shapes it places here, so the points keep their positions.
 :::
 
 ### Automatic
@@ -166,9 +166,9 @@ It can be either an array (containing string tags, or "labels" that should apply
 Arrays are probably more readable, while objects might be more easily extendable via inheritance or preprocessing.
 Use whichever form makes sense.
 
-:::tip
-`tags` has no effect on the layout itself.
-Only filters read it, here in outlines and later when placing PCB footprints.
+:::note
+`tags` leaves the layout unchanged.
+Only filters read it, when building outlines or placing PCB footprints.
 :::
 
 By default, string filters consider not only the name of each key but their tags, too.

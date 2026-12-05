@@ -495,11 +495,9 @@ These are the following:
   Its default value is `10` (also overrideable with the `$default_autobind` internal variable).
 
 - **`tags`**:
-  Labels that filters can match on, so a whole group of keys (say, the thumb cluster) can be selected by one word.
-  They don't affect the layout.
+  Use `tags` to label a group of keys (say, the thumb cluster) so that one [filter](./outlines.md#filtering) can select them all.
   The value can be an array of strings, or an object whose keys count as the tags.
-  For a more in-depth explanation, check the [filtering section](./outlines.md#filtering).
-  Empty by default.
+  Keys start with no tags, and tags never change a key's position.
 
 - **`skip`**:
   This field signals that the current point is just a "helper" and should not be included in the output.
