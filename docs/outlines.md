@@ -67,16 +67,15 @@ And if autobinding fails for a more complex shape, we can always fall back to ex
 
 Say we have two keys 30 mm apart, each in a zone of its own (a lone thumb key next to the matrix, for example), and we want one outline around both.
 When binding automatically, Ergogen only looks for neighbors within each zone, so it won't join these two and we set `bind` ourselves.
-Each 14 mm square grows 8 mm towards the other.
-They meet halfway across the 16 mm gap.
 
 We then place shapes on the same two points three ways:
 
 - `separate` puts a plain 14 mm square on each key, which leaves two squares with the 16 mm gap still between them.
 - `larger_tiles` grows the squares to 30 mm so they touch.
   That does give one shape, but it's 60×30 mm, with 8 mm of margin around the keys on every side.
-- `bound` keeps the 14 mm squares and sets `bound: true`, so each square grows only where its `bind` points.
-  The result is one 44×14 mm shape, joined without any margin beyond the keys.
+- `bound` places a 14 mm square on each key and sets `bound: true`.
+  Following its `bind` values, each square grows 8 mm towards the other, so they meet halfway across the 16 mm gap.
+  The result is one 44×14 mm shape with no extra margin around the keys.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
