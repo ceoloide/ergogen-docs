@@ -61,7 +61,7 @@ Ergogen takes any of these:
 
 For what each of these looks like, see the [input](./formats.md#input) and [bundles](./formats.md#bundles) sections of the file formats page.
 
-Here's the full set of command line options, which `ergogen --help` lists too:
+Here's the full set of command line options:
 
 - **`-o`**, **`--output`**: Ergogen writes to `output` in the folder you run the command from.
   Give a different folder here to send the results elsewhere.
@@ -84,7 +84,7 @@ Otherwise, the exit code says where it stopped, which comes in handy when you ca
 - `1` means no config was given.
 - `2` means the config is missing or can't be read (a broken bundle lands here too).
 - `3` means something went wrong while processing the config.
-  The error is printed right above.
+  The command prints the error before it exits.
 
 ### For development
 
