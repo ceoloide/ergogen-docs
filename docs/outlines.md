@@ -211,7 +211,7 @@ So, for example, writing `[something, other]` would mean that all points are ret
 <p>
 
 We can use tags to place switch cutouts on just the thumb keys.
-The layout we'll reuse for these filter examples has a 3×2 `matrix` zone with every key tagged `alpha`, and a `thumbs` zone of two keys below the index column.
+The layout we'll reuse for these filter examples has a 3×2 `matrix` zone with every key tagged `alpha`, and a `thumbs` zone of two keys below the `index` column.
 We set `thumb` once in the `thumbs` zone's `key.tags`, and both thumb keys inherit it.
 With `where: thumb`, Ergogen places a 14 mm square on each of them, `thumbs_tucky` and `thumbs_reachy`.
 
