@@ -14,10 +14,6 @@ The only fields Ergogen interprets and uses from it are:
   It ignores a `-` and everything after it, so `4.3.0-beta` counts as `4.3.0`.
   Ergogen also fills missing parts with zeros, so `"4.3"` becomes `4.3.0` and `"4"` becomes `4.0.0`.
 
-  If Ergogen can't read the value at all, it stops with `Invalid semver "<value>" at config.meta.engine!`.
-  If the version you're running falls outside the range, Ergogen stops with `Current ergogen version (4.3.0) doesn't satisfy config's engine requirement (<value>)!`.
-  Even if your config would work on that version, you'll need to update the config or its `engine` field before you can run it.
-
   :::caution
   Quote the shorter forms.
   YAML reads unquoted `engine: 4.3` and `engine: 5` as numbers, so Ergogen stops with `TypeError: str.split is not a function`, an error that doesn't name `meta.engine`.
