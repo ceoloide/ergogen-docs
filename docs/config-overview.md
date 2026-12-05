@@ -23,20 +23,29 @@ Whatever the format, the data you give Ergogen can contain the following keys:
 ```yaml
 meta: <metadata> # optional
 units: <units config...> # optional
+variables: <units config...> # optional, alias for units
 points: <points config...> # required
-outlines: <outline config...> #optional
-cases: <case config...> #optional
-pcbs: <pcb config...> #optional
+outlines: <outline config...> # optional
+cases: <case config...> # optional
+pcbs: <pcb config...> # optional
 ```
+
+Ergogen doesn't reject other top-level keys.
+It just leaves them alone.
+That's what lets you keep reusable blocks at the top level and pull them in elsewhere with `$extends` (see [preprocessing](./preprocessing.md)).
 
 ### [`meta`](./metadata.md)
 Provides a place to declare metadata about the board, the author, the required Ergogen version, etc.
 
 ### [`units`](./units.md)
 Allows users to set additional units (read, variables) which can be used in the rest of the config.
+The `variables` key is an alias that Ergogen merges in after `units`, so if both define the same name, the value in `variables` wins.
 
 ### [`points`](./points.md)
 Describes the core of the layout: the positions of the keys.
+This is the only required key.
+Without it, Ergogen stops with `Input does not contain a points clause!`.
+If the clause is there but yields no points at all, the error is `Input does not contain any points!`.
 
 ### [`outlines`](./outlines.md)
 Uses the specified `points` to generate plate, case, and PCB outlines.  
@@ -45,7 +54,7 @@ Uses the specified `points` to generate plate, case, and PCB outlines.
 Details how the case outlines are to be 3D-ized to form a 3D-printable object.  
 
 ### [`pcbs`](./pcbs.md)
-Used to configure KiCAD PCB templates.
+Places footprints on the points, adds outlines (such as the edge cut) to the board layers, and writes the result as a KiCAD PCB through a template (`kicad5` by default, or `kicad8`).
 
 
 <hr/>
