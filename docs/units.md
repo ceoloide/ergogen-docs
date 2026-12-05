@@ -6,7 +6,7 @@ sidebar_position: 4
 
 In the optional `units` clause, we can define units to use in relative calculations.
 The alias `variables` also works the same way.
-The four predefined ones are `U`, `u`, `cx`, and `cy`.
+The four predefined ones are `U`, `u`, `cx`, and `cy`, with these values:
 
 ```yaml
 units:
