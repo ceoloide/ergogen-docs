@@ -1202,7 +1202,7 @@ So the axis lands at the anchor's x plus half the `distance` (which defaults to 
 Each mirrored copy is named after its source with a `mirror_` prefix, so `matrix_pinky_home` becomes `mirror_matrix_pinky_home`.
 Its `colrow` gets the same prefix, and its `meta.mirrored` is `true` (`false` on the source).
 
-As with rotation, mirroring can be applied to individual zones, or all of them simultaneously at the end, depending on which of the above two `mirror` declarations we use.
+As with rotation, we can set `mirror` for a single zone or globally.
 The global `mirror` skips every point of a zone that has its own `mirror`, so nothing gets mirrored twice.
 
 :::caution
