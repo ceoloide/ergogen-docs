@@ -1270,7 +1270,7 @@ points:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Zone-level adjustment example, with three stacked panels: the upright two-by-two zone, the zone turned 20° clockwise around a green ring at [0, 0] over its upright state in grey, and the turned zone with its blue mirror image across a dashed axis, a dashed bracket marking the 3u between matrix_inner_bottom and its copy](./assets/points_zone_adjust.png)
+![Zone-level adjustment example in three panels. The first shows the upright two-by-two zone. The second shows it turned 20° clockwise about [0, 0], with the upright state in grey. The third shows the blue mirrored half across a dashed axis, with a bracket marking the 3u between the inner bottom key and its copy](./assets/points_zone_adjust.png)
 
 </div>
 </TabItem>
