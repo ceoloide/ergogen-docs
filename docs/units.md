@@ -33,7 +33,7 @@ To see the resolved values, use the `ergogen` command with `-d` (debug mode) and
 
 Ergogen also has a few internal variables that set the defaults for key-level attributes (see the [points section](./points.md)), and you can override them like any other unit.
 Four of them are built on `u`, so `u: 20` alone also turns `$default_spread` and `$default_padding` into `20`, and `$default_height` and `$default_width` into `19`.
-Here they are with their default values:
+Here are all seven internal variables with their default values:
 
 ```yaml
 $default_stagger: 0,
