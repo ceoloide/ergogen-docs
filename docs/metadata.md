@@ -4,7 +4,17 @@ sidebar_position: 3
 
 # Metadata
 
-The `meta` top level key can contain arbitrary metadata documenting the keyboard in question.
+The `meta` top level key can contain arbitrary metadata documenting the keyboard in question, from e-mail addresses and GitHub links to your Nan's favorite pie recipe.
+A `meta` block looks something like the following:
+
+```yaml
+meta:
+  engine: 4.3.0
+  version: 0.2
+  author: Jane Doe
+  url: https://example.com/my-board   # ignored by Ergogen
+```
+
 The only fields Ergogen interprets and uses from it are:
 
 - **`engine`**: Set `engine` to the Ergogen version you wrote the config for, using [semver](https://semver.org/) in the usual `[major].[minor].[patch]` form (for example, `4.3.0`).
@@ -21,7 +31,12 @@ The only fields Ergogen interprets and uses from it are:
   :::
 
 - **`version`**: Not to be confused with `engine`, `version` is just a piece of string metadata Ergogen embeds in the KiCAD PCBs it generates.
+  It becomes the revision (`rev`) in the title block of each PCB, and defaults to `v1.0.0` if you leave it out.
 
-- **`author`**: Same as `version`, only for the author field of the KiCAD PCB metadata.
+- **`author`**: Like `version`, this one ends up in the title block, in its `company` field.
+  It defaults to `Unknown`.
 
-Otherwise, feel free to dump anything here from e-mail addresses and GitHub links to your Nan's favorite pie recipe. Ergogen won't complain - only it won't use those fields either.
+:::note
+Ergogen uses the PCB's name (its key under `pcbs`) for the title block's `title`.
+The `kicad8` template also adds the date of the run, and records the Ergogen version that wrote the file as `generator_version`.
+:::
