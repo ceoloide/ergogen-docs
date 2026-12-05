@@ -424,18 +424,52 @@ outlines:
 <details>
 <summary>Full filters</summary>
 
+Full filters let us select keys by anything in their metadata, so we can pick a whole row or column without adding tags or relying on how keys are named.
+Using the layout from the Tags example, the `by_row` part sets `where: meta.row ~ home` to check each key's row.
+Ergogen places a 14 mm square on the three keys of the `matrix` home row: `matrix_pinky_home`, `matrix_ring_home`, and `matrix_index_home`.
+The thumb keys stay out, because their zone declares no rows and Ergogen puts them in a row called `default`.
+For columns, the column name sits one level deeper, at `meta.col.name`, because `meta.col` holds the column's whole config.
+So the `by_column` part sets `where: meta.col.name ~ /^(ring|index)$/`, and Ergogen places the same square on the four keys of the `ring` and `index` columns.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  by_row:
+    - what: rectangle
+      where: meta.row ~ home
+      size: 14
+  by_column:
+    - what: rectangle
+      where: meta.col.name ~ /^(ring|index)$/
+      size: 14
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Two panels showing the eight keys of the layout as grey squares. In the top panel, captioned where: meta.row ~ home, the three home-row keys matrix_pinky_home, matrix_ring_home, and matrix_index_home are filled pale red. In the bottom panel, captioned where: meta.col.name ~ /^(ring|index)$/, the four keys of the ring and index columns are filled pale red. The two thumb keys stay grey in both panels](./assets/outlines_filter_full.png)
 
 </div>
 </TabItem>
