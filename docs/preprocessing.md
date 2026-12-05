@@ -158,6 +158,30 @@ This consists of four steps, run in order, each working on the result of the one
 
    Ergogen turns the number and the boolean into text, so `meta.title` ends up as `tiny v2, hotswap true`.
 
+   The arguments are separated by commas, and each one can be:
+
+    - a quoted literal, in `'single'` or `"double"` quotes, where a backslash escapes the next character;
+    - a full path in "dot notation" to a field that holds a string, number, or boolean;
+    - another `$concat(...)` call;
+    - or nothing at all, since an empty argument adds nothing.
+
+   To add a literal number, write `'2'`.
+   Ergogen treats an unquoted `2` as a field path.
+
+   The whole value has to be the call, so text after the closing parenthesis is an error.
+   If a referenced field is itself a `$concat`, Ergogen resolves that one first.
+
+   If a `$concat` call fails, Ergogen stops and reports one of the following errors:
+
+    - Broken syntax, such as a missing parenthesis or an unterminated quote, gives `Invalid $concat expression "<value>" at "<field>": <reason>!`.
+    - A path that doesn't exist gives `Could not resolve reference "<path>" in $concat at "<field>"!`.
+    - A path that leads to an object or a list gives `Reference "<path>" in $concat at "<field>" should be a string, number or boolean, not <type>!`.
+    - Fields that reference each other in a loop give `Circular dependency detected in $concat expression "<value>" at "<field>"!`.
+
+   :::tip
+   Inside a YAML flow collection (`[...]` or `{...}`), the commas in a `$concat` call would split the value, so wrap the whole expression in quotes: `['$concat(meta.name, "_a")']`.
+   :::
+
 The result of the preprocessor is *almost* just a plain JSON object.
 The only semantic difference is how numbers are handled. For example, the value `3 * 2` would lead to a string type in JSON, but since it's a mathematical formula, it can also be interpreted as a number.
 Ergogen tries this interpretation for every string value, and if it succeeds, it calculates the results and converts them to JSON numbers.
