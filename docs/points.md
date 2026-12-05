@@ -580,7 +580,8 @@ These are the following:
   By default, the [`hull`](./outlines.md#shapes) shape also wraps each covered key's `width` by `height` rectangle.
   :::
 
-You can add custom key-level attributes with any value, as long as you avoid seven reserved names.
+You can add custom key-level attributes too, for example to pass key-specific information to PCB footprints (like which nets the current key should belong to).
+They can hold any value, but seven names are reserved.
 The structural names `key`, `zones`, `columns`, and `rows` only make sense higher up in the points hierarchy, while `zone`, `col`, and `row` hold metadata that Ergogen fills in for every point.
 Ergogen stops with an error if you use one of them at levels 2 to 6 in the [inheritance](#inheritance) list.
 
@@ -604,7 +605,6 @@ points.zones.matrix:
 
 Inside a key-level `mirror` override, Ergogen only checks for the four structural names, so `mirror.row` can still give mirrored keys a different `row`.
 And Ergogen only looks at the top level of each block, so custom fields holding nested data, such as `custom.key`, are fine.
-Custom attributes become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
 
 Basic **templating** is supported to make reusing existing key-level attributes easier.
 In a string attribute, wrap a key-level attribute's path in double curly braces (`{{` and `}}`), using dots to reach nested fields.
