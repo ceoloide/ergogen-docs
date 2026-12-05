@@ -679,6 +679,7 @@ Options include:
 ### Shapes
 
 Shapes can have their own, shape-specific attributes on top of the ones already discussed above.
+Ergogen rejects keys a shape doesn't know, so a `radius` on a `rectangle` stops the run with an error like `Unexpected key "radius" within field "outlines.board.0"!`.
 Additionally, each shape can introduce shape-specific units to the evaluation context to further avoid repetition.
 
 :::tip
@@ -696,10 +697,12 @@ With this, let's see a list of what actual shapes we can place, what extra attri
   - **`bevel`**: Optional beveling for the rectangles, default is `0`.
   
   - **`corner`**: Optional corner radius for the rectangles, default is `0`.
+    Both `bevel` and `corner` can use the `sx` and `sy` units, so `corner: 0.5 sy` turns the short ends of a wide rectangle into half circles.
 
     :::caution
     `size` represents the final size of the resulting rectangle, so any `bevel` or `corner` values are subtracted from it appropriately to make room for the bevels/radii.
     This can lead to an error if the size is too small (or the `bevel`/`corner` values are too large).
+    For example, with `size: 4` and `corner: 3`, Ergogen stops with an error like `Rectangle for "outlines.board.0" isn't wide enough for its corner and bevel (4 - 2 * 3 - 2 * 0 <= 0)!`.
     :::
 
     :::tip
@@ -724,6 +727,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 - **`outline`**: Allows reuse of an already existing outline as a primitive for further outlines.
 
   - **`name`**: The name to identify the outline to place. Mandatory.
+    If `name` doesn't match an outline defined earlier in the config, Ergogen stops with an error like `Field "outlines.board.0.name" does not name an existing outline!`.
 
   - **`origin`**: An optional anchor to specify which point in the existing outline to consider as the origin (i.e., the location of the outline by which it's placed at the requested points during outlining).
 
@@ -784,7 +788,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 At this point, we're done with actual outline functionality, but there are some extra shorthands and conveniences worth mentioning.
 
 The first kind are `string shorthands`, where a part within an outline is given by a single string instead of a whole object.
-This is a streamlined way to refer to already existing outlines and combine them further.
+This is a streamlined way to refer to outlines defined earlier in the config and combine them further.
 The format of this string should start with a symbol from `[+, -, ~, ^]`, followed by a name, and is equivalent to adding/subtracting/intersecting/stacking an outline of that name, respectively.
 More specifically, `~something` is equivalent to:
 
@@ -807,6 +811,7 @@ joints: beveled
 
 Finally, "private" outlines: if we only want to use an outline as a building block for further outlines, we can start its name with an underscore (e.g., `_my_name`) to prevent it from being actually exported.
 (By convention, a starting underscore is kind of like a "private" marker.)
+In debug mode (`-d` or `--debug` on the command line), Ergogen exports private outlines too, so we can check each building block on its own.
 
 
 
