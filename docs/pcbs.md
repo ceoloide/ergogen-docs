@@ -275,14 +275,19 @@ Ergogen's outlines are made of MakerJS `line`, `arc`, and `circle` paths (fillet
 - `name`: the name of the PCB, based on the config,
 - `version`: the version of the PCB, based on the [`meta` block](./metadata.md) (`v1.0.0` by default),
 - `author`: the author of the PCB, based on the [`meta` block](./metadata.md) (`Unknown` by default),
-- `nets`: an array of all nets present in the PCB, as the same net objects footprints get for their `net` parameters, starting with the empty net `""` at index `0` (so `parts.nets.join('\n')` gives one `(net ...)` line per net),
+- `nets`: This array holds every net on the PCB, using the same net objects that footprints get for their `net` parameters.
+  The empty net `""` comes first at index `0`.
+  Use `parts.nets.join('\n')` to get one `(net ...)` line per net.
 - `footprints`: an array of all precomputed footprints, already in their final text form (see [Footprints](#footprints) above),
 - `outlines`: an object of all precomputed shapes from `convert_outline`, formatted as `{name: text, ...}`,
 - `custom`: any other custom user-supplied parameters from `pcbs.<pcb_name>.params`.
 
 A bundled template with the name of a built-in one replaces it, so a `templates/kicad5.js` in your bundle also applies to PCBs that don't set `template` (since `kicad5` is the default).
-Bundled templates and footprints can `require('makerjs')`, but requiring any other package throws an error, so `require('fs')` in `templates/my_pcb.js` fails with `Unknown dependency "fs" among the requirements of injection "my_pcb"!`.
-The one exception is a path ending in `package.json`, which returns Ergogen's own `package.json` (that's how the built-in `kicad8` template reads Ergogen's version).
+
+Bundled templates and footprints can use `require('makerjs')`.
+If you call `require` with a path ending in `package.json`, Ergogen returns its own `package.json` (that's how the built-in `kicad8` template reads Ergogen's version).
+Ergogen throws an error for any other package.
+For example, `require('fs')` in `templates/my_pcb.js` fails with `Unknown dependency "fs" among the requirements of injection "my_pcb"!`.
 
 :::tip
 As with footprints, your best bet is looking at [existing PCB templates](https://github.com/ergogen/ergogen/tree/master/src/templates) when creating your own. There you will see how a conversion from MakerJS happens, and how the final PCB is laid out (both of which you can then modify according to the new format you're targeting).
