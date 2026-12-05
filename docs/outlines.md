@@ -178,9 +178,10 @@ But wait, there's more!
 If the string is surrounded by `/`s (slashes), it's interpreted as a regex, and exact matching changes to pattern matching.
 So we might not even *need* tags for, say, differentiating zones because we know that key names by default are formatted as `zone_column_row` so we can just say something like `/^matrix_.*/` to filter any key whose name starts with the substring `matrix_`.
 The usual regex flags are also supported if specified after the trailing slash, so feel free to use case-insensitive, multiline, or even unicode expressions should the need arise.
+If the pattern or a flag isn't valid, Ergogen stops with an error like `Invalid regex "/[/" found at filter "outlines.board.0.where"!`.
 
 Finally, if it would be easier to select what we **don't** want instead of what we **do** want, filters support negation if prefixed by a `-` (minus).
-So while saying `matrix_pinky_home` select only that one key, `-matrix_pinky_home` selects everything *except* that key.
+So while saying `matrix_pinky_home` selects only that one key, `-matrix_pinky_home` selects everything *except* that key.
 This also works with both tags and regexes, of course, so `-alpha` selects everything that isn't tagged with `alpha` (assuming the existence of an alpha tag), and `-/pinky/` selects keys where the "pinky" substring *isn't* found anywhere within the name or any of its tags.
 
 
@@ -200,6 +201,16 @@ Enter full form filters.
 In the background, writing `something` gets translated as `meta.name,meta.tags ~ something`, where `meta` is each key's metadata containing all key-level attributes (see [Keys](./points.md#keys)) and `~` is the similarity operator.
 So if we want to check against something else (say, we declared our own `foobar` field among the other key-level attributes), then we can simply say `meta.foobar ~ something`.
 As for operators, only similarity (`~`) is implemented for now, but others (such as mathematical relations) will be added in the future.
+
+Separate the three components with spaces.
+Within the attribute list, use commas without spaces (`meta.name,meta.tags`).
+If a space slips into the list or goes missing around `~`, Ergogen reads the whole string as one plain name or tag.
+The filter usually matches nothing, and Ergogen reports no error.
+Each attribute is a dotted path into the point, so nested data works too: `meta.row ~ home`, `meta.col.name ~ pinky`, or `meta.zone.name ~ matrix`.
+
+Ergogen compares values as text, so numbers and booleans match by how they're written, as in `meta.stagger ~ 5` or `meta.mirrored ~ true`.
+For an array, any element can match, and for an object, any key can, just like the two forms of `tags`.
+With several attributes, a filter matches if any of them match, while a negated filter matches only if none of them do.
 
 For even more advanced usage, we can combine simple filters with AND/OR logical relations into complex filters using arrays.
 Odd levels of array nesting represent OR, while even levels represent AND.
