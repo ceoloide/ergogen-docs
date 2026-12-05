@@ -56,7 +56,8 @@ Apart from those, *anything* can be declared as a key-level attribute, and some 
 ### Automatic
 
 To spare us the `bind` declaration whenever possible, Ergogen offers an `autobind` key-level attribute as well.
-Its value is a single number (`10` by default) that sets how far each key grows, while the directions come from where the key sits in its column and relative to the columns next to it.
+Its value is a single number (`10` by default) that sets how far each key grows.
+Ergogen works out the directions from where the key sits in its column and next to the neighboring columns.
 Basically, if we want bound shapes, we only need to say so (by setting `bound: true`, see [below](#common-attributes)) in most cases &ndash; or specify a larger `autobind` value once if `10` wasn't enough to bridge the gaps.
 
 Within a column, a key binds up unless it's the top key and down unless it's the bottom key.
