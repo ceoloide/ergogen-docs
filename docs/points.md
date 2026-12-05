@@ -1036,7 +1036,7 @@ Here we keep the `matrix` zone from the previous example as is and add the highl
 
 The `center` anchor uses [`aggregate`](#attributes) to average `matrix_inner_bottom` (green) and its mirror image `mirror_matrix_inner_bottom` (blue).
 Since the two keys are mirror images, their average lands right on the mirror axis, at `[46.35, -6.5]`.
-The headings of -20° and 20° cancel out too, so the averaged point faces straight up at `0°`.
+The `-20°` and `20°` headings cancel out too, so the averaged point faces straight up at `0°`.
 Shifts follow the heading, so `shift: [0, -u]` moves it straight down by one unit.
 That puts `center` at `[46.35, -25.5, 0°]`.
 
