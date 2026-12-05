@@ -59,13 +59,34 @@ Since `where: true` matches the mirrored points too, a single declaration with t
 For a list of built-in footprints available, please check the contents of [this folder](https://github.com/ergogen/ergogen/tree/master/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
 As for what parameters the chosen footprint can take, please refer to the footprint file's top comment (or the `params` section within the module exports).
 
-Footprint parameters can be simple values like booleans/numbers/strings, aggregate values like arrays/objects, or custom Ergogen-specific values like "net" or "anchor".
+Footprint parameters can be simple values like a ***boolean***, ***number***, or ***string***, aggregate values like an ***array*** or ***object***, or custom Ergogen-specific values like a "net" or an "anchor".
+The footprint declares which parameters it takes, and each one's default value also sets its type (see [Footprints](#footprints)).
+If you set a parameter the footprint doesn't declare (a typo like `hotswp`, say), Ergogen stops with an `Unexpected key "hotswp"` error.
 
-- **Nets** are identified by a unique string name, but they are also indexed internally so that KiCad knows what should connect where. Every component designated to the same net should be connected together once the PCB is routed.
+- **Nets** are identified by a unique string name, but they are also indexed internally so that KiCad knows what should connect where.
+  Every component designated to the same net should be connected together once the PCB is routed.
+  Some nets have no default, like `from` and `to` on the built-in switch and diode footprints, so if you leave one out, Ergogen stops with a `should be of type string` error.
+  A name that reads as a number, like `1` or the unit `u`, gets the same error.
 
 - **Anchors** can be used to pass points to the footprint other than the position it will be placed at.
+  Ergogen resolves them starting from the footprint's own point, so an anchor with just a `shift` and no `ref` lands relative to the footprint.
 
-It's important to uniformly note, though, that parameter parsing supports templating, as discussed under [Points](./points.md#keys). This means that key-level attributes can be passed along as footprint parameters, so when placing a footprint at multiple points, each footprint instance will have its appropriate parameter value overridden by the current point.
+Parameter parsing also supports templating, as discussed under [Points](./points.md#keys).
+This means that key-level attributes can be passed along as footprint parameters, so when placing a footprint at multiple points, each footprint instance will have its appropriate parameter value overridden by the current point.
+Templating always produces text, even for `0` and `false`, and an unknown name becomes empty text.
+So once the templates are filled in, Ergogen converts any value given as a string to the parameter's type:
+
+- A ***string*** or net parameter keeps the text as is.
+  For a net, empty text means "no net", so a typo like `{{form_net}}` leaves the pad unconnected instead of raising an error.
+- A ***number*** parameter evaluates the text like any other Ergogen number, so [units](./units.md) and math work (`2u`, `"{{width}} / 2"`).
+  Text that doesn't evaluate to a number stops with a `should be of type number` error.
+- A ***boolean*** parameter is true for `true` or anything that evaluates to `1`, and false for anything else that evaluates (`false`, `0`, or empty text).
+  A word that doesn't evaluate, like `yes`, stops with an `Undefined symbol yes` error.
+- An ***array***, ***object***, or anchor parameter parses the text as YAML, so `"[{{row}}, 2]"` becomes a list.
+
+Values given as plain YAML numbers, booleans, lists, or maps skip both steps.
+One quirk: a string that already reads as a plain number, like `"10"` or `2 * 3`, skips them too and reaches the footprint as text (so `reverse: "0"` on an `mx` switch actually turns reversing on).
+Write `10` or `6` instead, and `true` or `false` for booleans.
 
 :::info
 For example: assuming custom `from_net` and `to_net` attributes have been filled out in the points section, all keys on the keyboard can be placed by a single footprint declaration through templating, like so:
@@ -157,14 +178,17 @@ module.exports = {
     designator: '_', // the only semi-required param, for naming components on the PCB
     // and now any other param names, with default values supplied
     // note that the default value also tells Ergogen the param's type
+    // (a string that reads as a number, like '10', counts as a number)
     bool_param: true,
     string_param: 'default',
     number_param: 42,
     array_param: ['a', 'b', 'c'], // regular array
     object_param: {a: 1, b: 2, c: 3}, // regular object
-    // expanded definitions, so we know these are not just regular objects
+    required_net: undefined, // no default, so the config has to supply this net
+    // expanded definitions set the type explicitly, so we know these are not just regular objects
+    // (a net with a default value, and any anchor, needs this form)
     net_param: {type: 'net', value: 'GND'},
-    anchor_param: {type: 'anchor', value: 'existing_point_name'}
+    anchor_param: {type: 'anchor', value: 'existing_point_name'} // the body gets it with y flipped for KiCAD
   },
   body: parsed_params => {
     // any procedural code returning "filled out" KiCad footprint
