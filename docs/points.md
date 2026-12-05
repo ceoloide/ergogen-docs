@@ -1058,13 +1058,11 @@ arst neio
 Here we mirror a four-column `matrix` zone with a global `mirror`, and use [`asym`](#mirroring) to leave one column off each half.
 `matrix_inner_bottom` sits at `[57, 0]`.
 Ergogen adds 28.5mm, half the `distance` of `3u`, to its `x`, which puts the mirror axis at `x = 85.5`.
+Ergogen places the axis before it drops any keys, so `matrix_inner_bottom` can serve as the reference even though `asym: clone` removes it from the output.
 
 The `outer` column sets `asym: source`, so `matrix_outer_bottom` and `matrix_outer_top` get no mirrored copies.
 The `inner` column sets `asym: clone`, so Ergogen drops `matrix_inner_bottom` and `matrix_inner_top`, and only their `mirror_` copies remain.
 `pinky` and `index` keep the default `both` and show up on both halves, so each half ends up with six keys.
-
-The axis still comes from `matrix_inner_bottom`, even though that key is gone from the output.
-Ergogen places the axis before it drops any keys.
 
 We set `side: left` in `points.key` for the source keys and use the key-level [`mirror`](#keys) override to set `side: right` on their mirrored copies.
 
