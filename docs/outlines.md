@@ -534,9 +534,8 @@ If a name matches a built-in shape, Ergogen uses the bundled file instead.
 So `outlines/rectangle.svg` takes over every `what: rectangle` in the config.
 Each name can come from only one file, so Ergogen stops if it finds both `brand/logo.svg` and `brand/logo.js`.
 
-An SVG file works like an [`svg`](#shapes) shape that reads its paths from the file.
-Ergogen imports the `d` data of every `<path>` element and reads its numbers as millimeters.
-A part that places it takes the same options as an `svg` part, apart from `paths`, which the file provides.
+For an SVG outline, Ergogen reads each `<path>` element's `d` data and treats its numbers as millimeters.
+A part that places the outline takes the same options as an [`svg`](#shapes) part, apart from `paths`, which the file provides.
 Ergogen isn't an SVG renderer, so it's picky about what else the file holds:
 
 - `width` and `height` have to be unitless or in `mm`, and they never rescale the paths.
