@@ -498,7 +498,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     There's no need to repeat the first point at the end, since Ergogen joins the last point back to the first to close the shape.
 
     On a mirrored point, Ergogen flips each vertex's `shift` horizontally so the polygon mirrors with the point.
-    A vertex with `resist: true` keeps its shift as written.
+    A vertex with `resist: true` keeps its `shift` as written.
   
 - **`outline`**: Allows reuse of an already existing outline as a primitive for further outlines.
 
