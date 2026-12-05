@@ -1040,20 +1040,33 @@ points:
 <details>
 <summary>Row overrides</summary>
 
-arst neio
+Rows hold the last two levels of [inheritance](#inheritance), so they're where we tweak a whole row or a single key.
+In this plain three-column zone, `rows.home` sets `padding: u + 3` (row-wide, level 5), so every `top` key sits 22mm above its `home` key instead of the usual 19mm.
+That puts `matrix_ring_top` at `[19, 41, 0°]`.
+Meanwhile, `middle.rows.home` sets `width: 1.5u - 1` (key-specific, level 6), so only `matrix_middle_home` becomes 27.5mm wide.
+The wider key grows evenly around its point without moving anything else, so it overlaps `matrix_ring_home` by 3.75mm.
+And `pinky.rows.top: $unset` takes the `top` row away from the pinky column alone, which leaves the pinky with two keys and the zone with eight.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones.matrix:
+  columns:
+    pinky.rows.top: $unset
+    ring:
+    middle.rows.home.width: 1.5u - 1
+  rows:
+    bottom:
+    home.padding: u + 3
+    top:
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Row overrides example, with a taller gap between the home and top rows, a wider middle home key, and no pinky top key](./assets/points_rows.png)
 
 </div>
 </TabItem>
