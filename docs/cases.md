@@ -92,7 +92,6 @@ The `unibody` case then carves the tray out of these outlines in three parts:
 3. `_holes` extruded 1.6 mm and subtracted cuts all twelve switch holes through that floor.
 
 The pocket ends exactly at the top of the block (1.6 + 6.4 = 8), so the tray is open on top.
-Ergogen writes the result to `cases/unibody.jscad`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
