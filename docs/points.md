@@ -1045,7 +1045,7 @@ In this plain three-column zone, `rows.home` sets `padding: u + 3` (row-wide, le
 That puts `matrix_ring_top` at `[19, 41, 0°]`.
 Meanwhile, `middle.rows.home` sets `width: 1.5u - 1` (key-specific, level 6), so only `matrix_middle_home` becomes 27.5mm wide.
 The wider key grows evenly around its point without moving anything else, so it overlaps `matrix_ring_home` by 3.75mm.
-And `pinky.rows.top: $unset` takes the `top` row away from the pinky column alone, which leaves the pinky with two keys and the zone with eight.
+And `pinky.rows.top: $unset` drops the pinky's `top` key, so the zone has eight keys instead of nine.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
