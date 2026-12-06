@@ -126,7 +126,6 @@ pcbs.main.footprints:
 ```
 
 Ergogen merges `mirror` onto the rest of `params` with the same rules as [inheritance](./preprocessing.md), so you only need to list what changes.
-The footprint gets the merged parameters with the `mirror` key omitted.
 
 After both outlines and footprints are placed, only some fine-tuning is left for Ergogen to do:
 
