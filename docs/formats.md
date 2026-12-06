@@ -56,8 +56,9 @@ my-board/
 Ergogen reads the bundled config just like a standalone config file.
 When you make an archive, zip the contents of `my-board` so the config sits at the top of the bundle.
 
-Ergogen names each file in `footprints/`, `templates/`, or `outlines/` after its path inside that folder, minus the extension, so sub-folders become part of the name.
-For footprints and templates, Ergogen cuts the name at the first dot, so a file called `switch.v2.js` ends up as just `switch`.
+The name you use in your config comes from the path inside `footprints/`, `templates/`, or `outlines/`.
+For outlines, drop the file extension.
+For footprints and templates, stop at the first dot, so `footprints/my/switch.v2.js` goes in the config as `my/switch`.
 If a bundled file shares a name with a built-in one, Ergogen uses the bundled file.
 For example, with `footprints/mx.js` in the bundle, Ergogen uses that footprint wherever the config says `what: mx`.
 
