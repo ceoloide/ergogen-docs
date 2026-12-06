@@ -3,10 +3,10 @@
   <!--
     Choc spacing example (docs/points.md, Zones > Examples), exported to docs/assets/points_choc.png.
     Traced from Ergogen v4.3.0 output (points/points.yaml) for the config on the page:
-      units: { $default_spread: cx, $default_padding: cy, $default_width: cx - 1, $default_height: cy - 1 }
+      points.key: { spread: cx, padding: cy, width: cx - 1, height: cy - 1 }
       points.zones.matrix: { columns: { pinky, ring, middle }, rows: { bottom, home } }
     Ergogen mm to SVG px: px = 88.4 + 6.0*x, py = 193.0 - 6.0*y (SVG Y points down).
-    Line weights, colours and markers follow helpers/zone_layout.svg.
+    Line weights, colors and markers follow helpers/zone_layout.svg.
   -->
   <rect id="background" x="0" y="0" width="600" height="343" fill="#ffffff"/>
   <g id="mx-grid-19mm" fill="none" stroke="#cccccc" stroke-width="2" stroke-linecap="square">
