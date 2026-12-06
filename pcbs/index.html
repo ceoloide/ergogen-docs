@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">PCBs | Ergogen docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ceoloide.github.io/ergogen-docs/pcbs"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="PCBs | Ergogen docs"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/ergogen-docs/img/ergogen.png"><link data-rh="true" rel="canonical" href="https://ceoloide.github.io/ergogen-docs/pcbs"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/pcbs" hreflang="en"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/pcbs" hreflang="x-default"><link rel="stylesheet" href="/ergogen-docs/assets/css/styles.c626e90c.css">
-<script src="/ergogen-docs/assets/js/runtime~main.af6c428f.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/runtime~main.46644d3b.js" defer="defer"></script>
 <script src="/ergogen-docs/assets/js/main.cbb80f8e.js" defer="defer"></script>
 </head>
 <body>
@@ -135,24 +135,35 @@ And while they don&#x27;t have to modify the Ergogen codebase to achieve this (s
 <p>As you saw in the previous section, the <code>body</code> function of a footprint gets a <code>parsed_params</code> object from which it can use the pre-parsed, footprint-specific, and potentially overridden parameter values declared in its <code>params</code> section, plus a few other values/functions Ergogen uniformly provides for all footprints:</p>
 <ul>
 <li class="">
-<p><code>ref</code>: The computed reference name of the component. Defined as the designator of the footprint plus a running index suffix. (So, for example, <code>D4</code> for the fourth diode, assuming <code>D</code> is the designator for diodes.)</p>
+<p><code>ref</code>: The component&#x27;s reference name combines the footprint&#x27;s designator with a running number, so the fourth diode is <code>D4</code> if its designator is <code>D</code>.</p>
 </li>
 <li class="">
-<p><code>ref_hide</code>: a boolean flag indicating whether to show the above <code>ref</code> on the silkscreen of the PCB (derived from <code>pcbs.&lt;pcb_name&gt;.references</code>)</p>
+<p><code>ref_hide</code>: This lets the <code>pcbs.&lt;pcb_name&gt;.references</code> setting show or hide each component&#x27;s reference name, like <code>D1</code>, on the silkscreen.
+KiCad prints that name from the footprint&#x27;s <code>fp_text reference</code> line, so put <code>ref_hide</code> in that line, right after the layer:</p>
+<div class="language-js codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-js codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token plain">fp_text reference </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;${parsed_params.ref}&quot;</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token plain">at </span><span class="token number">0</span><span class="token plain"> </span><span class="token number">0</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token plain">layer </span><span class="token constant" style="color:rgb(189, 147, 249)">F</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token property-access maybe-class-name">SilkS</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token plain"> $</span><span class="token punctuation" style="color:rgb(248, 248, 242)">{</span><span class="token plain">parsed_params</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token property-access">ref_hide</span><span class="token punctuation" style="color:rgb(248, 248, 242)">}</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token function" style="color:rgb(80, 250, 123)">effects</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token function" style="color:rgb(80, 250, 123)">font</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token plain">size </span><span class="token number">1.27</span><span class="token plain"> </span><span class="token number">1.27</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token plain">thickness </span><span class="token number">0.15</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><br></div></code></pre></div></div>
+<p>With <code>references: false</code> (the default), Ergogen fills in <code>hide</code>, so the line ends up with <code>(layer F.SilkS) hide</code> and KiCad hides <code>D1</code>.
+With <code>references: true</code>, Ergogen fills in nothing, and <code>D1</code> shows.</p>
 </li>
 <li class="">
 <p><code>x</code>/<code>y</code>/<code>r</code>/<code>rot</code>/<code>xy</code>/<code>at</code>: values to help position the footprint where it needs to go.</p>
 <ul>
-<li class=""><code>x</code>/<code>y</code>/<code>r</code> contain plain numbers with the appropriate values for the current point (<code>rot</code> being a deprecated synonym for <code>r</code>),</li>
+<li class=""><code>x</code>/<code>y</code>/<code>r</code> give the current point&#x27;s position and rotation as plain numbers (<code>rot</code> is a deprecated synonym for <code>r</code>), with the sign of <code>y</code> already flipped for KiCad&#x27;s downward Y axis,</li>
 <li class=""><code>xy</code> is a string representation of <code>x</code> and <code>y</code> together, defined as <code>${x} ${y}</code>, and</li>
 <li class=""><code>at</code> is the full <code>at</code> positioning clause expected by KiCad containing all three coordinates, defined as <code>(at ${x} ${y} ${r})</code>.</li>
 </ul>
 </li>
 <li class="">
+<p><code>point</code>: This is the full point Ergogen uses to place the footprint after any <code>adjust</code>, with its <code>x</code>, <code>y</code>, <code>r</code>, and <code>meta</code>.
+You can read the point&#x27;s name from <code>meta.name</code> or check whether it&#x27;s mirrored with <code>meta.mirrored</code>.
+Ergogen&#x27;s Y axis points up, so <code>point.y</code> has the opposite sign from the flipped <code>y</code> above.</p>
+</li>
+<li class="">
 <p><code>isxy</code>, <code>iaxy</code>, <code>esxy</code>, <code>eaxy</code>: these functions help with positioning sub-elements inside and outside the main <code>module</code>/<code>footprint</code> context. See the next section for details.</p>
 </li>
 <li class="">
-<p><code>local_net</code>: this function helps define nets that are local to each footprint instance - implemented as nets whose names are prefixed by the <code>ref</code>erence of the footprint they&#x27;re local to. For example, the call <code>local_net(&#x27;trace&#x27;)</code> within the a diode footprint with designator <code>D</code> leads to (a properly indexed) <code>D1_trace</code> net object in the first instance, <code>D2_trace</code> in the second, etc. (so that you don&#x27;t have to worry about ambiguous references when using a footprint multiple times).</p>
+<p><code>local_net</code>: This function defines nets local to each footprint instance by prefixing each net name with that instance&#x27;s <code>ref</code>.
+For example, in a diode footprint with designator <code>D</code>, <code>local_net(&#x27;trace&#x27;)</code> returns an indexed net object named <code>D1_trace</code> for the first instance, <code>D2_trace</code> for the second, and so on.
+That keeps net references unambiguous when you reuse the footprint.</p>
 </li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="footprint-coordinates">Footprint Coordinates<a href="#footprint-coordinates" class="hash-link" aria-label="Direct link to Footprint Coordinates" title="Direct link to Footprint Coordinates" translate="no">​</a></h3>
