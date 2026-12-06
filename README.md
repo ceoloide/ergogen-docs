@@ -19,6 +19,8 @@ $ yarn
 $ yarn start
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server. Note that Node.js v17 changed to OpenSSL 3.0, causing a startup error in the current config, which (for the time being) can be circumvented by using `NODE_OPTIONS="--openssl-legacy-provider" yarn start` instead.
+This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server. It needs Node.js 20 or newer.
 
-This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+`yarn build` builds the site for the root of a domain. To build it for a project site such as `https://<owner>.github.io/ergogen-docs/`, set `BASE_URL=/ergogen-docs/` and `SITE_URL=https://<owner>.github.io`.
+
+This website is built using [Docusaurus 3](https://docusaurus.io/), a modern static website generator.
