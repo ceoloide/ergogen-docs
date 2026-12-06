@@ -55,11 +55,17 @@ Ergogen ignores the first part's `operation`, since there's nothing to combine i
 That part simply becomes the starting solid.
 
 If we only want to use an object as a building block for further objects, we can employ the same "start with an underscore" trick we learned at the outlines section to make it "private".
+Ergogen then leaves it out of the output folder unless you run in [debug mode](./formats.md#output), so you can still check a building block on its own.
 
 Individual case parts can again be listed as an object instead of an array, if that's more comfortable for inheritance/reuse (just like for outlines).
 And speaking of outline similarities, the `[+, -, ~]` plus name shorthand is available again.
 First it will try to look up cases, and then outlines by the name given.
 Stacking is omitted as it makes no sense here.
+
+Ergogen writes each case as a [JSCAD script](./formats.md#output), not a mesh, so a slicer can't open it as is.
+To get an STL, load your config in the [web UI](https://ergogen.xyz).
+It converts each case and lists `<name>.stl` for download next to `<name>.jscad`, as long as its STL Preview setting is on (the default).
+If you use the CLI, open the `.jscad` file in [OpenJSCAD v1](https://neorama.de) and export it as STL from there.
 
 ## Examples
 
