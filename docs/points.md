@@ -940,8 +940,8 @@ points.zones:
 </div>
 
 **Step 1**: Ergogen lays out zones in the order we declare them, so by the time it gets to `thumbfan`, every `matrix` key is already a point we can reference.
-We set the `anchor`'s `ref` to `matrix_inner_bottom`, the key marked in green at `[75.75, 9.82, 0°]`.
-With `shift: [-7, -19]`, the thumb fan starts at `[68.75, -9.18, 0°]`, below and slightly left of that key.
+We set the `anchor`'s `ref` to `matrix_inner_bottom`, the key marked in green.
+With `shift: [-7, -19]`, the thumb fan starts below and slightly left of that key.
 Just like with the `matrix`, this blue point is our running column anchor.
 
 </TabItem>
@@ -954,7 +954,7 @@ Just like with the `matrix`, this blue point is our running column anchor.
 
 **Step 2**: We didn't declare any rows for this zone, so each column holds a single key, in the implicit `default` row.
 As with the first `matrix` column, the column anchor stays put.
-The row anchor (red) copies it, so the `near` key lands at `[68.75, -9.18, 0°]`.
+The row anchor (red) copies it, so the `near` key lands exactly on the anchor.
 With the `default` row name trimmed, that key is `thumbfan_near`.
 
 </TabItem>
@@ -966,12 +966,11 @@ With the `default` row name trimmed, that key is `thumbfan_near`.
 </div>
 
 **Step 3**: For the `home` column, we `spread` by 21.25mm instead of the default 19mm, to give the fanned keys a bit more room.
-That takes the column anchor to `[90, -9.18, 0°]` (shown gray).
+That takes the column anchor to the place shown in gray.
 Then `splay: -28` turns the column 28° clockwise around its `origin`.
 We set `origin` to `[-11.75, -9]` from the column anchor.
-The green circle marks the pivot at `[78.25, -18.18]`, just past the bottom right corner of `near` and level with both keys' bottom edges.
+The green circle marks the pivot, just past the bottom right corner of `near` and level with both keys' bottom edges.
 Hinging there keeps `home` clear of `near` as it swings down.
-The column anchor, and with it `thumbfan_home`, ends up at `[92.85, -15.75, -28°]`.
 
 </TabItem>
 <TabItem value="4" label="4">
@@ -982,10 +981,10 @@ The column anchor, and with it `thumbfan_home`, ends up at `[92.85, -15.75, -28�
 </div>
 
 **Step 4**: The `far` column repeats the recipe, starting from the `home` column anchor, which is still turned 28° clockwise.
-So the 21.25mm `spread` follows that tilt and takes us to `[111.61, -25.73, -28°]`.
+So the 21.25mm `spread` follows that tilt.
 We measure `origin` in the same tilted frame.
 With `[-9.5, -9]`, the hinge sits between `home` and `far`, level with their bottom edges and just left of `far`'s bottom left corner.
-Another `splay: -28` turns the column a further 28° clockwise, so `thumbfan_far` ends up at `[111.77, -32.06, -56°]`.
+Another `splay: -28` turns the column a further 28° clockwise.
 
 </TabItem>
 </Tabs>
