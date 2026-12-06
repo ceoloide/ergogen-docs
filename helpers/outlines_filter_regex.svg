@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="360" viewBox="0 0 600 360">
   <!--
-    Outlines filter example "Regexes": which keys `where: /^matrix_.*_home$/` selects.
+    Outlines filter example "Regexes": which keys `where: /matrix_.*_home/` selects.
     Copied from outlines_filter_tags.svg, the template for all five filter figures
     (Tags, Regexes, Negation, Full filters, Combination). Only the selected keys, the
     caption and this comment differ.
@@ -15,7 +15,7 @@
           anchor: {ref: matrix_index_bottom, shift: [0, -u - 4]}
           columns: {tucky: , reachy.key.splay: -15}
       outlines:
-        regex: [{what: rectangle, where: /^matrix_.*_home$/, size: 14}]
+        regex: [{what: rectangle, where: /matrix_.*_home/, size: 14}]
     Points from points/points.yaml (x, y, r in Ergogen coordinates, y-up):
       matrix_pinky_bottom [0, 0, 0]    matrix_pinky_home [0, 19, 0]
       matrix_ring_bottom  [19, 5, 0]   matrix_ring_home  [19, 24, 0]
@@ -101,6 +101,6 @@
         <text y="30">reachy</text>
       </g>
     </g>
-    <text id="caption" class="caption" x="300" y="342">where: /^matrix_.*_home$/</text>
+    <text id="caption" class="caption" x="300" y="342">where: /matrix_.*_home/</text>
   </g>
 </svg>
