@@ -28,30 +28,6 @@ Once it's installed, you can pass an input config and an output folder to the `e
 ergogen input.yaml -o output_folder
 ```
 
-Ergogen reports each stage as it works through the config, then writes the results to the output folder.
-A run on a small config, with the output folder cleaned first, looks like this:
-
-```shell
-ergogen first.yaml -o out --clean
-```
-
-The command prints:
-
-```
-Ergogen v4.3.0 CLI
-
-Interpreting format: YAML
-Preprocessing input...
-Calculating variables...
-Parsing points...
-Generating outlines...
-Modeling cases...
-Scaffolding PCBs...
-Cleaning output folder...
-Writing output to disk...
-Done.
-```
-
 The input doesn't have to be a single YAML file.
 Ergogen takes any of these:
 
@@ -59,7 +35,7 @@ Ergogen takes any of these:
 - a `.zip` or `.ekb` bundle; or
 - a folder laid out like a bundle.
 
-For what each of these looks like, see the [input](./formats.md#input) and [bundles](./formats.md#bundles) sections of the file formats page.
+To know what each of these looks like, see the [input](./formats.md#input) and [bundles](./formats.md#bundles) sections of the file formats page.
 
 Here's the full set of command line options:
 
@@ -75,7 +51,7 @@ Here's the full set of command line options:
 - **`--help`** lists these options.
 - **`--version`** prints the version number.
 
-For which files land in the output folder in each mode, see the [output section](./formats.md#output).
+To know which files land in the output folder in each mode, see the [output section](./formats.md#output).
 
 When a run goes through, `ergogen` exits with `0`.
 Otherwise, the exit code says where it stopped, which comes in handy when you call `ergogen` from a script:
