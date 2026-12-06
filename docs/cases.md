@@ -66,18 +66,39 @@ Stacking is omitted as it makes no sense here.
 <details>
 <summary>Simple Extrusion</summary>
 
+The simplest case is a single extruded outline, such as the flat bottom plate of a sandwich-style case.
+Our `board` outline puts an 18 mm square on each key of a small column-staggered matrix, and `bound: true` bridges the 1 mm gaps between the squares to make one flat shape.
+We extrude it 1.6 mm into the `plate` case, and since `what: outline` is the default, `name` and `extrude` are all the part needs:
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones.matrix:
+  columns:
+    pinky:
+    ring.key.stagger: 5
+    index.key.stagger: 2
+  rows:
+    bottom:
+    home:
+outlines:
+  board:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+cases:
+  plate:
+    - name: board
+      extrude: 1.6
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![The board outline drawn flat, then the same shape extruded into a 1.6 mm slab](./assets/cases_extrusion.png)
 
 </div>
 </TabItem>
