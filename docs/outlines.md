@@ -372,18 +372,45 @@ outlines:
 <details>
 <summary>Negation</summary>
 
+Negation is handy when a part should cover all but a few keys, for example because the pinky column gets its own cutouts in a separate part.
+With the layout from the Tags example, we can use `where: -/pinky/` to leave out the two keys with `pinky` in their names (`matrix_pinky_bottom` and `matrix_pinky_home`).
+Ergogen places a 14 mm square on the other six: the four `ring` and `index` keys of the `matrix` zone and the two thumb keys.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  negation:
+    - what: rectangle
+      where: -/pinky/
+      size: 14
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![The where: -/pinky/ filter highlights six keys in pale red with red borders. The two pinky keys, matrix_pinky_bottom and matrix_pinky_home, keep gray outlines and small crosses](./assets/outlines_filter_negation.png)
 
 </div>
 </TabItem>
