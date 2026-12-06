@@ -107,7 +107,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Three outlines for keys 30 mm apart, showing two separate 14 mm squares, a 60×30 mm rectangle with shaded extra margin, and a 44×14 mm shape joined by explicit binding](./assets/outlines_bind_explicit.png)
+![Three stacked panels: two separate 14 mm squares, a 60×30 mm rectangle with its margin around the keys shaded pale red, and a 44×14 mm shape where two red 8 mm binding strips join the squares](./assets/outlines_bind_explicit.png)
 
 </div>
 </TabItem>
