@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Cases | Ergogen docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ceoloide.github.io/ergogen-docs/cases"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Cases | Ergogen docs"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/ergogen-docs/img/ergogen.png"><link data-rh="true" rel="canonical" href="https://ceoloide.github.io/ergogen-docs/cases"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/cases" hreflang="en"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/cases" hreflang="x-default"><link rel="stylesheet" href="/ergogen-docs/assets/css/styles.c626e90c.css">
-<script src="/ergogen-docs/assets/js/runtime~main.ca7038f6.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/runtime~main.9fba42a0.js" defer="defer"></script>
 <script src="/ergogen-docs/assets/js/main.8bcf88e3.js" defer="defer"></script>
 </head>
 <body>
@@ -31,11 +31,16 @@ So <code>rotate: [0, 0, 90]</code> spins a part in place instead of swinging it 
 Both <code>rotate</code> and <code>shift</code> accept <a class="" href="/ergogen-docs/units">units and formulas</a>, so <code>shift: [1u, 0, 2]</code> slides a wall one <code>u</code> (19 mm by default) along x and lifts it 2 mm.
 Ergogen ignores the first part&#x27;s <code>operation</code>, since there&#x27;s nothing to combine it with yet.
 That part simply becomes the starting solid.</p>
-<p>If we only want to use an object as a building block for further objects, we can employ the same &quot;start with an underscore&quot; trick we learned at the outlines section to make it &quot;private&quot;.</p>
+<p>If we only want to use an object as a building block for further objects, we can employ the same &quot;start with an underscore&quot; trick we learned at the outlines section to make it &quot;private&quot;.
+Ergogen then leaves it out of the output folder unless you run in <a class="" href="/ergogen-docs/formats#output">debug mode</a>, so you can still check a building block on its own.</p>
 <p>Individual case parts can again be listed as an object instead of an array, if that&#x27;s more comfortable for inheritance/reuse (just like for outlines).
 And speaking of outline similarities, the <code>[+, -, ~]</code> plus name shorthand is available again.
 First it will try to look up cases, and then outlines by the name given.
 Stacking is omitted as it makes no sense here.</p>
+<p>Ergogen writes each case as a <a class="" href="/ergogen-docs/formats#output">JSCAD script</a>, not a mesh, so a slicer can&#x27;t open it as is.
+To get an STL, load your config in the <a href="https://ergogen.xyz" target="_blank" rel="noopener noreferrer" class="">web UI</a>.
+It converts each case and lists <code>&lt;name&gt;.stl</code> for download next to <code>&lt;name&gt;.jscad</code>, as long as its STL Preview setting is on (the default).
+If you use the CLI, open the <code>.jscad</code> file in <a href="https://neorama.de" target="_blank" rel="noopener noreferrer" class="">OpenJSCAD v1</a> and export it as STL from there.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="examples">Examples<a href="#examples" class="hash-link" aria-label="Direct link to Examples" title="Direct link to Examples" translate="no">​</a></h2>
 <details class="details_lb9f alert alert--info details_b_Ee" data-collapsed="true"><summary>Simple Extrusion</summary><div><div class="collapsibleContent_i85q"><p>The simplest case is a single extruded outline, such as the flat bottom plate of a sandwich-style case.
 Our <code>board</code> outline puts an 18 mm square on each key of a small column-staggered matrix, and <code>bound: true</code> bridges the 1 mm gaps between the squares to make one flat shape.
