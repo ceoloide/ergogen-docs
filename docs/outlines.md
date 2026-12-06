@@ -590,9 +590,8 @@ Now let's see how those `<part>`s are made.
 
 Each part has the following common attributes:
 
-- **`what`** tells Ergogen which shape to place (`outline` by default, so a part with only a `name` reuses an existing outline).
-  Valid values are the [shapes](#shapes) `rectangle`, `circle`, `polygon`, `outline`, `path`, `hull`, and `svg`, plus the names of the built-in library outlines and of any outlines from a bundle.
-  If we misspell a `what` value, Ergogen's error message lists every valid name.
+- **`what`**: declares *what* shape we want to place (`outline` by default, so a part with only a `name` reuses an existing outline).
+  Valid values are the [shapes](#shapes) `rectangle`, `circle`, `polygon`, `outline`, `path`, `hull`, and `svg`, plus the names of the built-in library outlines and of any outlines from a [bundle](./formats.md#bundles).
 
 - **`where`**: declares *where* we want to place those shapes &ndash; this is where we can use the previously discussed filters.
 
@@ -609,15 +608,14 @@ Options include:
     :::
 
 - **`bound`**: boolean value, representing whether we want to activate binding on the shapes or not.
-If `false` (the default), the shapes are placed as-is.
-If `true`, the corresponding binding rectangles are added to each relevant side of each shape and the results union'ed.
+  If `false` (the default), the shapes are placed as-is.
+  If `true`, the corresponding binding rectangles are added to each relevant side of each shape and the results union'ed.
 
 - **`asym`**: the field is a companion to the `where` filter and represents how filtering should treat mirrored points.
   The same values are available that we've discussed in the [Mirroring](./points.md#mirroring) section &ndash; the canonical choices are `source`/`clone`/`both`.
 
   - The default `source` returns the points the filter matches, as they are.
     Mirrored points can match as well, so a broad filter such as `true`, a tag, or a regex that also fits `mirror_` names picks up both halves.
-    Its `left` alias is just another name for `source`, not "left half only".
 
   - `clone` returns the mirror images of the points the filter matches.
     If a filter matches both halves of a mirrored pair, only the source half gets cloned.
@@ -632,7 +630,6 @@ If `true`, the corresponding binding rectangles are added to each relevant side 
 
 - **`adjust`**: a relative anchor by which to adjust the position of each shape &ndash; similarly to the key-level `adjust` attribute.
   Ergogen evaluates it once per matched point, starting from that point, so a shift follows each point's rotation.
-  We can also use the shape's own units (`sx` and `sy` for a rectangle, `r` for a circle).
 
   :::tip
   This field makes it possible to place shapes not only **at** certain filtered points, but also **below** or **next to** those points.
