@@ -835,7 +835,6 @@ The polygon's `points` form a chain: the first `shift` starts from `matrix_pinky
 points:
   zones:
     matrix:
-      key.tags: [alpha]
       columns:
         pinky:
         ring.key.stagger: 5
@@ -844,7 +843,6 @@ points:
         bottom:
         home:
     thumbs:
-      key.tags: [thumb]
       anchor:
         ref: matrix_index_bottom
         shift: [0, -u - 4]
