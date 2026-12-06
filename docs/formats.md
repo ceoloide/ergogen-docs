@@ -104,11 +104,11 @@ Here's which files each mode writes:
 If a normal run would write no files, Ergogen prints a message and tries again in debug mode, without immediately failing.
 :::
 
-Here's what to expect when you open each kind of file:
+Here's what to expect when you open these files:
 
-- **DXF and SVG**: positive Y points up, [just like in Ergogen](./points.md).
-  A key at `[0, 19]` keeps those coordinates when you open the DXF in CAD, while the SVG shifts the outline to fit its frame.
+- **DXF and SVG**: the DXF keeps [Ergogen's coordinates](./points.md), so a square centered on a key at `[0, 19]` stays centered there when you open it in CAD.
+  The SVG shifts the outline to fit its frame but keeps it right side up.
 - **`points.yaml`**: Ergogen lists every point by name and includes its `x`, `y`, rotation `r`, and full `meta`.
-- **JSCAD**: each case is an OpenJSCAD v1-style script with a `main()` function that builds the case, not a ready-to-print mesh.
-- **KiCad PCB**: Ergogen writes only the `.kicad_pcb`, with the footprints, nets, and outlines in place but no tracks (see the [PCBs section](./pcbs.md)).
-  There's no schematic or project file.
+- **JSCAD**: each case is an OpenJSCAD v1-style script that builds the case in `main()`, not a ready-to-print mesh.
+- **KiCad PCB**: Ergogen writes just the `.kicad_pcb`, with no schematic or project file.
+  It has the footprints, nets, and outlines in place, ready for [routing](./pcbs.md).
