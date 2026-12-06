@@ -69,7 +69,7 @@ When the bundle is a folder, Ergogen follows symbolic links to other folders, wh
 
 ## Output
 
-Ergogen writes its results into the output folder (`output` unless you pass `-o`), with a sub-folder for each kind of result.
+Ergogen writes the results from a standalone config or a bundle to the output folder (`output` unless you pass `-o`), with a sub-folder for each kind of result.
 A normal run of a config with a `board` outline, a `plate` case, and a `main` PCB gives us:
 
 ```text
@@ -84,9 +84,8 @@ output/
 
 All 2D output is in millimeters.
 
-Two flags add more files.
 Use `--svg` for a quick look at your outlines in a browser.
-Debug mode (`-d` or `--debug`) lets you check where your keys landed and what changed during preprocessing.
+Debug mode (`-d` or `--debug`) lets you check where your keys landed and what changed during [preprocessing](./preprocessing.md).
 Here's which files each mode writes:
 
 | File | Default | `--svg` | `--debug` |
@@ -96,9 +95,9 @@ Here's which files each mode writes:
 | `outlines/<name>.yaml` (MakerJS model) | no | no | yes |
 | `cases/<name>.jscad` | yes | yes | yes |
 | `pcbs/<name>.kicad_pcb` | yes | yes | yes |
-| `source/raw.txt`, `source/canonical.yaml` (config before and after preprocessing) | no | no | yes |
+| `source/raw.txt`, `source/canonical.yaml` | no | no | yes |
 | `points/units.yaml`, `points/points.yaml` | no | no | yes |
-| `points/demo.dxf`, `demo.svg`, `demo.yaml` (points drawing) | no | no | yes |
+| `points/demo.dxf`, `points/demo.svg`, `points/demo.yaml` (points drawing) | no | no | yes |
 | "Private" outlines, cases, and PCBs (names starting with `_`) | no | no | yes |
 
 :::note
