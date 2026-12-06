@@ -724,7 +724,6 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     :::
 
 - **`hull`** wraps one outline around a group of keys, such as a whole half with its thumb cluster, without listing every corner the way a `polygon` would.
-  The [upstream examples](https://github.com/ergogen/ergogen/blob/v4.3.0/test/outlines/hull.yaml) have more hulls to try, including mirrored points and extra-wide keys.
 
   - **`points`** is the mandatory list of anchors to wrap, usually just point names.
     They chain like `polygon` points, so an item without a `ref` starts from the previous one.
@@ -831,7 +830,6 @@ We list the seven keys around the edge of our layout and leave out `matrix_ring_
 points:
   zones:
     matrix:
-      key.tags: [alpha]
       columns:
         pinky:
         ring.key.stagger: 5
@@ -840,7 +838,6 @@ points:
         bottom:
         home:
     thumbs:
-      key.tags: [thumb]
       anchor:
         ref: matrix_index_bottom
         shift: [0, -u - 4]
