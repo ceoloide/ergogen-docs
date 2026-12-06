@@ -56,9 +56,20 @@ Valid values follow CSS standards, so `num` applies to all directions, `num_x` h
 ### Automatic
 
 To spare us the `bind` declaration whenever possible, Ergogen offers an `autobind` key-level attribute as well.
-Its value is a single number (`10` by default), and the relevant directions are calculated automatically (by looking at intra- and inter-column bounding boxes).
+Its value is a single number in millimeters (`10` by default) that sets how far each key grows.
+Ergogen works out the directions from the key's place in its column and from the columns next to it.
 Basically, if we want bound shapes, we only need to say so (by setting `bound: true`, see [below](#common-attributes)) in most cases &ndash; or specify a larger `autobind` value once if `10` wasn't enough to bridge the gaps.
+
+Within a column, each key binds up if there's a key above it and down if there's a key below it.
+For sideways binding, Ergogen looks at the columns declared right before and after this one.
+A key binds towards a neighboring column if its `y` position falls within that column's range, from its lowest key to its highest.
+This stops a key that hangs below a staggered neighbor from growing into the empty space beside it.
+Ergogen only compares columns within one zone, and a mirrored zone counts as a zone of its own.
+So a thumb cluster in its own zone won't autobind to the matrix, and the two halves of a mirrored board won't autobind to each other.
+
 And if autobinding fails for a more complex shape, we can always fall back to explicit `bind` declarations.
+Autobinding fills only the directions that `bind` leaves at `-1` (no bind), so a key with `bind: [-1, 5, -1, -1]` keeps its right side at `5` and lets Ergogen work out the other three.
+To turn autobinding off for a key altogether, set its `autobind` to `0`.
 
 ### Examples
 
@@ -123,20 +134,43 @@ outlines:
 <details>
 <summary>Autobind</summary>
 
-autobind explanation/illustration
+We place the same 14 mm squares on six staggered keys in both outlines.
+In `bound`, we set `bound: true` and let Ergogen pick which sides grow.
+`plain` comes out as six separate squares, and `bound` as a single 52×40 mm shape.
+That's the same overall size as the six squares, since none of the outer sides grow.
+In the Visualization tab, a red arrow marks each side that Ergogen grew.
+The bottom pinky key sits lower than every ring key, so it doesn't bind right.
+The bottom ring key binds left instead and closes that gap.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones.matrix:
+  columns:
+    pinky:
+    ring.key.stagger: 5
+    index.key.stagger: 2
+  rows:
+    bottom:
+    home:
+outlines:
+  plain:
+    - what: rectangle
+      where: true
+      size: 14
+  bound:
+    - what: rectangle
+      where: true
+      size: 14
+      bound: true
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Six separate 14 mm squares on a staggered block, and the same squares autobound into one outline, with a red arrow on each side that grew](./assets/outlines_autobind.png)
 
 </div>
 </TabItem>
