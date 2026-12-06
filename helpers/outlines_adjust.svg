@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="540" viewBox="0 0 600 540">
+  <!--
+    Outlines example "Adjustments": adjust, expand, fillet and scale, each in its own outline.
+    Traced from Ergogen v4.3.0 output (run with -d) for the shared outlines base points
+    (matrix zone of pinky/ring/index x bottom/home with ring.key.stagger 5 and index.key.stagger 2,
+    thumbs zone anchored at matrix_index_bottom shifted [0, -u - 4], reachy.key.splay -15), and:
+      outlines:
+        _keys:    [{what: rectangle, where: /^matrix_/, size: 18, bound: true}]
+        adjusted: [{what: rectangle, where: matrix_pinky_bottom, size: [10, 6], adjust.shift: [0.5 sx, -u]}]
+        expanded: [{what: outline, name: _keys, expand: 3)}]
+        filleted: [{what: outline, name: _keys, fillet: 2}]
+        half:     [{what: outline, name: _keys, scale: 0.5}]
+    Points from points/points.yaml (x, y in Ergogen coordinates, y-up, all r = 0):
+      matrix_pinky_bottom [0, 0]    matrix_pinky_home [0, 19]
+      matrix_ring_bottom  [19, 5]   matrix_ring_home  [19, 24]
+      matrix_index_bottom [38, 7]   matrix_index_home [38, 26]
+    The thumb keys are not matched by /^matrix_/, so they are not drawn.
+    Geometry from the engine's outline models (absolute Ergogen millimeters, y-up):
+      _keys     56 x 44, x -9..47, y -9..35
+      adjusted  10 x 6, x 0..10, y -22..-16: sx = 10 and u = 19 (units.yaml), so the shift
+                [0.5 sx, -u] is [5, -19] from matrix_pinky_bottom. Without adjust, the same
+                rectangle would sit at x -5..5, y -3..3.
+      expanded  62 x 50, x -12..50, y -12..38, round joints (radius 3) on the 8 convex corners;
+                the concave corners stay sharp, and the two 2 mm steps are swallowed.
+      filleted  56 x 44, radius 2 on 8 of the 12 corners; the four corners at the two 2 mm steps
+                ((28, -4), (28, -2), (29, 35), (29, 33)) stay sharp.
+      half      28 x 22, x -4.5..23.5, y -4.5..17.5: every coordinate of _keys halved,
+                about [0, 0] (matrix_pinky_bottom).
+
+    Colors: keys for context light gray #d9d9d9, original or "before" geometry gray #b5b5b5,
+    result black 1.6 px drawn on top, the change (shift vector, offset, radius, scale guides)
+    red #ff2626. Point marker gray #808080, as in the points figures.
+
+    Drawing units: each panel's "mm" group is in Ergogen millimeters, y-up, through
+    translate(74, 164) scale(4, -4): px = 74 + 4x, py = 164 - 4y inside the panel.
+    The common frame is x -12..50 and y -22..38 (the expanded outline and the adjusted
+    rectangle), which is panel px 26..274 and 12..252 in every panel.
+    Strokes use non-scaling-stroke, so their widths are in px. Annotations are in panel px.
+    The fillet inset magnifies the corner at (47, 35) 4 times (16 px per mm), centered on
+    (46, 34): inset px = 202 + 16 (x - 46), 84 - 16 (y - 34).
+    Top panels are 300 x 290 px at (0, 0) and (300, 0), captions at y = 278. The bottom panels
+    only need y -9..35, so they are 300 x 250 px at (0, 290) and (300, 290), captions at y = 238.
+    The [0, 0] label in the scale panel sits above the marker, between the two upper guides.
+    Export at 600 x 540 with headless Chrome.
+  -->
+  <defs>
+    <style>
+      .key { fill: none; stroke: #d9d9d9; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .before { fill: none; stroke: #b5b5b5; stroke-width: 1.6; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+      .result { fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+      .change { fill: none; stroke: #ff2626; stroke-width: 1.4; }
+      .guide { fill: none; stroke: #ff2626; stroke-width: 1; stroke-dasharray: 4 3; }
+      .head { fill: #ff2626; stroke: none; }
+      .lens { fill: none; stroke: #b5b5b5; stroke-width: 1; }
+      .link { fill: none; stroke: #c8c8c8; stroke-width: 1; stroke-dasharray: 4 3; }
+      .caption { font-family: sans-serif; font-size: 16px; fill: #000000; text-anchor: middle; }
+      .label { font-family: sans-serif; font-size: 13px; fill: #ff2626; text-anchor: middle; }
+      .note { font-family: sans-serif; font-size: 13px; fill: #000000; text-anchor: middle; }
+    </style>
+    <g id="point">
+      <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#808080" stroke-width="1.6" />
+      <line x1="0" y1="-2" x2="0" y2="-8" stroke="#808080" stroke-width="2.2" />
+    </g>
+    <path id="keys" d="M -9 -9 L 9 -9 L 9 -4 L 28 -4 L 28 -2 L 47 -2 L 47 35 L 29 35 L 29 33 L 10 33 L 10 28 L -9 28 Z" vector-effect="non-scaling-stroke" />
+    <clipPath id="inset_clip">
+      <circle cx="202" cy="84" r="40" />
+    </clipPath>
+  </defs>
+  <rect id="background" width="600" height="540" fill="#ffffff" />
+
+  <!-- adjust: the 10 x 6 rectangle without adjust (gray) and shifted by [0.5 sx, -u] = [5, -19] (black) -->
+  <g id="panel_adjust" transform="translate(0, 0)">
+    <g id="adjust_mm" transform="translate(74, 164) scale(4, -4)">
+      <rect class="key" x="-9" y="-9" width="18" height="18" /><!-- matrix_pinky_bottom -->
+      <rect class="key" x="-9" y="10" width="18" height="18" /><!-- matrix_pinky_home -->
+      <rect class="key" x="10" y="-4" width="18" height="18" /><!-- matrix_ring_bottom -->
+      <rect class="key" x="10" y="15" width="18" height="18" /><!-- matrix_ring_home -->
+      <rect class="key" x="29" y="-2" width="18" height="18" /><!-- matrix_index_bottom -->
+      <rect class="key" x="29" y="17" width="18" height="18" /><!-- matrix_index_home -->
+      <rect class="before" x="-5" y="-3" width="10" height="6" />
+    </g>
+    <use xlink:href="#point" x="74" y="164" />
+    <!-- shift vector from (74, 164) to the adjusted center (94, 240) -->
+    <line class="change" x1="75.8" y1="170.8" x2="91.7" y2="231.3" />
+    <polygon class="head" points="94,240 95.6,230.3 87.8,232.3" />
+    <g transform="translate(74, 164) scale(4, -4)">
+      <rect class="result" x="0" y="-22" width="10" height="6" />
+    </g>
+    <text class="caption" x="150" y="278">adjust.shift: [0.5 sx, -u]</text>
+  </g>
+
+  <!-- expand: _keys (gray) and the outline 3 mm outside it with round joints (black) -->
+  <g id="panel_expand" transform="translate(300, 0)">
+    <g transform="translate(74, 164) scale(4, -4)">
+      <use xlink:href="#keys" class="before" />
+    </g>
+    <!-- 3 mm dimension at x = 0, between y = -9 (py 200) and y = -12 (py 212) -->
+    <line class="change" x1="74" y1="186" x2="74" y2="226" />
+    <polygon class="head" points="74,200 70.5,192 77.5,192" />
+    <polygon class="head" points="74,212 70.5,220 77.5,220" />
+    <text class="label" x="74" y="242">3</text>
+    <g transform="translate(74, 164) scale(4, -4)">
+      <path class="result" d="M -9 -12 L 9 -12 A 3 3 0 0 1 12 -9 L 12 -7 L 28 -7 A 3 3 0 0 1 30.8284 -5 L 47 -5 A 3 3 0 0 1 50 -2 L 50 35 A 3 3 0 0 1 47 38 L 29 38 A 3 3 0 0 1 26.1716 36 L 10 36 A 3 3 0 0 1 7 33 L 7 31 L -9 31 A 3 3 0 0 1 -12 28 L -12 -9 A 3 3 0 0 1 -9 -12 Z" />
+    </g>
+    <text class="caption" x="150" y="278">expand: 3)</text>
+  </g>
+
+  <!-- fillet: _keys (gray) and the filleted outline (black), with the corner at (47, 35) magnified -->
+  <g id="panel_fillet" transform="translate(0, 290)">
+    <g transform="translate(74, 164) scale(4, -4)">
+      <use xlink:href="#keys" class="before" />
+      <path id="filleted" class="result" d="M -7 -9 L 7 -9 A 2 2 0 0 1 9 -7 L 9 -6 A 2 2 0 0 0 11 -4 L 28 -4 L 28 -2 L 45 -2 A 2 2 0 0 1 47 0 L 47 33 A 2 2 0 0 1 45 35 L 29 35 L 29 33 L 12 33 A 2 2 0 0 1 10 31 L 10 30 A 2 2 0 0 0 8 28 L -7 28 A 2 2 0 0 1 -9 26 L -9 -7 A 2 2 0 0 1 -7 -9 Z" />
+    </g>
+    <!-- lens around the corner (46, 34) -> (258, 28), 2.5 mm radius, linked to the inset -->
+    <circle class="lens" cx="258" cy="28" r="10" />
+    <line class="link" x1="254.1" y1="18.8" x2="186.5" y2="47.1" />
+    <line class="link" x1="267.2" y1="31.9" x2="238.9" y2="99.5" />
+    <circle cx="202" cy="84" r="40" fill="#ffffff" stroke="#b5b5b5" stroke-width="1" />
+    <g clip-path="url(#inset_clip)">
+      <g transform="translate(202, 84) scale(16, -16) translate(-46, -34)">
+        <path class="before" d="M 40 35 L 47 35 L 47 28" />
+        <!-- radius 2 from the arc center (45, 33) to the middle of the arc -->
+        <line x1="45" y1="33" x2="46.4142" y2="34.4142" stroke="#ff2626" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+        <path class="result" d="M 40 35 L 45 35 A 2 2 0 0 0 47 33 L 47 28" />
+      </g>
+      <circle cx="186" cy="100" r="2.2" fill="#ff2626" />
+    </g>
+    <text class="label" x="190" y="84">2</text>
+    <text class="caption" x="150" y="238">fillet: 2</text>
+  </g>
+
+  <!-- scale: _keys (gray) and the half-size result (black), scaled about [0, 0] -->
+  <g id="panel_scale" transform="translate(300, 290)">
+    <g transform="translate(74, 164) scale(4, -4)">
+      <use xlink:href="#keys" class="before" />
+    </g>
+    <!-- guides from [0, 0] (74, 164) to the outer corners of _keys, through the corners of half -->
+    <line class="guide" x1="74" y1="164" x2="38" y2="200" />
+    <line class="guide" x1="74" y1="164" x2="262" y2="172" />
+    <line class="guide" x1="74" y1="164" x2="262" y2="24" />
+    <line class="guide" x1="74" y1="164" x2="38" y2="52" />
+    <g transform="translate(74, 164) scale(4, -4)">
+      <path class="result" d="M -4.5 -4.5 L 4.5 -4.5 L 4.5 -2 L 14 -2 L 14 -1 L 23.5 -1 L 23.5 17.5 L 14.5 17.5 L 14.5 16.5 L 5 16.5 L 5 14 L -4.5 14 Z" />
+    </g>
+    <use xlink:href="#point" x="74" y="164" />
+    <text class="note" x="86" y="140">[0, 0]</text>
+    <text class="caption" x="150" y="238">scale: 0.5</text>
+  </g>
+</svg>
