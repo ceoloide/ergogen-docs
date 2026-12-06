@@ -431,9 +431,7 @@ Ergogen's outlines are made of MakerJS `line`, `arc`, and `circle` paths (fillet
 - `name`: Ergogen takes the PCB name from the config.
 - `version`: Ergogen takes the PCB version from the [`meta` block](./metadata.md).
 - `author`: Ergogen takes the PCB author from the [`meta` block](./metadata.md).
-- `nets`: This array holds every net on the PCB, using the same net objects that footprints get for their `net` parameters.
-  The empty net `""` comes first at index `0`.
-  Use `parts.nets.join('\n')` to get one `(net ...)` line per net.
+- `nets`: This array holds every net on the PCB as the same net objects that footprints get for their `net` parameters, starting with the empty net `""` at index `0`.
 - `footprints`: This array holds every precomputed footprint in its final text form (see [Footprints](#footprints) above).
 - `outlines`: This object holds every precomputed shape from `convert_outline`, formatted as `{name: text, ...}`.
 - `custom`: This field holds any other parameters you set in `pcbs.<pcb_name>.params`.
