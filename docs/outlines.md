@@ -799,7 +799,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
 Some shapes are easier to draw than to piece together from parts, such as a logo for the case or a plate cutout we reuse on every board.
 If the config lives in a bundle, we can save these shapes as `.svg` or `.js` files in its `outlines/` folder and place them by name, just like a built-in shape.
-To know which name each file gets, see the [Bundles](./formats.md#bundles) section.
+To know how a bundle is laid out and which name each file gets, see the [Bundles](./formats.md#bundles) section.
 
 For an SVG outline, Ergogen reads the `d` data of each `<path>` element as millimeters.
 A part that places the outline takes the same options as an [`svg`](#shapes) part, apart from `paths`, which the file provides.
@@ -817,7 +817,7 @@ module.exports = (config, name, points, outlines, units) => {
     // config holds the part's own keys (where, bound, and the other common ones are already gone)
     const [rx, ry] = config.radius || [10, 5]
     return [point => {
-        // draw around [0, 0]; Ergogen moves the shape to the point afterwards
+        // draw around [0, 0]; Ergogen rotates and moves the shape onto the point afterwards
         const model = new makerjs.models.Ellipse(rx, ry)
         const bbox = makerjs.measure.modelExtents(model)
         return [model, {low: bbox.low, high: bbox.high}]
@@ -828,7 +828,7 @@ module.exports = (config, name, points, outlines, units) => {
 Saved as `outlines/oval.js`, it places a 24 by 12 millimeter ellipse on each point of a part with `what: oval` and `radius: [12, 6]`.
 Ergogen calls the outer function once per part, then the inner one for each point the part's `where` selects.
 The bounding box tells `bound` where the shape's edges are.
-On a mirrored point, `point.meta.mirrored` is `true`, so the function can check it and flip the shape.
+Unlike an SVG outline, a JavaScript shape doesn't flip on mirrored points by itself, so the function has to check `point.meta.mirrored` and flip an asymmetric shape on its own.
 
 If we call Ergogen from our own JavaScript instead of the CLI, `ergogen.inject('outline', name, fn)` registers the same kind of function without a bundle.
 
