@@ -63,6 +63,10 @@ Otherwise, the exit code says where it stopped, which comes in handy when you ca
 
 ### For development
 
+:::info
+Ergogen needs Node.js 24 or newer.
+:::
+
 If you want to sneak a peek of the features being developed on the cutting edge, or would like to contribute stuff, you can clone the repo locally by:
 
 ```shell
@@ -71,9 +75,26 @@ cd ergogen
 npm install
 ```
 
+The clone starts on `develop`, the default branch, where new work lands first.
+
 To use this local copy, you would call `node src/cli.js` instead of the global `ergogen` command.
 So the above example would change to:
 
 ```shell
 node src/cli.js input.yaml -o output_folder
 ```
+
+To run the tests, use:
+
+```shell
+npm test
+```
+
+For a coverage report as well, use `npm run coverage` instead.
+It prints a summary table and writes a browsable HTML report to the `coverage` folder.
+
+If you'd like to contribute a change, the [contributions](https://github.com/ergogen/ergogen#contributions) section of the README asks for three things, so the Git history stays linear and the test suite comprehensive:
+
+- Keep the commits a straight chain.
+- Rebase them on the current `develop`.
+- Keep the test coverage at 100%.
