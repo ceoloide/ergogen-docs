@@ -1118,7 +1118,6 @@ outlines:
 <summary>Adjustments</summary>
 
 We nudge a small rectangle off its key with `adjust`, then use `expand`, `fillet`, and `scale` on one bound block of keys for a plate edge, rounded corners, and a half-size preview.
-Each attribute gets its own outline, since `scale`, `expand`, and `fillet` act on [everything built so far](#common-attributes) in an outline.
 `0.5 sx` is half the rectangle's own width, so `adjust` moves it 5 millimeters to the right of `matrix_pinky_bottom` and one `u` down.
 The 56×44 millimeter `_keys` block grows to 62×50 in `expanded`, with round joints from the [`3)` shorthand](#syntactic-sugar), and shrinks to 28×22 in `half`.
 
@@ -1129,7 +1128,6 @@ The 56×44 millimeter `_keys` block grows to 62×50 in `expanded`, with round jo
 points:
   zones:
     matrix:
-      key.tags: [alpha]
       columns:
         pinky:
         ring.key.stagger: 5
@@ -1138,7 +1136,6 @@ points:
         bottom:
         home:
     thumbs:
-      key.tags: [thumb]
       anchor:
         ref: matrix_index_bottom
         shift: [0, -u - 4]
