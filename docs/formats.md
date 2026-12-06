@@ -6,8 +6,7 @@ sidebar_position: 9
 
 ## Input
 
-Most configs are YAML, but Ergogen reads JSON and JavaScript too (see the [config overview](./config-overview.md) for how it tells them apart).
-Here's the same single-zone config in all three, starting with YAML:
+This YAML config places one key in the `matrix` zone:
 
 ```yaml
 points:
@@ -21,7 +20,7 @@ In JSON, the empty zone is written as `{}`:
 {"points": {"zones": {"matrix": {}}}}
 ```
 
-In JavaScript, a `module.exports` assignment won't work, so the code `return`s the config instead:
+Here's the JavaScript version (an assignment to `module.exports` won't work):
 
 ```js
 const zones = {matrix: {}}
