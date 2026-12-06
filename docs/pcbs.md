@@ -160,20 +160,109 @@ Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-p
 <details>
 <summary>Simple Keys + MCU</summary>
 
+Here we put a switch and a diode at every key of a small mirrored board, plus a ProMicro between the two halves.
+Each half has three columns and two rows, and the `board` outline (the key rectangles plus a bridge) becomes the edge cut.
+The bridge and the controller both sit at the average of the two index home keys, right on the mirror line.
+Without rotation, the ProMicro's USB port would face the left index key, and the plug would hit that key.
+So `adjust` turns the controller 90° clockwise (`rotate: -90`) to point the port up at the top edge, and the bridge is 36 mm tall to fit it.
+
+The switch and diode nets come from templating.
+`{{colrow}}` is different at every key, so each switch and its diode share a net of their own, like `pinky_home`.
+`{{col.name}}` and `{{row}}` repeat along a column or a row, so they form the matrix: every pinky switch connects to `pinky`, and every home-row diode to `home`.
+The diodes use the same points as the switches, so `adjust` shifts each one 4.7 mm down, below the switch's two pins.
+
+On the mirrored half, `colrow` gets a `mirror_` prefix, so those pairs get nets of their own too (`mirror_pinky_home`).
+`{{col.name}}` and `{{row}}` stay the same, though, and the matrix needs a different column and row pair at every key.
+So the switches set `to` again under `mirror`, which Ergogen uses on mirrored points, to give the right half its own column nets, like `mirror_pinky`.
+Both halves share the `bottom` and `home` row nets.
+The footprints themselves aren't flipped, which is why the pins sit in the same spot on both halves.
+
+The `promicro` footprint takes one net parameter per pin, so the controller's `params` put the six column nets and the two row nets on eight of its pins.
+
+Here's the full config, with the placed footprints in the Visualization tab:
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+  mirror:
+    ref: matrix_index_bottom
+    distance: 3u
+outlines:
+  _keys:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  _bridge:
+    - what: rectangle
+      where:
+        aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+      size: [3u, 36]
+  board:
+    - _keys
+    - _bridge
+pcbs:
+  main:
+    outlines:
+      edge:
+        outline: board
+    footprints:
+      keys:
+        what: mx
+        where: /matrix_/
+        params:
+          from: "{{colrow}}"
+          to: "{{col.name}}"
+          mirror:
+            to: "mirror_{{col.name}}"
+      diodes:
+        what: diode
+        where: /matrix_/
+        adjust:
+          shift: [0, -4.7]
+        params:
+          from: "{{colrow}}"
+          to: "{{row}}"
+      mcu:
+        what: promicro
+        where:
+          aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+        adjust:
+          rotate: -90
+        params:
+          P21: pinky
+          P20: ring
+          P19: index
+          P18: mirror_index
+          P15: mirror_ring
+          P14: mirror_pinky
+          P16: bottom
+          P10: home
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Un-routed PCB for a mirrored board: an edge cut around both halves, a switch with a diode below its pins at every key, a ProMicro between the halves with its USB port facing up, and one enlarged pinky home key with its pinky_home, pinky, and home nets](./assets/pcbs_simple.png)
 
 </div>
+
+The gray dashed guides point to the enlarged pinky home key.
+Inside the inset, the dashed lines show what will connect when we route the board.
+`pinky_home` joins the switch and diode, while `pinky` and `home` continue to the rest of the matrix.
+
 </TabItem>
 </Tabs>
 
