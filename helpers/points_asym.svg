@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- "Asymmetry" example in docs/points.md, exported to docs/assets/points_asym.png.
      Traced from Ergogen v4.3.0 output (points/points.yaml) for that config, at 3.0 px per mm
-     so both halves and their ghosts fit the 600 px width. Line weights, colours and the label font
+     so both halves and their ghosts fit the 600 px width. Line weights, colors and the label font
      match the other points_*.png figures. Key strokes sit just inside each 18 mm keycap so the
      1 mm gaps stay visible at this scale. Coordinates were computed from those numbers with a script. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="225" viewBox="0 0 600 225">
