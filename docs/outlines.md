@@ -815,8 +815,8 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 
 A hull gives us one outline around a whole half, a quick starting point for a plate or case.
 We list the seven keys around the edge of our layout and leave out `matrix_ring_bottom`, since it ends up inside all three hulls anyway.
-`wrap` keeps the defaults and `centers` sets `extend: false` to run through the key centers.
-`tight` lowers `concavity` to `30`, so it dips in between the `pinky` column and the thumb keys, and again beside the `index` column.
+`wrap` keeps the defaults, which already dip in beside the `index` column, and `centers` sets `extend: false` to run through the key centers.
+`tight` lowers `concavity` to `30`, so it also dips in between the `pinky` column and the thumb keys.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -838,7 +838,9 @@ points:
         shift: [0, -u - 4]
       columns:
         tucky:
-        reachy.key.splay: -15
+        reachy.key:
+          spread: 21
+          splay: -15
 outlines:
   wrap:
     - what: hull
@@ -878,7 +880,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Three panels over the same eight keys drawn as gray squares, with red dots on the seven listed keys: wrap draws a black hull around the key squares, centers draws a smaller black hull through the red dots, and tight follows the wrap hull but dips in between the pinky column and the thumb keys and beside the index column](./assets/outlines_hull.png)
+![Three panels over the same eight keys drawn as gray squares, with red dots on the seven listed keys: wrap draws a black hull around the key squares that dips in beside the index column, centers draws a smaller black hull through the red dots, and tight follows the wrap hull but also dips in between the pinky column and the thumb keys](./assets/outlines_hull.png)
 
 </div>
 </TabItem>
