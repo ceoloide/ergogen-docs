@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Outlines | Ergogen docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ceoloide.github.io/ergogen-docs/outlines"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Outlines | Ergogen docs"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/ergogen-docs/img/ergogen.png"><link data-rh="true" rel="canonical" href="https://ceoloide.github.io/ergogen-docs/outlines"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/outlines" hreflang="en"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/outlines" hreflang="x-default"><link rel="stylesheet" href="/ergogen-docs/assets/css/styles.c626e90c.css">
-<script src="/ergogen-docs/assets/js/runtime~main.9c24ac78.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/runtime~main.f6b01c41.js" defer="defer"></script>
 <script src="/ergogen-docs/assets/js/main.e04cbc09.js" defer="defer"></script>
 </head>
 <body>
@@ -154,7 +154,8 @@ Additionally, it is going to be available for further outline declarations to us
 <p>Each part has the following common attributes:</p>
 <ul>
 <li class="">
-<p><strong><code>what</code></strong>: declares <em>what</em> shape we want to place – see <a href="#shapes" class="">Shapes</a>.</p>
+<p><strong><code>what</code></strong>: declares <em>what</em> shape we want to place (<code>outline</code> by default, so a part with only a <code>name</code> reuses an existing outline).
+Valid values are the <a href="#shapes" class="">shapes</a> <code>rectangle</code>, <code>circle</code>, <code>polygon</code>, <code>outline</code>, <code>path</code>, <code>hull</code>, and <code>svg</code>, plus the names of the built-in library outlines and of any outlines from a <a class="" href="/ergogen-docs/formats#bundles">bundle</a>.</p>
 </li>
 <li class="">
 <p><strong><code>where</code></strong>: declares <em>where</em> we want to place those shapes – this is where we can use the previously discussed filters.</p>
@@ -180,7 +181,7 @@ Options include:</p>
 </li>
 <li class="">
 <p><strong><code>bound</code></strong>: boolean value, representing whether we want to activate binding on the shapes or not.
-If <code>false</code>, the shapes are placed as-is.
+If <code>false</code> (the default), the shapes are placed as-is.
 If <code>true</code>, the corresponding binding rectangles are added to each relevant side of each shape and the results union&#x27;ed.</p>
 </li>
 <li class="">
@@ -188,10 +189,13 @@ If <code>true</code>, the corresponding binding rectangles are added to each rel
 The same values are available that we&#x27;ve discussed in the <a class="" href="/ergogen-docs/points#mirroring">Mirroring</a> section – the canonical choices are <code>source</code>/<code>clone</code>/<code>both</code>.</p>
 <ul>
 <li class="">
-<p>The default <code>source</code> only returns the points matched by the filter.</p>
+<p>The default <code>source</code> returns the points the filter matches, as they are.
+Mirrored points can match as well, so a broad filter such as <code>true</code>, a tag, or a regex that also fits <code>mirror_</code> names picks up both halves.</p>
 </li>
 <li class="">
-<p><code>clone</code> returns only the mirrored versions of the points that would be matched by the filter.</p>
+<p><code>clone</code> returns the mirror images of the points the filter matches.
+If a filter matches both halves of a mirrored pair, only the source half gets cloned.
+So <code>where: true</code> with <code>asym: clone</code> gives just the mirrored half.</p>
 </li>
 <li class="">
 <p><code>both</code> returns both the regular matches and their mirror images.</p>
@@ -201,16 +205,19 @@ On the other hand, the mirror check is permissive for regular filters, including
 </ul>
 </li>
 <li class="">
-<p><strong><code>adjust</code></strong>: a relative anchor by which to adjust the position of each shape – similarly to the key-level <code>adjust</code> attribute.</p>
+<p><strong><code>adjust</code></strong>: a relative anchor by which to adjust the position of each shape – similarly to the key-level <code>adjust</code> attribute.
+Ergogen evaluates it once per matched point, starting from that point, so a shift follows each point&#x27;s rotation.</p>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>tip</div><div class="admonitionContent_BuS1"><p>This field makes it possible to place shapes not only <strong>at</strong> certain filtered points, but also <strong>below</strong> or <strong>next to</strong> those points.</p></div></div>
 </li>
 <li class="">
-<p><strong><code>scale</code></strong>: an optional multiplier by which to scale the resulting shape.
-The default is <code>1</code> for no scaling.</p>
+<p><strong><code>scale</code></strong> multiplies the size of the whole outline built so far, earlier parts included (<code>1</code> by default, for no scaling).
+Ergogen scales about <code>[0, 0]</code>, so shapes away from it move as well.
+At <code>scale: 2</code>, a shape centered 30 millimeters to the right of <code>[0, 0]</code> doubles in size, and its center moves to 60 millimeters to the right of <code>[0, 0]</code>.</p>
 </li>
 <li class="">
-<p><strong><code>expand</code></strong>: a number in mm&#x27;s by which to expand (or shrink, if the number is negative) the current outline.
-Differs from <code>scale</code>ing because it draws and external (or internal) &quot;outline&quot; for the starting shape, thereby usually changing the shape itself, too, not just its size.
+<p><strong><code>expand</code></strong> grows the outline by the given distance in millimeters, after any <code>scale</code>.
+A negative value shrinks it.
+Unlike <code>scale</code>, it draws a new boundary outside (or inside) the starting shape, so it usually changes the shape as well as its size.
 For more info, see the relevant <a href="https://maker.js.org/docs/advanced-drawing/#Expanding%20paths" target="_blank" rel="noopener noreferrer" class="">Maker.JS docs</a>.</p>
 </li>
 <li class="">
@@ -222,9 +229,12 @@ For more info, see the relevant <a href="https://maker.js.org/docs/advanced-draw
 </ul>
 </li>
 <li class="">
-<p><strong><code>fillet</code></strong>: this number (if greater than the default zero) triggers a filleting operation on the (almost-)completed part and rounds its corners with the given radius.
+<p><strong><code>fillet</code></strong> rounds the outline&#x27;s corners when the radius is greater than the default of <code>0</code>.
+Ergogen applies it last, after <code>scale</code> and <code>expand</code>.
 If the radius is larger than either of the corner&#x27;s neighboring line segments, that corner is skipped.</p>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>tip</div><div class="admonitionContent_BuS1"><p>Once a corner is filleted, it won&#x27;t be filleted again, so it&#x27;s safe to apply a <code>fillet</code> with increasingly smaller radii to catch every sharp corner if desired.</p></div></div>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>tip</div><div class="admonitionContent_BuS1"><p>To round (or scale, or expand) just one part, build it in its own outline first, then add that outline as a part.
+Making that outline <a href="#syntactic-sugar" class="">&quot;private&quot;</a> keeps it out of the exports.</p></div></div>
 </li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="shapes">Shapes<a href="#shapes" class="hash-link" aria-label="Direct link to Shapes" title="Direct link to Shapes" translate="no">​</a></h3>
