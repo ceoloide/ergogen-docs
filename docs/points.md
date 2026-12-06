@@ -493,7 +493,7 @@ These are the following:
   Its default value is `10` (also overrideable with the `$default_autobind` internal variable).
 
 - **`tags`**:
-  Use `tags` to label a group of keys (say, the thumb cluster) so that one [filter](./outlines.md#filtering) can select them all.
+  Labels a group of keys (say, the thumb cluster) so that one [filter](./outlines.md#filtering) can select them all.
   The value can be an ***array of strings*** or an ***object*** whose keys count as the tags.
   Keys start with no tags, and tags never change a key's position.
 

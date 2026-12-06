@@ -50,13 +50,8 @@ The fully customizable way to add binding to points is through the key-level att
 bind: num | [num_x, num_y] | [num_t, num_r, num_b, num_l] # defer to autobind by default
 ```
 
-To recap, key-level declaration means that `bind` should be specified in the `points` section, benefiting from the same extension process every key-level attribute does.
+To recap, `bind` is a [key-level attribute](./points.md#keys), so it should be specified in the `points` section, benefiting from the same extension process every key-level attribute does.
 Valid values follow CSS standards, so `num` applies to all directions, `num_x` horizontally, `num_y` vertically, and the `t`/`r`/`b`/`l` versions to top/right/bottom/left, respectively.
-
-:::note
-Both `bind` and `autobind` are listed with the other key-level attributes in [Keys](./points.md#keys).
-Ergogen uses them only to grow the shapes it places here, so the points keep their positions.
-:::
 
 ### Automatic
 
@@ -165,15 +160,10 @@ What about strings, then?
 At their simplest, strings just compare the given value against the name of each key and check for straight equality.
 Since names are unique, this makes it easy to single out a point, but nothing more. How do we get "real" subsets?
 
-Enter the `tags` key-level attribute.
+Enter the [`tags`](./points.md#keys) key-level attribute.
 It can be either an array (containing string tags, or "labels" that should apply to the given point), or an object (in which case the keys from its key/value pairs count).
 Arrays are probably more readable, while objects might be more easily extendable via inheritance or preprocessing.
 Use whichever form makes sense.
-
-:::note
-`tags` leaves the layout unchanged.
-Ergogen reads it only when filtering points to build outlines or place PCB footprints.
-:::
 
 By default, string filters consider not only the name of each key but their tags, too.
 And combining their basic exact matching behavior with a non-unique field leads to easy subset selection. Yay!
