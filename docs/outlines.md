@@ -744,8 +744,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
   - **`paths`** is the mandatory path data, either one string or a list of them.
     Ergogen merges the entries of a list into one shape, but keeps the sub-paths of a single string as drawn (that's how we cut holes).
-    Every path has to be closed, or Ergogen stops with `SVG paths need to be closed shapes`.
-    Each path must start with `M` or `m`, and the `M`, `L`, `H`, `V`, `C`, `S`, `Q`, `T`, `A`, and `Z` commands all work in upper or lower case.
+    Every path has to be closed.
 
   - **`origin`** defaults to `[0, 0]`, so the drawing's own `0 0` lands on each point.
     To pick a different spot, we write its y coordinate with the opposite sign, since SVG's y axis points down while Ergogen's points up.
