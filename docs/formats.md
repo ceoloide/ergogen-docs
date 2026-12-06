@@ -102,5 +102,5 @@ Here's which files each mode writes:
 
 :::note
 If a normal run would write no files, Ergogen prints `Output would be empty, rerunning in debug mode...` and tries again in debug mode.
-That way, if our config only has `points` so far, we can still see where the keys landed.
+For example, if our config only has `points` so far, Ergogen writes the `source/` and `points/` files.
 :::
