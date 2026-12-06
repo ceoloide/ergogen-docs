@@ -9,7 +9,13 @@ import TabItem from '@theme/TabItem';
 
 ## Overview
 
-TODO points -> outlines illustration
+<div style={{textAlign: 'center'}}>
+
+![Six points, an 18 mm square at each point, the squares bound and added into one outline, and that outline with a 14 mm switch hole subtracted at each point](./assets/outlines_overview.png)
+
+We place an 18 mm square at each point, bind and add the squares to make one outline, and subtract a 14 mm square at each point to cut the switch holes.
+
+</div>
 
 Once the raw points are available, we often want to turn them into solid, continuous outlines.
 We do this by selecting an arbitrary subset of points and placing shapes there to form a part, and then use boolean operations (i.e., addition, subtraction, or intersection) to combine parts into a final outline to export.
