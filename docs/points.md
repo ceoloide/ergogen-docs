@@ -92,11 +92,10 @@ In a full, object anchor declaration, the following fields can be used:
   Two methods are available:
 
   - **`average`** is the default, so the `method` can be omitted.
-    It averages the parts' `x`/`y` coordinates *and* their `r` rotation (with no parts at all, the result is `[0, 0, 0°]`).
+    It averages the parts' `x`/`y` coordinates *and* their `r` rotation.
   - **`intersect`** takes exactly two parts and draws a line through each, along the direction it's facing.
     The result is where the two lines cross, always facing up (0°).
-    Each line reaches 1000 mm in either direction from its part.
-    Ergogen stops with an error if the parts are parallel, or if their lines would only meet beyond that reach.
+    Each line only reaches 1000 mm either way from its part, so the two lines have to cross within that range.
 
 - **`orient`** is a kind of pre-rotation, meaning it happens before any shifting is done.
   The value can be:
@@ -268,10 +267,6 @@ Both face up and inwards.
 The lines through those parts cross at `[0, 10, 0°]`, which becomes our starting point.
 
 From that starting point, we `shift` another 10 mm up and `rotate` 180° to land at `[0, 20, 180°]`.
-
-If the lines never meet, Ergogen stops with an error that names the anchor.
-For a zone named `matrix`, the error reads `The points under "points.zones.matrix.anchor.aggregate.parts" do not intersect!`
-A third part is an error too: `Intersect expects exactly two parts, but it got 3!`
 
 <Tabs>
 <TabItem value="config" label="Config" default>

@@ -2,7 +2,7 @@
 <!--
   Intersect aggregate example (docs/points.md, "Intersecting").
   Exported to docs/assets/anchor_intersect.png at 500x581.
-  Each panel is a group centred on Ergogen [0, 0]; the grid square spans +/-20 mm,
+  Each panel is a group centered on Ergogen [0, 0]; the grid square spans +/-20 mm,
   so 1 mm = 3.95 px in both X and Y. Markers: ring plus tick, tick = +Y heading.
   Parts: [-10, 0, -45deg] (green), [10, 0, 45deg] (blue).
   Intersection: [0, 10, 0deg]. After shift/rotate: [0, 20, 180deg].
