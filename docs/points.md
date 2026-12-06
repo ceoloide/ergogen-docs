@@ -149,8 +149,8 @@ In a full, object anchor declaration, the following fields can be used:
 
 ### Examples
 
-<details><summary>Basic</summary>
-<p>
+<details>
+<summary>Basic</summary>
 
 To get the gist of what's happening, take a look at the following anchor config and its visualization.
 It first orients itself 45°, then it shift "one to the right", but since its orientation is now 45°, "right" means "up and to the right" along the diagonal line.
@@ -176,11 +176,10 @@ anchor:
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Follow-the-dots</summary>
-<p>
+<details>
+<summary>Follow-the-dots</summary>
 
 We can now turn towards multi-anchors, which are just regular anchors in an array.
 Arrays in YAML are denoted by using the dash (`-`) notation and an extra level of indent.
@@ -215,11 +214,10 @@ anchor:
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Averaging</summary>
-<p>
+<details>
+<summary>Averaging</summary>
 
 Here we can see how to aggregate two existing points.
 `left` is at `[-1, 0, -90°]`, marked green, while `right` is at `[1, 0, 90°]`, marked blue.
@@ -251,11 +249,10 @@ anchor:
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Affecting</summary>
-<p>
+<details>
+<summary>Affecting</summary>
 
 Let's say we have an existing point at `[-1, 0, 45°]`, fittingly named `existing`, and we want a new point "facing the other way".
 It would be easy to add 180° to its rotation, if we knew it &ndash; but as we saw in previous examples, some coordinate values are not exactly round numbers and using them would be easier through calculation.
@@ -286,11 +283,10 @@ anchor:
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Resisting</summary>
-<p>
+<details>
+<summary>Resisting</summary>
 
 Let's take the same starting point we have in the Averaging example, only now the existing points are not separate, but mirror images of each other, named `left` at `[-1,0,-90°]` (green) and `mirror_left` at `[1,0,90°]` (blue).
 Read more on [mirroring](#mirroring) later.
@@ -336,7 +332,6 @@ anchor_3:
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 <br />
@@ -832,8 +827,8 @@ Once we have an existing zone (`matrix`), we can anchor further zones to it &nda
 
 ### Examples
 
-<details><summary>Choc spacing</summary>
-<p>
+<details>
+<summary>Choc spacing</summary>
 
 arst neio
 
@@ -854,11 +849,10 @@ arst neio
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Row overrides</summary>
-<p>
+<details>
+<summary>Row overrides</summary>
 
 arst neio
 
@@ -879,11 +873,10 @@ arst neio
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Column arcs</summary>
-<p>
+<details>
+<summary>Column arcs</summary>
 
 arst neio
 
@@ -904,7 +897,6 @@ arst neio
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 <br />
@@ -1002,8 +994,8 @@ This should be generic enough to describe any ergo layout, yet hopefully easy en
 
 ### Examples
 
-<details><summary>Zone-level adjustment</summary>
-<p>
+<details>
+<summary>Zone-level adjustment</summary>
 
 arst neio
 
@@ -1024,11 +1016,10 @@ arst neio
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Post-adjustment zones</summary>
-<p>
+<details>
+<summary>Post-adjustment zones</summary>
 
 arst neio
 
@@ -1049,11 +1040,10 @@ arst neio
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Asymmetry</summary>
-<p>
+<details>
+<summary>Asymmetry</summary>
 
 arst neio
 - don't forget a key-level mirror example here, too
@@ -1075,5 +1065,4 @@ arst neio
 </TabItem>
 </Tabs>
 
-</p>
 </details>

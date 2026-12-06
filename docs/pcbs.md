@@ -2,6 +2,9 @@
 sidebar_position: 8
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # PCBs
 
 ## Overview
@@ -105,8 +108,8 @@ Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-p
 
 ## Examples
 
-<details><summary>Simple Keys + MCU</summary>
-<p>
+<details>
+<summary>Simple Keys + MCU</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -125,7 +128,6 @@ Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-p
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 <br />
