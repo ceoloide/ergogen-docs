@@ -14,19 +14,20 @@ points:
     matrix:
 ```
 
-In JSON, the empty zone is written as `{}`:
+The same config in JSON uses `{}` for the empty `matrix` entry:
 
 ```json
 {"points": {"zones": {"matrix": {}}}}
 ```
 
-Here's the JavaScript version (an assignment to `module.exports` won't work):
+And here it is in JavaScript:
 
 ```js
 const zones = {matrix: {}}
 return {points: {zones}}
 ```
 
+An assignment to `module.exports` won't work.
 The CLI log names the format Ergogen picked, such as `Interpreting format: YAML` (JSON shows up as YAML too) or `Interpreting format: JS`.
 
 - bundles
