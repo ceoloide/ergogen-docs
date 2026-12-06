@@ -233,7 +233,7 @@ And combining their basic exact matching behavior with a non-unique field leads 
 
 But wait, there's more!
 If the string is surrounded by `/`s (slashes), it's interpreted as a regex, and exact matching changes to pattern matching.
-So we might not even *need* tags for, say, differentiating zones because we know that key names by default are formatted as `zone_column_row` so we can just say something like `/^matrix_.*/` to filter any key whose name starts with the substring `matrix_`.
+So we might not even *need* tags for, say, differentiating zones because we know that key names by default are formatted as `zone_column_row` so we can just say something like `/matrix_/` to filter any key whose name contains the substring `matrix_`.
 The usual regex flags are also supported if specified after the trailing slash, so feel free to use case-insensitive, multiline, or even unicode expressions should the need arise.
 
 Finally, if it would be easier to select what we **don't** want instead of what we **do** want, filters support negation if prefixed by a `-` (minus).
@@ -320,18 +320,45 @@ outlines:
 <details>
 <summary>Regexes</summary>
 
+Using the same layout as the Tags example, we can select the `matrix` home row without adding a tag by setting `where: /matrix_.*_home/`.
+Here `.*` stands for any column name between the zone and the row.
+Ergogen places a 14 mm square on each of the three matching keys: `matrix_pinky_home`, `matrix_ring_home`, and `matrix_index_home`.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  regex:
+    - what: rectangle
+      where: /matrix_.*_home/
+      size: 14
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![The eight keys of the layout drawn as gray squares, with the three home-row keys matrix_pinky_home, matrix_ring_home, and matrix_index_home filled pale red because the filter where: /matrix_.*_home/ selects them](./assets/outlines_filter_regex.png)
 
 </div>
 </TabItem>
