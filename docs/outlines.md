@@ -739,11 +739,6 @@ With this, let's see a list of what actual shapes we can place, what extra attri
   - **`symmetric`** makes the hull depend only on where the points are, not on the order we list them in (`true` by default).
     So mirrored points give a mirrored hull.
 
-    :::caution
-    Configs that used `hull` before v4.3.0 can come out slightly different now.
-    Set `symmetric: false` to get the old shape back.
-    :::
-
 
 
 
