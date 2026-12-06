@@ -69,15 +69,37 @@ When the bundle is a folder, Ergogen follows symbolic links to other folders, wh
 
 ## Output
 
-- points
-    - raw input
-    - canonical yaml
-    - demo visualization
-- outlines
-    - dxf, svg
-- cases
-    - jscad (for now)
-- pcbs
-    - kicad_pcb
-        - unrouted
-        - no schema, project...
+Ergogen writes the results from a standalone config or a bundle to the output folder (`output` unless you pass `-o`), with a sub-folder for each kind of result.
+A normal run of a config with a `board` outline, a `plate` case, and a `main` PCB gives us:
+
+```text
+output/
+├── outlines/
+│   └── board.dxf
+├── cases/
+│   └── plate.jscad
+└── pcbs/
+    └── main.kicad_pcb
+```
+
+All 2D output is in millimeters.
+
+Use `--svg` for a quick look at your outlines in a browser.
+Debug mode (`-d` or `--debug`) lets you check where your keys landed and what changed during [preprocessing](./preprocessing.md).
+Here's which files each mode writes:
+
+| File | Default | `--svg` | `--debug` |
+| --- | --- | --- | --- |
+| `outlines/<name>.dxf` | ✅ | ✅ | ✅ |
+| `outlines/<name>.svg` | ❌ | ✅ | ✅ |
+| `outlines/<name>.yaml` (MakerJS model) | ❌ | ❌ | ✅ |
+| `cases/<name>.jscad` | ✅ | ✅ | ✅ |
+| `pcbs/<name>.kicad_pcb` | ✅ | ✅ | ✅ |
+| `source/raw.txt`, `source/canonical.yaml` | ❌ | ❌ | ✅ |
+| `points/units.yaml`, `points/points.yaml` | ❌ | ❌ | ✅ |
+| `points/demo.dxf`, `points/demo.svg`, `points/demo.yaml` (points drawing) | ❌ | ❌ | ✅ |
+| "Private" outlines, cases, and PCBs (names starting with `_`) | ❌ | ❌ | ✅ |
+
+:::note
+If a normal run would write no files, Ergogen prints a message and tries again in debug mode, without immediately failing.
+:::
