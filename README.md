@@ -1,7 +1,7 @@
 # Ergogen documentation
 
 This repository contains the documentation for [Ergogen](https://github.com/ergogen/ergogen).  
-Read the [published documentation](https://ceoloide.github.io/ergogen-docs/).
+Read the [published documentation](https://docs.ergogen.xyz).
 
 ### Contributing
 
