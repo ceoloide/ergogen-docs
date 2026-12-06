@@ -119,7 +119,7 @@ The points are a small matrix of three columns and two rows, and `mirror` copies
 `board` combines `_keys` and `_bridge` into the outline of the whole keyboard.
 `_wall` is `board` grown by 3 mm on every side, which becomes the outer edge of the case.
 `_holes` puts a 14 mm square, the usual switch cutout, on every key.
-`_mcu` is a 20 mm wide, 40 mm tall rectangle around the controller, which sits in the middle of the bridge with its USB port facing the top edge.
+`_mcu` is a 20 mm wide, 40 mm tall rectangle around a Pro Micro controller (about 18 × 33 mm), which sits in the middle of the bridge with its USB port facing the top edge.
 `adjust` shifts it 4 mm up, so that it runs past that edge.
 
 The `unibody` case then carves the tray out of these outlines in four parts:
@@ -127,7 +127,7 @@ The `unibody` case then carves the tray out of these outlines in four parts:
 1. We extrude `_wall` 8 mm to make a solid block.
 2. We extrude `board` 6.4 mm, shift it up 1.6 mm, and subtract it to leave a 1.6 mm floor and a 3 mm wall all around.
 3. We extrude `_holes` 1.6 mm and subtract it to cut all twelve switch holes through the floor.
-4. We extrude `_mcu` 8 mm and subtract it to open a window through the floor for the controller and a slot through the top wall for its USB cable.
+4. We extrude `_mcu` 8 mm and subtract it to open a window through the floor for the controller and a slot through the wall along the top edge for its USB cable.
 
 The pocket ends exactly at the top of the block (1.6 + 6.4 = 8), so the tray is open on top.
 Put together, the config looks like this:
