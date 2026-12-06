@@ -40,7 +40,8 @@ cases:
 ```
 
 When the `what` is `outline`, `name` specifies which outline to import onto the xy plane, while `extrude` specifies how much it should be extruded along the z axis.
-An `extrude` of `0` counts as unset, so it gives the default 1 mm instead of a flat part.
+An `extrude` of `0` isn't a valid height.
+To leave a part out, mark it [`$skip: true`](./preprocessing.md#parameterization) instead.
 
 When the `what` is `case`, `name` specifies which case to reuse.
 Ergogen builds cases from top to bottom, so that case has to appear earlier in the config.
