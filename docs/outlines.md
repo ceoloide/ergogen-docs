@@ -507,6 +507,28 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     Both options are available for flexibility, feel free to use either (or both in conjunction, if appropriate).
     :::
 
+- **`svg`** draws a shape from SVG path data, so a logo, a name plate, or a curved cutout that would be awkward as a `polygon` can come straight from a vector editor.
+  We copy the `d` attribute of a `<path>` from the exported file, and one unit of path data is one millimeter.
+
+  - **`paths`** is the mandatory path data, either one string or a list of them.
+    Ergogen merges the entries of a list into one shape, but keeps the sub-paths of a single string as drawn (that's how we cut holes).
+    Every path has to be closed, or Ergogen stops with `SVG paths need to be closed shapes`.
+    Each path must start with `M` or `m`, and the `M`, `L`, `H`, `V`, `C`, `S`, `Q`, `T`, `A`, and `Z` commands all work in upper or lower case.
+
+  - **`origin`** defaults to `[0, 0]`, so the drawing's own `0 0` lands on each point.
+    To pick a different spot, we write its y coordinate with the opposite sign, since SVG's y axis points down while Ergogen's points up.
+    For example, `origin: [5, -2]` centers a 10 by 4 millimeter rectangle drawn from `0 0`.
+
+  - **`flip_horizontally`** and **`flip_vertically`** default to `false`.
+    Set either to `true` to flip the drawing around its `origin`, left to right or upside down.
+
+  - **`resist`** defaults to `false`, so Ergogen flips the shape left to right on mirrored points, like the rest of the mirrored half.
+    Set `resist: true` to keep it as drawn, which is what text and logos usually want.
+    The shape still follows the point's position and rotation either way.
+
+  - **`accuracy`** sets how closely Ergogen follows Bézier curves and elliptical arcs, and by default it scales with the size of each curve.
+    Set a smaller positive distance in millimeters for a closer fit (and slower unions).
+
 
 
 
@@ -641,6 +663,47 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 <div style={{textAlign: 'center'}}>
 
 <!-- ![name](./assets/file.png) -->
+
+</div>
+</TabItem>
+</Tabs>
+
+</p>
+</details>
+
+<details><summary>SVG</summary>
+<p>
+
+This example puts a blocky "L" on a key and on its mirror image, the way we'd add an initial or a logo to both halves of a split.
+`origin: [4, -6]` centers the 8 by 12 millimeter drawing on each point.
+On the mirrored point, `flipped` gets a backwards "L", while `as_drawn` sets `resist: true` to keep it facing the right way.
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+points:
+  zones.matrix:
+  mirror: 10
+outlines:
+  flipped:
+    - what: svg
+      where: true
+      paths: M 0 0 H 2 V 10 H 8 V 12 H 0 Z
+      origin: [4, -6]
+  as_drawn:
+    - what: svg
+      where: true
+      paths: M 0 0 H 2 V 10 H 8 V 12 H 0 Z
+      origin: [4, -6]
+      resist: true
+```
+
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+<div style={{textAlign: 'center'}}>
+
+![Three panels: the black L on gray SVG axes with y pointing down and a green dot at (4, 6), which the config writes as origin: [4, -6]; the L on a point and a flipped blue copy on its mirror across a dashed gray axis; and the same pair with the blue copy unflipped by resist: true](./assets/outlines_svg.png)
 
 </div>
 </TabItem>
