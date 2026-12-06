@@ -483,7 +483,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
   - **`radius`**: The radius of the circle to place. Mandatory. Introduces `r` as a unit.
 
-- **`polygon`** draws a custom shape from a list of corner points, for when a rectangle or circle won't do (say, a plate with one clipped corner).
+- **`polygon`**: A custom polygon.
 
   - **`points`**: Mandatory array of anchors, representing the points of the polygon.
     Each item of the array is a regular anchor &ndash; the only difference is that if its `ref` is unspecified, the polygon's previous point will be assumed (to simulate a continuous chain).
