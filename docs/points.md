@@ -89,11 +89,14 @@ In a full, object anchor declaration, the following fields can be used:
   - a `parts` array containing the sub-anchors we want to aggregate, and 
   - a `method` string to indicate *how* we want to aggregate them.
 
-  The only method implemented so far is `average`, which is the default anyway, so the `method` can be omitted for now.
+  Two methods are available:
 
-  :::note
-  Averaging applies to both the `x`/`y` coordinates *and* the `r` rotation.
-  :::
+  - **`average`** is the default, so the `method` can be omitted.
+    It averages the parts' `x`/`y` coordinates *and* their `r` rotation (with no parts at all, the result is `[0, 0, 0°]`).
+  - **`intersect`** takes exactly two parts and draws a line through each, along the direction it's facing.
+    The result is where the two lines cross, always facing up (0°).
+    Each line reaches 1000 mm in either direction from its part.
+    Ergogen stops with an error if the parts are parallel, or if their lines would only meet beyond that reach.
 
 - **`orient`** is a kind of pre-rotation, meaning it happens before any shifting is done.
   The value can be:
@@ -246,6 +249,51 @@ anchor:
 <div style={{textAlign: 'center'}}>
 
 ![Anchor averaging example](./assets/anchor_average.png)
+
+</div>
+</TabItem>
+</Tabs>
+
+</p>
+</details>
+
+<details><summary>Intersecting</summary>
+<p>
+
+Averaging lands us between the parts, but sometimes we want the spot two parts are *pointing at* instead, like where the center lines of two splayed columns would meet.
+That's what `method: intersect` is for.
+This time, the parts are sub-anchors rather than existing points.
+The green part ends up at `[-10, 0, -45°]` and the blue one at `[10, 0, 45°]`.
+Both face up and inwards.
+The lines through those parts cross at `[0, 10, 0°]`, which becomes our starting point.
+
+From that starting point, we `shift` another 10 mm up and `rotate` 180° to land at `[0, 20, 180°]`.
+
+If the lines never meet, Ergogen stops with an error that names the anchor.
+For a zone named `matrix`, the error reads `The points under "points.zones.matrix.anchor.aggregate.parts" do not intersect!`
+A third part is an error too: `Intersect expects exactly two parts, but it got 3!`
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+anchor:
+  aggregate:
+    method: intersect
+    parts:
+      - shift: [-10, 0]
+        rotate: -45
+      - shift: [10, 0]
+        rotate: 45
+  shift: [0, 10]
+  rotate: 180
+```
+
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+<div style={{textAlign: 'center'}}>
+
+![Anchor intersect example: lines through two angled parts cross at the result, which is then shifted up and turned around](./assets/anchor_intersect.png)
 
 </div>
 </TabItem>
