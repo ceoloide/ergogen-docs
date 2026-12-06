@@ -532,13 +532,11 @@ These are the following:
   For a more in-depth explanation, check the [outlines section](./outlines.md).
   The value can be a number (uniform reach in every direction), an array of two numbers (horizontal/vertical reach), or an array of four numbers (top, right, bottom, and left reach, respectively &ndash; similarly to how CSS would assign things).
   The default is no bind (represented by `-1`, to differentiate from `0` length reaches).
-  After layout, Ergogen uses autobind to fill in every direction left unset, so the final metadata shows four numbers.
 
 - **`autobind`**:
   Enables automatically assigned binding in relevant direction to combine traditional keywells.
   For a more in-depth explanation, check the [outlines section](./outlines.md).
   Its default value is `10` (also overrideable with the `$default_autobind` internal variable).
-  Setting it to `0` switches automatic binding off for that key, leaving its `bind` exactly as written.
 
 - **`tags`**:
   Labels a group of keys (say, the thumb cluster) so that one [filter](./outlines.md#filtering) can select them all.
