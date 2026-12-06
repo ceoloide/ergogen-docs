@@ -23,10 +23,11 @@
       tight   77.023 x 62.023 mm, 12 corners
 
     Drawing units: each panel's "keys" group is in millimeters, y-down (SVG y = -Ergogen y),
-    scaled 2.4 px per mm with the Ergogen origin (matrix_pinky_bottom) at panel px (29, 100).
+    scaled 2.2 px per mm with the Ergogen origin (matrix_pinky_bottom) at panel px (35, 98).
     Ergogen rotations are counterclockwise, so r = -15 becomes rotate(15) here.
     Strokes use non-scaling-stroke, so their widths are in px.
-    Panels are 200 px wide, at x = 0, 200 and 400; the drawing spans px 7..193, py 16..165.
+    Panels are 200 px wide, at x = 0, 200 and 400; the drawing spans px 14..185, py 20..158,
+    which leaves about 30 px between neighboring panels.
     Export at 600 x 210 with headless Chrome.
   -->
   <defs>
@@ -58,27 +59,27 @@
   </defs>
   <rect id="background" width="600" height="210" fill="#ffffff" />
   <g id="panel_wrap">
-    <g transform="translate(29, 100) scale(2.4)">
+    <g transform="translate(35, 98) scale(2.2)">
       <use xlink:href="#keys" />
       <use xlink:href="#dots" />
       <polygon class="hull" points="29,25 63.364,27.023 68.023,9.636 47,-35 29,-35 10,-33 -9,-28 -9,9" />
     </g>
-    <text class="caption" x="100" y="196">wrap (defaults)</text>
+    <text class="caption" x="100" y="190">wrap (defaults)</text>
   </g>
   <g id="panel_centers" transform="translate(200, 0)">
-    <g transform="translate(29, 100) scale(2.4)">
+    <g transform="translate(35, 98) scale(2.2)">
       <use xlink:href="#keys" />
       <use xlink:href="#dots" />
       <polygon class="hull" points="38,16 57,16 38,-26 19,-24 0,-19 0,0" />
     </g>
-    <text class="caption" x="100" y="196">centers (extend: false)</text>
+    <text class="caption" x="100" y="190">centers (extend: false)</text>
   </g>
   <g id="panel_tight" transform="translate(400, 0)">
-    <g transform="translate(29, 100) scale(2.4)">
+    <g transform="translate(35, 98) scale(2.2)">
       <use xlink:href="#keys" />
       <use xlink:href="#dots" />
       <polygon class="hull" points="9,9 29,25 47,25 63.364,27.023 68.023,9.636 50.636,4.977 47,-17 47,-35 29,-35 10,-33 -9,-28 -9,9" />
     </g>
-    <text class="caption" x="100" y="196">tight (concavity: 30)</text>
+    <text class="caption" x="100" y="190">tight (concavity: 30)</text>
   </g>
 </svg>
