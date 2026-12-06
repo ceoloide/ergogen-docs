@@ -1,3 +1,5 @@
+const {existsSync} = require('node:fs');
+const path = require('node:path');
 const {themes} = require('prism-react-renderer');
 
 // With JSDoc @type annotations, IDEs can provide config autocompletion
@@ -17,6 +19,7 @@ const {themes} = require('prism-react-renderer');
   organizationName: 'ergogen',
   projectName: 'ergogen-docs',
 
+  plugins: [require.resolve('./plugins/empty-indexes')],
   presets: [
     [
       '@docusaurus/preset-classic',
@@ -29,7 +32,7 @@ const {themes} = require('prism-react-renderer');
           // Please change this to your repo.
           editUrl: 'https://github.com/ergogen/ergogen-docs/edit/main/',
         },
-        blog: false,
+        blog: existsSync(path.join(__dirname, 'blog')) ? {} : false,
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },

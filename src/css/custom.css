@@ -25,3 +25,17 @@
 img.navbar__logo, article img {
   border-radius: 5px;
 }
+
+@media (max-width: 576px) {
+  .markdown h1:first-child {
+    --ifm-h1-font-size: 3rem;
+  }
+
+  .markdown > h2 {
+    --ifm-h2-font-size: 2rem;
+  }
+
+  .markdown > h3 {
+    --ifm-h3-font-size: 1.5rem;
+  }
+}
