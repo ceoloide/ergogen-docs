@@ -28,6 +28,7 @@ return {points: {zones}}
 ```
 
 An assignment to `module.exports` won't work.
+
 The CLI prints `Interpreting format: YAML` for YAML and JSON configs, and `Interpreting format: JS` for JavaScript configs.
 
 - bundles
