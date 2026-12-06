@@ -578,7 +578,6 @@ These are the following:
   :::caution
   Ergogen uses `width` and `height` to draw the keycaps in the **demo**.
   By default, the [`hull`](./outlines.md#shapes) shape also wraps each covered key's `width` by `height` rectangle.
-  Other shapes, like a `rectangle` on every key, ignore them and keep their own size settings (see the [outlines section](./outlines.md)).
   :::
 
 Other than these, any extra field can be specified, containing any value.
