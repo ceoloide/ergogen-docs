@@ -345,14 +345,13 @@ If you're creating a custom Ergogen footprint, your best bet is looking at how a
 As you saw in the previous section, the `body` function of a footprint gets a `parsed_params` object from which it can use the pre-parsed, footprint-specific, and potentially overridden parameter values declared in its `params` section, plus a few other values/functions Ergogen uniformly provides for all footprints:
 
 - `ref`: The component's reference name combines the footprint's designator with a running number, so the fourth diode is `D4` if its designator is `D`.
-  If the footprint doesn't declare a `designator`, Ergogen falls back to `_`, giving names like `_1`, `_2`, and so on.
 
 - `ref_hide`: Use this text in the `fp_text` line for `ref` to show or hide the reference on the silkscreen.
-  It's `hide` when `pcbs.<pcb_name>.references` is `false` (the default) and an empty string when it's `true`.
+  It's `hide` when `pcbs.<pcb_name>.references` is `false` and an empty string when it's `true`.
   For example, write `(layer F.SilkS) ${parsed_params.ref_hide}` in that line.
 
 - `x`/`y`/`r`/`rot`/`xy`/`at`: values to help position the footprint where it needs to go.
-  - `x`/`y`/`r` give the current point's position and rotation as plain numbers (`rot` is a deprecated synonym for `r`), with the sign of `y` already flipped for KiCAD's downward Y axis,
+  - `x`/`y`/`r` give the current point's position and rotation as plain numbers (`rot` is a deprecated synonym for `r`), with the sign of `y` already flipped for KiCad's downward Y axis,
   - `xy` is a string representation of `x` and `y` together, defined as `${x} ${y}`, and
   - `at` is the full `at` positioning clause expected by KiCad containing all three coordinates, defined as `(at ${x} ${y} ${r})`.
 
