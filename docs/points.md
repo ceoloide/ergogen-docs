@@ -174,7 +174,7 @@ anchor:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Basic anchor example](./assets/anchor_basic.png)
+![Basic anchor example in four panels: the point turns 45°, moves one unit to its right, which lands it on the unit circle, then turns to face down](./assets/anchor_basic.png)
 
 </div>
 </TabItem>
@@ -213,7 +213,7 @@ anchor:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Follow-the-dots anchor example](./assets/anchor_follow.png)
+![Follow-the-dots anchor example in six panels: the four basic steps, then the point moves one unit to its right, which is now visually left, and turns towards the green center point at the origin](./assets/anchor_follow.png)
 
 </div>
 </TabItem>
