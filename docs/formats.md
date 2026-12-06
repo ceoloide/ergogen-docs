@@ -86,7 +86,6 @@ All 2D output is in millimeters.
 
 Two flags add more files.
 Use `--svg` for a quick look at your outlines in a browser.
-(The flag arrived in v4.2.0; before that, SVGs only came with debug mode.)
 Debug mode (`-d` or `--debug`) lets you check where your keys landed and what changed during preprocessing.
 Here's which files each mode writes:
 
@@ -105,5 +104,4 @@ Here's which files each mode writes:
 :::note
 If a normal run would write no files, Ergogen prints `Output would be empty, rerunning in debug mode...` and tries again in debug mode.
 That way, if our config only has `points` so far, we can still see where the keys landed.
-Ergogen also always runs in debug mode when you give it a Keyboard Layout Editor (KLE) layout, because the conversion produces only points.
 :::
