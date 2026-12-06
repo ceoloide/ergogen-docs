@@ -2,6 +2,9 @@
 sidebar_position: 7
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Cases
 
 ## Overview
@@ -49,8 +52,8 @@ Stacking is omitted as it makes no sense here.
 
 ## Examples
 
-<details><summary>Simple Extrusion</summary>
-<p>
+<details>
+<summary>Simple Extrusion</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -69,11 +72,10 @@ Stacking is omitted as it makes no sense here.
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Unibody Case</summary>
-<p>
+<details>
+<summary>Unibody Case</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -92,5 +94,4 @@ Stacking is omitted as it makes no sense here.
 </TabItem>
 </Tabs>
 
-</p>
 </details>

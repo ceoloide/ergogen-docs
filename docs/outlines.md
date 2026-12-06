@@ -62,8 +62,8 @@ And if autobinding fails for a more complex shape, we can always fall back to ex
 
 ### Examples
 
-<details><summary>Explicit bind</summary>
-<p>
+<details>
+<summary>Explicit bind</summary>
 
 explicit bind and how it's smaller than just placing larger tiles
 
@@ -84,7 +84,6 @@ explicit bind and how it's smaller than just placing larger tiles
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 
@@ -92,8 +91,8 @@ explicit bind and how it's smaller than just placing larger tiles
 
 
 
-<details><summary>Autobind</summary>
-<p>
+<details>
+<summary>Autobind</summary>
 
 autobind explanation/illustration
 
@@ -114,7 +113,6 @@ autobind explanation/illustration
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 <br />
@@ -207,8 +205,8 @@ So, for example, writing `[something, other]` would mean that all points are ret
 
 ### Examples
 
-<details><summary>Tags</summary>
-<p>
+<details>
+<summary>Tags</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -227,14 +225,13 @@ So, for example, writing `[something, other]` would mean that all points are ret
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 
 
 
-<details><summary>Regexes</summary>
-<p>
+<details>
+<summary>Regexes</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -253,14 +250,13 @@ So, for example, writing `[something, other]` would mean that all points are ret
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 
 
 
-<details><summary>Negation</summary>
-<p>
+<details>
+<summary>Negation</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -279,14 +275,13 @@ So, for example, writing `[something, other]` would mean that all points are ret
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 
 
 
-<details><summary>Full filters</summary>
-<p>
+<details>
+<summary>Full filters</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -305,14 +300,13 @@ So, for example, writing `[something, other]` would mean that all points are ret
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 
 
 
-<details><summary>Combination</summary>
-<p>
+<details>
+<summary>Combination</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -331,7 +325,6 @@ So, for example, writing `[something, other]` would mean that all points are ret
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 <br />
@@ -556,8 +549,8 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 
 ### Examples
 
-<details><summary>Shapes</summary>
-<p>
+<details>
+<summary>Shapes</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -576,11 +569,10 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Boolean operations</summary>
-<p>
+<details>
+<summary>Boolean operations</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -599,12 +591,11 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 
-<details><summary>Asymmetry</summary>
-<p>
+<details>
+<summary>Asymmetry</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -623,11 +614,10 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Adjustments</summary>
-<p>
+<details>
+<summary>Adjustments</summary>
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -646,5 +636,4 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 </TabItem>
 </Tabs>
 
-</p>
 </details>
