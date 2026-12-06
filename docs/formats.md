@@ -28,7 +28,7 @@ return {points: {zones}}
 ```
 
 An assignment to `module.exports` won't work.
-The CLI log names the format Ergogen picked, such as `Interpreting format: YAML` (JSON shows up as YAML too) or `Interpreting format: JS`.
+The CLI prints `Interpreting format: YAML` for YAML and JSON configs, and `Interpreting format: JS` for JavaScript configs.
 
 - bundles
     - zip/ekb
