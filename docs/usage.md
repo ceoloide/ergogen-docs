@@ -67,7 +67,6 @@ Here's the full set of command line options:
   Give a different folder here to send the results elsewhere.
 - **`-d`**, **`--debug`**: A normal run writes the outlines, cases, and PCBs.
   In debug mode, Ergogen also writes the files it works from, like the preprocessed config and a drawing of the points, and includes "private" items whose names start with `_`.
-  The first line of the log then reads `Ergogen v4.3.0 CLI (Debug Mode)`.
 - **`--clean`**: Files left over from an earlier run normally stay in the output folder.
   With `--clean`, Ergogen empties the folder before writing, but keeps the folder itself.
   It only cleans once the config has gone through, so a failed run leaves the old output alone.
