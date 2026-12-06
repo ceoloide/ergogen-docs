@@ -87,7 +87,7 @@ Here's what to expect when you open these files:
 - **DXF and SVG**: all 2D output is in millimeters.
   The DXF keeps [Ergogen's coordinates](./points.md), so a square centered on a key at `[0, 19]` stays centered there when you open it in CAD.
   The SVG shifts the outline to fit its frame but keeps it right side up.
-- **JSCAD**: Ergogen writes an OpenJSCAD v1-style script for each case, not a ready-to-print mesh.
+- **JSCAD**: Ergogen writes an [OpenJSCAD v1](https://neorama.de)-style script for each case, not a ready-to-print mesh.
 - **KiCad PCB**: Ergogen writes just the `.kicad_pcb`, with no schematic or project file.
   It has the footprints, nets, and outlines in place, ready for [routing](./pcbs.md).
 
