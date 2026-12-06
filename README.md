@@ -1,16 +1,16 @@
 # Ergogen documentation
 
 This repository contains the documentation for [Ergogen](https://github.com/ergogen/ergogen).  
-The latest version is deployed [here](https://docs.ergogen.xyz/).
+Read the [published documentation](https://ceoloide.github.io/ergogen-docs/).
 
 ### Contributing
 
 To submit improvements and fixes to the documentation: fork this repository and make your changes in [/docs](./docs).
-You can preview your changes using a local setup or by submitting a PR to get a deployment preview built for you.
+Preview your changes locally with `yarn start`. GitHub Actions builds the site for each pull request.
 
 ### Deployment
 
-PRs that are merged into the `main` branch will automatically be deployed to https://docs.ergogen.xyz/ using GitHub actions.
+On pushes to `main`, GitHub Actions builds the site for the configured Pages URL, publishes the files to `gh-pages`, and requests a Pages build.
 
 ### Local Development
 
