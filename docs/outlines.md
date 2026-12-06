@@ -68,8 +68,7 @@ Ergogen only compares columns within one zone, and a mirrored zone counts as a z
 So a thumb cluster in its own zone won't autobind to the matrix, and the two halves of a mirrored board won't autobind to each other.
 
 And if autobinding fails for a more complex shape, we can always fall back to explicit `bind` declarations.
-If a key has no `bind`, all four directions start at `-1`.
-During autobinding, Ergogen fills only the directions set to `-1`.
+Autobinding fills only the directions that `bind` leaves at `-1` (no bind), so a key with `bind: [-1, 5, -1, -1]` keeps its right side at `5` and lets Ergogen work out the other three.
 To turn autobinding off for a key altogether, set its `autobind` to `0`.
 
 ### Examples
