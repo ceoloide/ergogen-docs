@@ -59,7 +59,7 @@ When you make an archive, zip the contents of `my-board` so the config sits at t
 The name you use in your config comes from the path inside `footprints/`, `templates/`, or `outlines/`.
 For outlines, drop the file extension.
 For footprints and templates, stop at the first dot, so `footprints/my/switch.v2.js` goes in the config as `my/switch`.
-If a bundled file shares a name with a built-in one, Ergogen uses the bundled file.
+If a bundled file and a built-in one have the same name in the config, Ergogen uses the bundled file.
 For example, with `footprints/mx.js` in the bundle, Ergogen uses that footprint wherever the config says `what: mx`.
 
 See how to write [footprints](./pcbs.md#footprints), [PCB templates](./pcbs.md#templates), and [outline files](./outlines.md).
