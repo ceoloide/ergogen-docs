@@ -125,7 +125,7 @@ pcbs.main.footprints:
         orientation: down # flipped face down on the right
 ```
 
-Ergogen merges `mirror` onto the rest of `params` with the same rules as [inheritance](./preprocessing.md), so you only need to list what changes.
+Ergogen merges `mirror` onto the rest of `params` with the same rules as [inheritance](./preprocessing.md#inheritance), so you only need to list what changes.
 
 After both outlines and footprints are placed, only some fine-tuning is left for Ergogen to do:
 
