@@ -236,18 +236,47 @@ So, for example, writing `[something, other]` would mean that all points are ret
 <details><summary>Regexes</summary>
 <p>
 
+Using the same layout as the Tags example, we can select the `matrix` home row without adding a tag by setting `where: /^matrix_.*_home$/`.
+Here `^matrix_` means the name starts with the zone, `.*` stands for any column, and `_home$` means the name ends with the row.
+Ergogen places a 14 mm square on each of the three matching keys: `matrix_pinky_home`, `matrix_ring_home`, and `matrix_index_home`.
+With `/HOME$/i`, we can match the same three keys regardless of case.
+Without the `i`, `/HOME$/` selects nothing.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  regex:
+    - what: rectangle
+      where: /^matrix_.*_home$/
+      size: 14
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![The eight keys of the layout drawn as gray squares, with the three home-row keys matrix_pinky_home, matrix_ring_home, and matrix_index_home filled pale red because the filter where: /^matrix_.*_home$/ selects them](./assets/outlines_filter_regex.png)
 
 </div>
 </TabItem>
