@@ -586,8 +586,6 @@ These are the following:
 Other than these, any extra field can be specified, containing any value.
 These can become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
 
-Ergogen also sets `zone`, `col`, `row`, and the final `bind` on every key, and `mirrored` on every key that goes through [mirroring](#mirroring).
-
 Basic **templating** is supported to make reusing existing key-level attributes easier.
 In a string attribute, wrap a key-level attribute's path in double curly braces (`{{` and `}}`), using dots to reach nested fields.
 Ergogen replaces the braces and everything inside them with that field's value.
