@@ -1030,20 +1030,53 @@ arst neio
 <details><summary>Post-adjustment zones</summary>
 <p>
 
-arst neio
+We keep the `matrix` zone from the previous example and add the highlighted `center` zone, a single key between the two halves.
+Ergogen lays out zones in the order we declare them, so a later zone can anchor to any point that already exists.
+That includes points an earlier zone has rotated and mirrored.
+
+The `center` anchor uses [`aggregate`](#attributes) to average `matrix_inner_bottom` and its mirror image `mirror_matrix_inner_bottom`.
+In the Visualization tab, the original key is green and its mirror image is blue.
+Since the two keys are mirror images, their average lands right on the mirror axis, at `[46.35, -6.5]`.
+The `-20°` and `20°` headings cancel out too, so the averaged point faces straight up at `0°`.
+Shifts follow the heading, so `shift: [0, -u]` moves it straight down by one unit.
+That puts `center` at `[46.35, -25.5, 0°]`.
+
+The `matrix` zone's `mirror` only copies that zone's own keys, so `center` gets no `mirror_center` twin.
+That's handy here, since the twin would land right on top of it.
+A global [`mirror`](#mirroring) would still copy `center`, but it skips the `matrix` keys, since their zone already has its own `mirror`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        outer:
+        inner:
+      rows:
+        bottom:
+        top:
+      rotate: -20
+      mirror:
+        ref: matrix_inner_bottom
+        distance: 3u
+    # highlight-start
+    center:
+      anchor:
+        aggregate.parts:
+          - matrix_inner_bottom
+          - mirror_matrix_inner_bottom
+        shift: [0, -u]
+    # highlight-end
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Post-adjustment zones example, with both rotated halves of the matrix, a dashed line between the green and blue inner bottom keys, their averaged point halfway between them, and a red arrow one unit down to the red center key](./assets/points_post_adjust.png)
 
 </div>
 </TabItem>
