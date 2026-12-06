@@ -170,8 +170,12 @@ The switch and diode nets come from templating.
 The diodes use the same points as the switches, so `adjust` shifts each one 4.7 mm down, below the switch's two pins.
 
 On the mirrored half, `colrow` gets a `mirror_` prefix, so those pairs get nets of their own too (`mirror_pinky_home`).
-`{{col.name}}` and `{{row}}` stay the same, so both halves end up on the same `pinky` and `home` nets.
+`{{col.name}}` and `{{row}}` stay the same, though, and the matrix needs a different column and row pair at every key.
+So the switches set `to` again under `mirror`, which Ergogen uses on mirrored points, to give the right half its own column nets, like `mirror_pinky`.
+Both halves share the `bottom` and `home` row nets.
 The footprints themselves aren't flipped, which is why the pins sit in the same spot on both halves.
+
+The `promicro` footprint takes one net parameter per pin, so the controller's `params` put the six column nets and the two row nets on eight of its pins.
 
 Here's the full config, with the placed footprints in the Visualization tab:
 
@@ -218,6 +222,8 @@ pcbs:
         params:
           from: "{{colrow}}"
           to: "{{col.name}}"
+          mirror:
+            to: "mirror_{{col.name}}"
       diodes:
         what: diode
         where: /matrix_/
@@ -230,6 +236,15 @@ pcbs:
         what: promicro
         where:
           aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+        params:
+          P21: pinky
+          P20: ring
+          P19: index
+          P18: mirror_index
+          P15: mirror_ring
+          P14: mirror_pinky
+          P16: bottom
+          P10: home
 ```
 
 </TabItem>
@@ -246,18 +261,6 @@ Inside the inset, the dashed lines show what will connect when we route the boar
 
 </TabItem>
 </Tabs>
-
-To make the board work, we first give each half its own column nets, like `left_pinky` and `right_pinky`.
-With shared column nets, both pinky home keys connect `pinky` to `home`, so the controller can't tell them apart.
-We can do that with two switch entries.
-Set `where: /^matrix_/` on the first entry to pick the left keys.
-Use the same filter with `asym: clone` on the second entry to pick their mirror images.
-
-Then we connect the matrix to the controller.
-`promicro` takes one net parameter per pin.
-Each defaults to the pin's name (`P21`, `P20`, and so on), so the matrix and controller are separate in this config.
-Set `P21: left_pinky` in the controller's `params` to put that pin on the left pinky column.
-Assign the other column and row nets the same way.
 
 </details>
 
