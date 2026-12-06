@@ -687,9 +687,6 @@ We could write `adjust.shift: [5, 0]`, of course, but then if the size changes, 
 Instead, we could write `adjust.shift: [.5 sx, 0]`, referencing the size's x value (i.e., its width).
 :::
 
-Ergogen rejects keys that don't belong to the shape.
-For example, setting `radius` on a `rectangle` stops the run with an error like `Unexpected key "radius" within field "outlines.board.0"!`.
-
 With this, let's see a list of what actual shapes we can place, what extra attributes they have, and what extra units they introduce:
 
 - **`rectangle`**: A basic rectangle primitive.
@@ -704,7 +701,6 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     :::caution
     `size` represents the final size of the resulting rectangle, so any `bevel` or `corner` values are subtracted from it appropriately to make room for the bevels/radii.
     This can lead to an error if the size is too small (or the `bevel`/`corner` values are too large).
-    For example, with `size: 4` and `corner: 3`, Ergogen stops with an error like `Rectangle for "outlines.board.0" isn't wide enough for its corner and bevel (4 - 2 * 3 - 2 * 0 <= 0)!`.
     :::
 
     :::tip
@@ -729,7 +725,8 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 - **`outline`**: Allows reuse of an already existing outline as a primitive for further outlines.
 
   - **`name`**: The name to identify the outline to place. Mandatory.
-    If `name` doesn't match an outline defined earlier in the config, Ergogen stops with an error like `Field "outlines.board.0.name" does not name an existing outline!`.
+    The outline it names has to come before the current one in the config.
+    Otherwise, Ergogen stops with `Field "outlines.board.0.name" does not name an existing outline!`, even though that outline exists further down.
 
   - **`origin`**: An optional anchor to specify which point in the existing outline to consider as the origin (i.e., the location of the outline by which it's placed at the requested points during outlining).
 
@@ -813,7 +810,7 @@ joints: beveled
 
 Finally, "private" outlines: if we only want to use an outline as a building block for further outlines, we can start its name with an underscore (e.g., `_my_name`) to prevent it from being actually exported.
 (By convention, a starting underscore is kind of like a "private" marker.)
-In debug mode (`-d` or `--debug` on the command line), Ergogen exports "private" outlines too, so we can check each building block on its own.
+Debug mode exports them anyway (see the [Output](./formats.md#output) section), so we can check each building block on its own.
 
 
 
