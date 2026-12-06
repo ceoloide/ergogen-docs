@@ -114,17 +114,20 @@ Here we build one for a unibody board, where both halves of a split layout sit o
 
 The points are a small matrix of three columns and two rows, and `mirror` copies it to the right, so the two index columns end up `3u` (57 mm) apart, center to center.
 `_keys` puts an 18 mm square on every key, and `bound: true` closes the 1 mm gaps between neighbors, so each half becomes one shape.
-`_bridge` is a `3u` wide, 24 mm tall rectangle that reaches into both index columns to tie the halves together.
+`_bridge` is a `3u` wide, 36 mm tall rectangle that reaches into both index columns to tie the halves together and leaves room for the controller between them.
 `aggregate.parts` averages the positions of the two index home keys to center the bridge between them.
 `board` combines `_keys` and `_bridge` into the outline of the whole keyboard.
 `_wall` is `board` grown by 3 mm on every side, which becomes the outer edge of the case.
 `_holes` puts a 14 mm square, the usual switch cutout, on every key.
+`_mcu` is a 20 mm wide, 40 mm tall rectangle around the controller, which sits in the middle of the bridge with its USB port facing the top edge.
+`adjust` shifts it 4 mm up, so that it runs past that edge.
 
-The `unibody` case then carves the tray out of these outlines in three parts:
+The `unibody` case then carves the tray out of these outlines in four parts:
 
 1. We extrude `_wall` 8 mm to make a solid block.
 2. We extrude `board` 6.4 mm, shift it up 1.6 mm, and subtract it to leave a 1.6 mm floor and a 3 mm wall all around.
 3. We extrude `_holes` 1.6 mm and subtract it to cut all twelve switch holes through the floor.
+4. We extrude `_mcu` 8 mm and subtract it to open a window through the floor for the controller and a slot through the top wall for its USB cable.
 
 The pocket ends exactly at the top of the block (1.6 + 6.4 = 8), so the tray is open on top.
 Put together, the config looks like this:
@@ -156,7 +159,7 @@ outlines:
     - what: rectangle
       where:
         aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
-      size: [3u, 24]
+      size: [3u, 36]
   board:
     - _keys
     - _bridge
@@ -168,19 +171,25 @@ outlines:
     - what: rectangle
       where: true
       size: 14
+  _mcu:
+    - what: rectangle
+      where:
+        aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+      adjust.shift: [0, 4]
+      size: [20, 40]
 cases:
   unibody:
-    - what: outline
-      name: _wall
+    - name: _wall
       extrude: 8
-    - what: outline
-      name: board
+    - name: board
       extrude: 6.4
       shift: [0, 0, 1.6]
       operation: subtract
-    - what: outline
-      name: _holes
+    - name: _holes
       extrude: 1.6
+      operation: subtract
+    - name: _mcu
+      extrude: 8
       operation: subtract
 ```
 
@@ -188,7 +197,7 @@ cases:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![The wall outline extruded into a solid block, the board volume above a 1.6 mm floor hatched for removal, and the finished tray with twelve switch holes through its floor](./assets/cases_unibody.png)
+![The wall outline extruded into a solid block, the board volume above a 1.6 mm floor hatched for removal, and the finished tray with twelve switch holes and a window for the controller through its floor](./assets/cases_unibody.png)
 
 </div>
 </TabItem>
