@@ -346,9 +346,15 @@ As you saw in the previous section, the `body` function of a footprint gets a `p
 
 - `ref`: The component's reference name combines the footprint's designator with a running number, so the fourth diode is `D4` if its designator is `D`.
 
-- `ref_hide`: Use this text in the `fp_text` line for `ref` to show or hide the reference on the silkscreen.
-  It's `hide` when `pcbs.<pcb_name>.references` is `false` and an empty string when it's `true`.
-  For example, write `(layer F.SilkS) ${parsed_params.ref_hide}` in that line.
+- `ref_hide`: This lets the `pcbs.<pcb_name>.references` setting show or hide each component's reference name, like `D1`, on the silkscreen.
+  KiCad prints that name from the footprint's `fp_text reference` line, so put `ref_hide` in that line, right after the layer:
+
+  ```js
+  (fp_text reference "${parsed_params.ref}" (at 0 0) (layer F.SilkS) ${parsed_params.ref_hide} (effects (font (size 1.27 1.27) (thickness 0.15))))
+  ```
+
+  With `references: false` (the default), Ergogen fills in `hide`, so the line ends up with `(layer F.SilkS) hide` and KiCad hides `D1`.
+  With `references: true`, Ergogen fills in nothing, and `D1` shows.
 
 - `x`/`y`/`r`/`rot`/`xy`/`at`: values to help position the footprint where it needs to go.
   - `x`/`y`/`r` give the current point's position and rotation as plain numbers (`rot` is a deprecated synonym for `r`), with the sign of `y` already flipped for KiCad's downward Y axis,
