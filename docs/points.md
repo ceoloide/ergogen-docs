@@ -798,33 +798,109 @@ We create the new column anchor by `spread`ing/`stagger`ing/`splay`ing the old o
 </TabItem>
 </Tabs>
 
-<hr/>
-
-
-
-Once we have an existing zone (`matrix`), we can anchor further zones to it &ndash; like, say, a thumbfan.
+Now that we have the `matrix`, we can anchor further zones to its keys, like a thumb fan:
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones:
+  matrix:
+    # we skew left a bit by default
+    anchor.rotate: 5
+    columns:
+      pinky:
+      ring.key:
+        # inter-column splay resets subsequent columns to "upright"
+        splay: -5
+        stagger: 12
+        # hinge at the bottom left corner of the key
+        origin: [-u/2, -u/2]
+      middle.key.stagger: 5
+      index.key.stagger: -6
+      inner.key.stagger: -2
+    rows:
+      bottom:
+      home:
+      top:
+  # highlight-start
+  thumbfan:
+    anchor:
+      ref: matrix_inner_bottom
+      shift: [-7, -19]
+    columns:
+      near:
+      home.key:
+        spread: 21.25
+        splay: -28
+        origin: [-11.75, -9]
+      far.key:
+        spread: 21.25
+        splay: -28
+        origin: [-9.5, -9]
+  # highlight-end
 ```
 
 </TabItem>
 <TabItem value="1" label="1">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![Thumbfan - step 1](./assets/thumbfan_1.png) -->
+![Zone anchor shifted down and left from the inner matrix key](./assets/thumbfan_1.png)
 
 </div>
 
-**Step 1**: 
+**Step 1**: Ergogen lays out zones in the order we declare them, so by the time it gets to `thumbfan`, every `matrix` key is already a point we can reference.
+We set the `anchor`'s `ref` to `matrix_inner_bottom`, the key marked in green at `[75.75, 9.82, 0°]`.
+With `shift: [-7, -19]`, the thumb fan starts at `[68.75, -9.18, 0°]`, below and slightly left of that key.
+Just like with the `matrix`, this blue point is our running column anchor.
+
+</TabItem>
+<TabItem value="2" label="2">
+<div style={{textAlign: 'center'}}>
+
+![First thumb key at the row anchor](./assets/thumbfan_2.png)
+
+</div>
+
+**Step 2**: We didn't declare any rows for this zone, so Ergogen gives each column a single implicit row called `default`, which means one key per column.
+As with the first `matrix` column, the column anchor stays put.
+The row anchor (red) copies it, so the `near` key lands at `[68.75, -9.18, 0°]`.
+That key would be called `thumbfan_near_default`, but Ergogen trims the `_default` suffix from names, so it ends up as `thumbfan_near`.
+
+</TabItem>
+<TabItem value="3" label="3">
+<div style={{textAlign: 'center'}}>
+
+![Home thumb key spread and pivoted clockwise](./assets/thumbfan_3.png)
+
+</div>
+
+**Step 3**: For the `home` column, we `spread` by 21.25mm instead of the default 19mm, to give the fanned keys a bit more room.
+That takes the column anchor to `[90, -9.18, 0°]` (shown gray).
+Then `splay: -28` turns the column 28° clockwise around its `origin`.
+We set `origin` to `[-11.75, -9]` from the column anchor.
+The green circle marks the pivot at `[78.25, -18.18]`, just past the bottom right corner of `near` and level with both keys' bottom edges.
+Hinging there keeps `home` clear of `near` as it swings down.
+If `home` swung around its own center, its lower left corner would nearly touch `near`'s right edge.
+The column anchor, and with it `thumbfan_home`, ends up at `[92.85, -15.75, -28°]`.
+
+</TabItem>
+<TabItem value="4" label="4">
+<div style={{textAlign: 'center'}}>
+
+![Far thumb key with cumulative clockwise splay](./assets/thumbfan_4.png)
+
+</div>
+
+**Step 4**: The `far` column repeats the recipe, starting from the `home` column anchor, which is still turned 28° clockwise.
+So the 21.25mm `spread` follows that tilt and takes us to `[111.61, -25.73, -28°]`.
+We measure `origin` in the same tilted frame.
+With `[-9.5, -9]`, the hinge sits between `home` and `far`, level with their bottom edges and just left of `far`'s bottom left corner.
+Since `splay` is cumulative, this second -28° stacks on top of the first, and `thumbfan_far` ends up at `[111.77, -32.06, -56°]`.
 
 </TabItem>
 </Tabs>
 
-<hr/>
 
 
 
