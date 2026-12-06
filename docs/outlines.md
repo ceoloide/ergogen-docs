@@ -484,7 +484,7 @@ outlines:
 <summary>Combination</summary>
 
 With the layout from the Tags example, we set `where: [thumb, matrix_pinky_bottom]` in `either` to place a 14 mm square on each thumb key and on `matrix_pinky_bottom`.
-In `both`, the double brackets in `where: [[alpha, /_home$/]]` tell Ergogen to place squares only on keys tagged `alpha` whose names end in `_home`.
+In `both`, the double brackets in `where: [[alpha, /_home/]]` tell Ergogen to place squares only on keys tagged `alpha` whose names contain `_home`.
 If we later add a `home` row to the thumb cluster, the `alpha` filter keeps those keys out of `both`.
 
 <Tabs>
@@ -517,7 +517,7 @@ outlines:
       size: 14
   both:
     - what: rectangle
-      where: [[alpha, /_home$/]]
+      where: [[alpha, /_home/]]
       size: 14
 ```
 

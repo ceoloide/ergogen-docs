@@ -2,7 +2,7 @@
   <!--
     Outlines filter example "Combination": which keys an OR and an AND filter select.
     Top panel "OR": `where: [thumb, matrix_pinky_bottom]`.
-    Bottom panel "AND": `where: [[alpha, /_home$/]]`.
+    Bottom panel "AND": `where: [[alpha, /_home/]]`.
     Copied from the "Tags" template (helpers/outlines_filter_tags.svg); only the selected keys,
     the captions, the two panel labels and this comment differ.
     Traced from Ergogen v4.3.0 output (run with -d) for the shared filter base:
@@ -17,7 +17,7 @@
           columns: {tucky: , reachy.key.splay: -15}
       outlines:
         either: [{what: rectangle, where: [thumb, matrix_pinky_bottom], size: 14}]
-        both: [{what: rectangle, where: [[alpha, /_home$/]], size: 14}]
+        both: [{what: rectangle, where: [[alpha, /_home/]], size: 14}]
     Points from points/points.yaml (x, y, r in Ergogen coordinates, y-up):
       matrix_pinky_bottom [0, 0, 0]    matrix_pinky_home [0, 19, 0]
       matrix_ring_bottom  [19, 5, 0]   matrix_ring_home  [19, 24, 0]
@@ -160,6 +160,6 @@
         <text y="30">reachy</text>
       </g>
     </g>
-    <text id="caption_2" class="caption" x="300" y="342">where: [[alpha, /_home$/]]</text>
+    <text id="caption_2" class="caption" x="300" y="342">where: [[alpha, /_home/]]</text>
   </g>
 </svg>
