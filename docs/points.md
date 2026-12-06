@@ -595,7 +595,7 @@ points.zones.matrix:
   rows.home.key.width: 2u
 ```
 
-Ergogen stops with `Error: Reserved key "key" within field "points.zones.matrix.rows.home": this block is already a key-level config; move its fields up one level!`.
+Ergogen stops with an error here, since `rows.home` is already key-level config.
 With `width` one level up, the home key is `2u` wide:
 
 ```yaml
@@ -603,9 +603,6 @@ points.zones.matrix:
   columns.pinky:
   rows.home.width: 2u
 ```
-
-Inside a key-level `mirror` override, Ergogen only checks for `key`, `zones`, `columns`, and `rows`, so `mirror.row` can still give mirrored keys a different `row`.
-And Ergogen only looks at the top level of each block, so custom fields holding nested data, such as `custom.key`, are fine.
 
 Basic **templating** is supported to make reusing existing key-level attributes easier.
 In a string attribute, wrap a key-level attribute's path in double curly braces (`{{` and `}}`), using dots to reach nested fields.
