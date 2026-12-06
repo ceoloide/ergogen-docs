@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 <div style={{textAlign: 'center'}}>
 
-![Six points, an 18 mm square at each point, the squares bound and added into one outline, and that outline with a 14 mm switch hole subtracted at each point](./assets/outlines_overview.png)
+![Four panels joined by arrows: six gray point markers, a red 18 mm square at each point, the bound squares as one black outline, and that outline with a hatched red 14 mm hole at each point](./assets/outlines_overview.png)
 
 We place an 18 mm square at each point, bind and add the squares to make one outline, and subtract a 14 mm square at each point to cut the switch holes.
 
