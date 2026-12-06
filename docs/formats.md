@@ -90,17 +90,16 @@ Here's which files each mode writes:
 
 | File | Default | `--svg` | `--debug` |
 | --- | --- | --- | --- |
-| `outlines/<name>.dxf` | yes | yes | yes |
-| `outlines/<name>.svg` | no | yes | yes |
-| `outlines/<name>.yaml` (MakerJS model) | no | no | yes |
-| `cases/<name>.jscad` | yes | yes | yes |
-| `pcbs/<name>.kicad_pcb` | yes | yes | yes |
-| `source/raw.txt`, `source/canonical.yaml` | no | no | yes |
-| `points/units.yaml`, `points/points.yaml` | no | no | yes |
-| `points/demo.dxf`, `points/demo.svg`, `points/demo.yaml` (points drawing) | no | no | yes |
-| "Private" outlines, cases, and PCBs (names starting with `_`) | no | no | yes |
+| `outlines/<name>.dxf` | ✅ | ✅ | ✅ |
+| `outlines/<name>.svg` | ❌ | ✅ | ✅ |
+| `outlines/<name>.yaml` (MakerJS model) | ❌ | ❌ | ✅ |
+| `cases/<name>.jscad` | ✅ | ✅ | ✅ |
+| `pcbs/<name>.kicad_pcb` | ✅ | ✅ | ✅ |
+| `source/raw.txt`, `source/canonical.yaml` | ❌ | ❌ | ✅ |
+| `points/units.yaml`, `points/points.yaml` | ❌ | ❌ | ✅ |
+| `points/demo.dxf`, `points/demo.svg`, `points/demo.yaml` (points drawing) | ❌ | ❌ | ✅ |
+| "Private" outlines, cases, and PCBs (names starting with `_`) | ❌ | ❌ | ✅ |
 
 :::note
-If a normal run would write no files, Ergogen prints `Output would be empty, rerunning in debug mode...` and tries again in debug mode.
-For example, if our config only has `points` so far, Ergogen writes the `source/` and `points/` files.
+If a normal run would write no files, Ergogen prints a message and tries again in debug mode, without immediately failing.
 :::
