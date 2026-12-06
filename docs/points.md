@@ -554,6 +554,8 @@ These are the following:
 
 - **`mirror`**:
   Provides a way to override any key-level attributes for mirrored keys (see [Mirroring](#mirroring)).
+  Ergogen applies the override after placing the mirrored copy, so layout attributes like `shift` or `splay` don't move it.
+  You can still set custom fields or change `width` and `height` this way.
   Empty by default.
 
 - **`colrow`**:
@@ -574,16 +576,18 @@ These are the following:
   Helper values to signify the keycap width/height intended for the current position(s).
 
   :::caution
-  These values only apply to the **demo** representation of the calculated key positions.
-  For actual outlines to be cut (or used as a basis for cases), see the [outlines section](./outlines.md).
+  Ergogen uses `width` and `height` to draw the keycaps in the **demo**.
+  By default, the [`hull`](./outlines.md#shapes) shape also wraps each covered key's `width` by `height` rectangle.
   :::
 
 Other than these, any extra field can be specified, containing any value.
 These can become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
 
 Basic **templating** is supported to make reusing existing key-level attributes easier.
-Anything within double curly braces (`{{` and `}}`) inside a string is interpreted as a reference to, and is replaced by the key-level attribute of the same name.
+In a string attribute, wrap a key-level attribute's path in double curly braces (`{{` and `}}`), using dots to reach nested fields.
+Ergogen replaces the braces and everything inside them with that field's value.
 This is how `{{col.name}}_{{row}}` automatically expands to something like `pinky_home` in the case of `colrow`, or how `{{zone.name}}_{{colrow}}` expands to something like `keywell_pinky_home` in the case of `name`.
+A path that doesn't exist becomes empty text instead of stopping Ergogen, so a typo like `'{{col.nmae}}_{{row}}'` gives `_home`.
 
 For example, a simple one point config (**1**) creates the following internal representation with all key-level attributes filled out (**2**) &ndash; and of course, specifying custom key-level attributes in a config (**3**) reflects in the metadata as well (**4**):
 
