@@ -424,16 +424,17 @@ module.exports = {
 This stuff is really technical, but if you're this deep, you probably (need to) know that Ergogen relies on MakerJS for its 2D geometry. It's the template's job to convert these shapes to a format that KiCad can understand for the Edge.Cuts (or any other silkscreen markings). It's also the template's job to take these converted shapes, along with the already prepared footprints, nets and other metadata, and combine them into a single text representation that is KiCad's `.kicad_pcb` file. Or something else, if you're targeting another format...
 
 `convert_outline` gets the shape in MakerJS format as `model` plus the `layer` onto which this shape needs to print, and returns a text representation of the shape in the PCB's language.
+Ergogen's outlines are made of MakerJS `line`, `arc`, and `circle` paths (fillets and other curves arrive as arcs), so those are the three path types `convert_outline` has to handle.
 
 `body` creates the final PCB using the `parts` object that contains the following:
 
-- `name`: the name of the PCB, based on the config,
-- `version`: the version of the PCB, based on the [`meta` block](./metadata.md),
-- `author`: the author of the PCB, based on the [`meta` block](./metadata.md),
-- `nets`: an object containing all nets present in the PCB, formatted as `{name: index, ...}`,
-- `footprints`: an array of all precomputed footprints, already in their final text form (see [Footprints](#footprints) above),
-- `outlines`: an object of all precomputed shapes from `convert_outlines`, formatted as `{name: text, ...}`,
-- `custom`: any other custom user-supplied parameters from `pcbs.<pcb_name>.params`.
+- `name`: Ergogen takes the PCB name from the config.
+- `version`: Ergogen takes the PCB version from the [`meta` block](./metadata.md).
+- `author`: Ergogen takes the PCB author from the [`meta` block](./metadata.md).
+- `nets`: This array holds every net on the PCB as the same net objects that footprints get for their `net` parameters, starting with the empty net `""` at index `0`.
+- `footprints`: This array holds every precomputed footprint in its final text form (see [Footprints](#footprints) above).
+- `outlines`: This object holds every precomputed shape from `convert_outline`, formatted as `{name: text, ...}`.
+- `custom`: This field holds any other parameters you set in `pcbs.<pcb_name>.params`.
 
 :::tip
 As with footprints, your best bet is looking at [existing PCB templates](https://github.com/ergogen/ergogen/tree/master/src/templates) when creating your own. There you will see how a conversion from MakerJS happens, and how the final PCB is laid out (both of which you can then modify according to the new format you're targeting).
