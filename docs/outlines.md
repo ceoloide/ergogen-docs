@@ -740,9 +740,10 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     So mirrored points give a mirrored hull.
 
 - **`svg`** draws a shape from SVG path data, so a logo, a name plate, or a curved cutout that would be awkward as a `polygon` can come straight from a vector editor.
-  We copy the `d` attribute of a `<path>` from the exported file, and one unit of path data is one millimeter.
+  Ergogen interprets one unit of path data as one millimeter.
 
   - **`paths`** is the mandatory path data, either one string or a list of them.
+    Copy each one from the `d` attribute of a `<path>` in the file the editor exports.
     Ergogen merges the entries of a list into one shape, but keeps the sub-paths of a single string as drawn (that's how we cut holes).
     Every path has to be closed.
 
