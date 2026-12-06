@@ -483,18 +483,49 @@ outlines:
 <details>
 <summary>Combination</summary>
 
+With the layout from the Tags example, we set `where: [thumb, matrix_pinky_bottom]` in `either` to place a 14 mm square on each thumb key and on `matrix_pinky_bottom`.
+In `both`, the double brackets in `where: [[alpha, /_home/]]` tell Ergogen to place squares only on keys tagged `alpha` whose names contain `_home`.
+If we later add a `home` row to the thumb cluster, the `alpha` filter keeps those keys out of `both`.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+outlines:
+  either:
+    - what: rectangle
+      where: [thumb, matrix_pinky_bottom]
+      size: 14
+  both:
+    - what: rectangle
+      where: [[alpha, /_home/]]
+      size: 14
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![The OR panel highlights matrix_pinky_bottom and both thumb keys in pale red with red borders, and the AND panel highlights matrix_pinky_home, matrix_ring_home, and matrix_index_home the same way, while the other keys keep gray outlines](./assets/outlines_filter_combination.png)
 
 </div>
 </TabItem>
