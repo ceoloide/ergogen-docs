@@ -262,7 +262,8 @@ Separate the three components with spaces, and the attributes within the list wi
 If a space slips into the list or goes missing around `~`, as in `meta.row~home`, Ergogen reads the whole string as one plain name or tag, so the filter matches nothing and Ergogen doesn't complain.
 Each attribute is a dotted path into the point, so nested data works too: `meta.row ~ home`, `meta.col.name ~ pinky`, or `meta.zone.name ~ matrix`.
 
-Ergogen compares values as text, so numbers and booleans match by how they're written, as in `meta.stagger ~ 5` or `meta.mirrored ~ true`.
+Ergogen compares each key's final values as text, so `meta.stagger ~ 5` matches a stagger of `5`, and `meta.mirrored ~ true` matches mirrored keys.
+Units are worked out before that, so a key with `stagger: u` matches `meta.stagger ~ 19`, while `meta.stagger ~ u` matches nothing.
 A value that starts with `-` always reads as negation, though.
 So `meta.splay ~ -15` selects every key whose splay isn't `15`, and matching a negative number takes a regex such as `/^-15$/`.
 For an array, any element can match, and for an object, any key can, just like the two forms of `tags`.
