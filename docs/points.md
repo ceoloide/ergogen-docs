@@ -1241,8 +1241,8 @@ The zone has no `anchor`, so it starts at `[0, 0]`, and `matrix_outer_bottom` si
 So `matrix_outer_bottom` stays at `[0, 0]` and only turns to `-20°`.
 Meanwhile, `matrix_inner_bottom` swings down from `[19, 0, 0°]` to `[17.85, -6.5, -20°]`.
 
-Ergogen applies the zone's `rotate` before its `mirror`, so it looks up `matrix_inner_bottom` at its new position.
-We add 28.5mm, half the `distance` of `3u`, to its `x` to put the [mirror axis](#mirroring) at `x = 46.35`.
+The `mirror` anchor finds `matrix_inner_bottom` at its rotated position.
+Ergogen adds 28.5mm, half the `distance` of `3u`, to its `x` of `17.85`, which puts the [mirror axis](#mirroring) at `x = 46.35`.
 `mirror_matrix_inner_bottom` lands at `[74.85, -6.5, 20°]`, 57mm (`3u`) away from its source.
 `mirror_matrix_outer_bottom` ends up furthest out, at `[92.71, 0, 20°]`.
 The mirrored keys turn 20° counterclockwise instead, so both halves lean in towards the axis.
@@ -1270,7 +1270,7 @@ points:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Zone-level adjustment example in three panels. The first shows the upright two-by-two zone. The second shows it turned 20° clockwise about [0, 0], with the upright state in grey. The third shows the blue mirrored half across a dashed axis, with a bracket marking the 3u between the inner bottom key and its copy](./assets/points_zone_adjust.png)
+![Zone-level adjustment example in three panels. The first shows the upright two-by-two zone. The second shows it turned 20° clockwise about [0, 0], with the upright state in gray. The third shows the blue mirrored half across a dashed axis, with a bracket marking the 3u between the inner bottom key and its copy](./assets/points_zone_adjust.png)
 
 </div>
 </TabItem>
