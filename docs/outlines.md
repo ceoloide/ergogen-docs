@@ -375,7 +375,6 @@ outlines:
 Negation is handy when a part should cover all but a few keys, for example because the pinky column gets its own cutouts in a separate part.
 With the layout from the Tags example, we can use `where: -/pinky/` to leave out the two keys with `pinky` in their names (`matrix_pinky_bottom` and `matrix_pinky_home`).
 Ergogen places a 14 mm square on the other six: the four `ring` and `index` keys of the `matrix` zone and the two thumb keys.
-The `-` works the same way in front of a plain name or tag, so `where: -thumb` selects only the six `matrix` keys.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
