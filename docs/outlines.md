@@ -976,8 +976,8 @@ outlines:
 
 </details>
 
-<details><summary>SVG</summary>
-<p>
+<details>
+<summary>SVG</summary>
 
 This example puts a blocky "L" on a key and on its mirror image, the way we'd add an initial or a logo to both halves of a split.
 `origin: [4, -6]` centers the 8 by 12 millimeter drawing on each point.
@@ -1014,5 +1014,4 @@ outlines:
 </TabItem>
 </Tabs>
 
-</p>
 </details>
