@@ -66,9 +66,9 @@ Stacking is omitted as it makes no sense here.
 <details>
 <summary>Simple Extrusion</summary>
 
+The simplest case is a single extruded outline, such as the flat bottom plate of a sandwich-style case.
 Our `board` outline puts an 18 mm square on each key of a small column-staggered matrix, and `bound: true` bridges the 1 mm gaps between the squares to make one flat shape.
-We extrude `board` 1.6 mm up from the xy plane to make the `plate` case.
-With `what: outline` as the default, we only need `name` and `extrude` for this part:
+We extrude it 1.6 mm into the `plate` case, and since `what: outline` is the default, `name` and `extrude` are all the part needs:
 
 <Tabs>
 <TabItem value="config" label="Config" default>
