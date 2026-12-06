@@ -619,7 +619,7 @@ Options include:
 
   - `clone` returns the mirror images of the points the filter matches.
     If a filter matches both halves of a mirrored pair, only the source half gets cloned.
-    So `where: true` with `asym: clone` gives just the mirrored half (before v4.3.0, it gave every point).
+    So `where: true` with `asym: clone` gives just the mirrored half.
 
   - `both` returns both the regular matches and their mirror images.
 
