@@ -814,10 +814,10 @@ It exports a function that builds the shape with [MakerJS](https://maker.js.org/
 const makerjs = require('makerjs')
 
 module.exports = (config, name, points, outlines, units) => {
-    // config holds the part's own keys (where, bound, and the other common ones are already gone)
+    // config holds only the part's own keys, such as radius
     const [rx, ry] = config.radius || [10, 5]
     return [point => {
-        // draw around [0, 0]; Ergogen rotates and moves the shape onto the point afterwards
+        // draw around [0, 0]; Ergogen turns and moves it onto the point
         const model = new makerjs.models.Ellipse(rx, ry)
         const bbox = makerjs.measure.modelExtents(model)
         return [model, {low: bbox.low, high: bbox.high}]
