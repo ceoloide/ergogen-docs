@@ -109,7 +109,7 @@ cases:
 <details>
 <summary>Unibody Case</summary>
 
-A simple way to get a printable case is a tray: a solid block, hollowed out from the top, with the switch holes cut through the floor that's left.
+A simple way to get a printable case is a tray: a solid block, hollowed out from the top, with switch holes cut through the floor so that the floor doubles as the switch plate.
 Here we build one for a unibody board, where both halves of a split layout sit on a single piece.
 
 The points are a small matrix of three columns and two rows, and `mirror` copies it to the right, so the two index columns end up `3u` (57 mm) apart, center to center.
