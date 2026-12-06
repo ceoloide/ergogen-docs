@@ -56,8 +56,7 @@ my-board/
 ```
 
 Ergogen reads the config at the top of the bundle just like a standalone config file.
-If Ergogen finds no `config` file there, or more than one, it stops with `Ambiguous config in bundle!`.
-(A zip that holds the `my-board` folder itself, instead of its contents, gives the same error.)
+When you zip a bundle, zip the files inside `my-board` rather than the folder itself, so the config stays at the top.
 
 Ergogen names each file in `footprints/`, `templates/`, or `outlines/` after its path inside that folder, minus the extension, so sub-folders become part of the name.
 For footprints and templates, Ergogen cuts the name at the first dot, so a file called `switch.v2.js` ends up as just `switch`.
@@ -66,15 +65,9 @@ For example, with `footprints/mx.js` in the bundle, Ergogen uses that footprint 
 
 Footprints and templates are JavaScript modules, written as described in the [PCBs section](./pcbs.md).
 Outlines are either SVG files or JavaScript modules that export a function (see the [outlines section](./outlines.md)).
-Ergogen allows each outline name only once.
-If you put both `brand/logo.svg` and `brand/logo.js` in `outlines/`, Ergogen stops with `Duplicate outline "brand/logo" in bundle!`.
 In bundled JavaScript, Ergogen lets you use `require()` to load only `makerjs` and the engine's own `package.json` (to read its version).
-If your bundled JavaScript tries to load any other module, Ergogen stops with `Unknown dependency "<module>" among the requirements of injection "<name>"!`.
 
 When the bundle is a folder, Ergogen follows symbolic links to other folders, which is handy for sharing one footprint library between several boards.
-If a link loops back into its own parent, Ergogen stops with `Symlink cycle detected at "<folder>"!`.
-
-For a complete example, take a look at the [test bundle](https://github.com/ergogen/ergogen/tree/v4.3.0/test/fixtures/bundle) in the Ergogen repo.
 
 ## Output
 
