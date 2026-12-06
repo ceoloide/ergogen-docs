@@ -163,6 +163,8 @@ Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-p
 Here we put a switch and a diode at every key of a small mirrored board, plus a ProMicro between the two halves.
 Each half has three columns and two rows, and the `board` outline (the key rectangles plus a bridge) becomes the edge cut.
 The bridge and the controller both sit at the average of the two index home keys, right on the mirror line.
+Without rotation, the ProMicro's USB port would face the left index key, and the plug would hit that key.
+So `adjust` turns the controller 90° clockwise (`rotate: -90`) to point the port up at the top edge, and the bridge is 36 mm tall to fit it.
 
 The switch and diode nets come from templating.
 `{{colrow}}` is different at every key, so each switch and its diode share a net of their own, like `pinky_home`.
@@ -206,7 +208,7 @@ outlines:
     - what: rectangle
       where:
         aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
-      size: [3u, 24]
+      size: [3u, 36]
   board:
     - _keys
     - _bridge
@@ -236,6 +238,8 @@ pcbs:
         what: promicro
         where:
           aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+        adjust:
+          rotate: -90
         params:
           P21: pinky
           P20: ring
@@ -251,7 +255,7 @@ pcbs:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Un-routed PCB for a mirrored board: an edge cut around both halves, a switch with a diode below its pins at every key, a ProMicro between the halves, and one enlarged pinky home key with its pinky_home, pinky, and home nets](./assets/pcbs_simple.png)
+![Un-routed PCB for a mirrored board: an edge cut around both halves, a switch with a diode below its pins at every key, a ProMicro between the halves with its USB port facing up, and one enlarged pinky home key with its pinky_home, pinky, and home nets](./assets/pcbs_simple.png)
 
 </div>
 
