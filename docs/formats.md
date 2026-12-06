@@ -82,7 +82,14 @@ output/
     └── main.kicad_pcb
 ```
 
-All 2D output is in millimeters.
+Here's what to expect when you open these files:
+
+- **DXF and SVG**: all 2D output is in millimeters.
+  The DXF keeps [Ergogen's coordinates](./points.md), so a square centered on a key at `[0, 19]` stays centered there when you open it in CAD.
+  The SVG shifts the outline to fit its frame but keeps it right side up.
+- **JSCAD**: Ergogen writes an OpenJSCAD v1-style script for each case, not a ready-to-print mesh.
+- **KiCad PCB**: Ergogen writes just the `.kicad_pcb`, with no schematic or project file.
+  It has the footprints, nets, and outlines in place, ready for [routing](./pcbs.md).
 
 Use `--svg` for a quick look at your outlines in a browser.
 Debug mode (`-d` or `--debug`) lets you check where your keys landed and what changed during [preprocessing](./preprocessing.md).
@@ -103,12 +110,3 @@ Here's which files each mode writes:
 :::note
 If a normal run would write no files, Ergogen prints a message and tries again in debug mode, without immediately failing.
 :::
-
-Here's what to expect when you open these files:
-
-- **DXF and SVG**: the DXF keeps [Ergogen's coordinates](./points.md), so a square centered on a key at `[0, 19]` stays centered there when you open it in CAD.
-  The SVG shifts the outline to fit its frame but keeps it right side up.
-- **`points.yaml`**: Ergogen lists every point by name and includes its `x`, `y`, rotation `r`, and full `meta`.
-- **JSCAD**: Ergogen writes an OpenJSCAD v1-style script for each case, not a ready-to-print mesh.
-- **KiCad PCB**: Ergogen writes just the `.kicad_pcb`, with no schematic or project file.
-  It has the footprints, nets, and outlines in place, ready for [routing](./pcbs.md).
