@@ -1051,7 +1051,6 @@ The squares use the `thumb` tag, which the mirrored thumb keys carry too, so `so
 points:
   zones:
     matrix:
-      key.tags: [alpha]
       columns:
         pinky:
         ring.key.stagger: 5
