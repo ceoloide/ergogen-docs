@@ -65,7 +65,6 @@ Otherwise, the exit code says where it stopped, which comes in handy when you ca
 
 :::info
 Ergogen needs Node.js 24 or newer.
-`npm install` also needs `git` to fetch two dependencies (`hull` and `kle-serial`) straight from GitHub.
 :::
 
 If you want to sneak a peek of the features being developed on the cutting edge, or would like to contribute stuff, you can clone the repo locally by:
