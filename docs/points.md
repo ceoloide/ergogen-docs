@@ -952,10 +952,10 @@ Just like with the `matrix`, this blue point is our running column anchor.
 
 </div>
 
-**Step 2**: We didn't declare any rows for this zone, so Ergogen gives each column a single implicit row called `default`, which means one key per column.
+**Step 2**: We didn't declare any rows for this zone, so each column holds a single key, in the implicit `default` row.
 As with the first `matrix` column, the column anchor stays put.
 The row anchor (red) copies it, so the `near` key lands at `[68.75, -9.18, 0째]`.
-That key would be called `thumbfan_near_default`, but Ergogen trims the `_default` suffix from names, so it ends up as `thumbfan_near`.
+With the `default` row name trimmed, that key is `thumbfan_near`.
 
 </TabItem>
 <TabItem value="3" label="3">
@@ -971,7 +971,6 @@ Then `splay: -28` turns the column 28째 clockwise around its `origin`.
 We set `origin` to `[-11.75, -9]` from the column anchor.
 The green circle marks the pivot at `[78.25, -18.18]`, just past the bottom right corner of `near` and level with both keys' bottom edges.
 Hinging there keeps `home` clear of `near` as it swings down.
-If `home` swung around its own center, its lower left corner would nearly touch `near`'s right edge.
 The column anchor, and with it `thumbfan_home`, ends up at `[92.85, -15.75, -28째]`.
 
 </TabItem>
@@ -986,7 +985,7 @@ The column anchor, and with it `thumbfan_home`, ends up at `[92.85, -15.75, -28�
 So the 21.25mm `spread` follows that tilt and takes us to `[111.61, -25.73, -28째]`.
 We measure `origin` in the same tilted frame.
 With `[-9.5, -9]`, the hinge sits between `home` and `far`, level with their bottom edges and just left of `far`'s bottom left corner.
-Since `splay` is cumulative, this second -28째 stacks on top of the first, and `thumbfan_far` ends up at `[111.77, -32.06, -56째]`.
+Another `splay: -28` turns the column a further 28째 clockwise, so `thumbfan_far` ends up at `[111.77, -32.06, -56째]`.
 
 </TabItem>
 </Tabs>
