@@ -606,18 +606,70 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 <details><summary>Asymmetry</summary>
 <p>
 
+With `asym`, we choose which half of a split board gets a shape, such as a reset-button hole on one side only.
+We mirror the layout from the Tags example and place the same two parts in three outlines, one per `asym` value.
+The circle on `matrix_pinky_home` follows `asym`: the original half with the default `source`, the mirrored half with `clone`, and both halves with `both`.
+The squares use the `thumb` tag, which the mirrored thumb keys carry too, so `source` already reaches both halves and `clone` only the mirrored pair.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      key.tags: [alpha]
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: [thumb]
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key.splay: -15
+  mirror:
+    ref: matrix_index_bottom
+    distance: 4u
+outlines:
+  source:
+    - what: circle
+      where: matrix_pinky_home
+      radius: 5
+    - what: rectangle
+      where: thumb
+      size: 14
+  clone:
+    - what: circle
+      where: matrix_pinky_home
+      radius: 5
+      asym: clone
+    - what: rectangle
+      where: thumb
+      size: 14
+      asym: clone
+  both:
+    - what: circle
+      where: matrix_pinky_home
+      radius: 5
+      asym: both
+    - what: rectangle
+      where: thumb
+      size: 14
+      asym: both
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Across three panels split by a dashed mirror axis, red shapes mark the left pinky home key and all four thumb keys for source, the right pinky home key and right thumb pair for clone, and both pinky home keys and all four thumb keys for both](./assets/outlines_asym.png)
 
 </div>
 </TabItem>
