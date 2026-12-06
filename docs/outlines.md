@@ -726,7 +726,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
   - **`name`**: The name to identify the outline to place. Mandatory.
     The outline it names has to come before the current one in the config.
-    Otherwise, Ergogen stops with `Field "outlines.board.0.name" does not name an existing outline!`, even though that outline exists further down.
+    Otherwise, Ergogen stops and reports that the outline doesn't exist, even though it's defined further down.
 
   - **`origin`**: An optional anchor to specify which point in the existing outline to consider as the origin (i.e., the location of the outline by which it's placed at the requested points during outlining).
 
