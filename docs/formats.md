@@ -110,6 +110,5 @@ Here's what to expect when you open these files:
   The SVG shifts the outline to fit its frame but keeps it right side up.
 - **`points.yaml`**: Ergogen lists every point by name and includes its `x`, `y`, rotation `r`, and full `meta`.
 - **JSCAD**: Ergogen writes an OpenJSCAD v1-style script for each case, not a ready-to-print mesh.
-  The script's `main()` function builds the case.
 - **KiCad PCB**: Ergogen writes just the `.kicad_pcb`, with no schematic or project file.
   It has the footprints, nets, and outlines in place, ready for [routing](./pcbs.md).
