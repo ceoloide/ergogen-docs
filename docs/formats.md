@@ -104,13 +104,11 @@ Here's which files each mode writes:
 If a normal run would write no files, Ergogen prints a message and tries again in debug mode, without immediately failing.
 :::
 
-Ergogen writes these files so you can check key positions, open outlines in CAD, build cases, and route PCBs:
+Here's what to expect when you open each kind of file:
 
-- **DXF and SVG**: MakerJS exports both in millimeters, with positive Y pointing up [just like in Ergogen](./points.md).
+- **DXF and SVG**: positive Y points up, [just like in Ergogen](./points.md).
   A key at `[0, 19]` keeps those coordinates when you open the DXF in CAD, while the SVG shifts the outline to fit its frame.
 - **`points.yaml`**: Ergogen lists every point by name and includes its `x`, `y`, rotation `r`, and full `meta`.
-  It's the place to check why a key landed where it did.
 - **JSCAD**: each case is an OpenJSCAD v1-style script with a `main()` function that builds the case, not a ready-to-print mesh.
-- **KiCAD PCB**: Ergogen places the footprints, assigns the nets, and draws the outlines, leaving the board unrouted.
-  There's no schematic and no project file either, just the `.kicad_pcb`.
-  It's in KiCAD 5 format by default, or KiCAD 8 with `template: kicad8` (see the [PCBs section](./pcbs.md)).
+- **KiCad PCB**: Ergogen writes only the `.kicad_pcb`, with the footprints, nets, and outlines in place but no tracks (see the [PCBs section](./pcbs.md)).
+  There's no schematic or project file.
