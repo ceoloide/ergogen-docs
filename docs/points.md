@@ -645,6 +645,13 @@ points.zones.matrix:
     "colrow": "default_default",
     "name": "matrix",
     "zone": {
+      "columns": {
+        "default": {
+          "rows": {},
+          "key": {},
+          "name": "default"
+        }
+      },
       "name": "matrix"
     },
     "col": {
@@ -703,6 +710,13 @@ points.zones.matrix.key:
         "answer": 42
       },
       // highlight-end
+      "columns": {
+        "default": {
+          "rows": {},
+          "key": {},
+          "name": "default"
+        }
+      },
       "name": "matrix"
     },
     "col": {
@@ -711,13 +725,15 @@ points.zones.matrix.key:
       "name": "default"
     },
     "row": "default",
-    "bind": [0, 0, 0, 0],
+    "bind": [0, 0, 0, 0]
   }
 }
 ```
 
 </TabItem>
 </Tabs>
+
+To see the point metadata for your own config, use the `ergogen` command with `-d` (debug mode) and open `points/points.yaml` in the output folder.
 
 
 ### Layout
