@@ -429,7 +429,7 @@ With the layout from the Tags example, we set `where: meta.row ~ home` in the `b
 Ergogen places a 14 mm square on the three keys in the `home` row of `matrix` (`matrix_pinky_home`, `matrix_ring_home`, and `matrix_index_home`).
 The thumb keys stay out, because their zone declares no rows and Ergogen puts them in a row called `default`.
 For columns, the column name sits one level deeper, at `meta.col.name`, because `meta.col` holds the column's whole config.
-So in the `by_column` part we set `where: meta.col.name ~ /^(ring|index)$/`, and Ergogen places the same square on the four keys of the `ring` and `index` columns.
+So in the `by_column` part we set `where: meta.col.name ~ /ring|index/`, and Ergogen places the same square on the four keys of the `ring` and `index` columns.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -461,7 +461,7 @@ outlines:
       size: 14
   by_column:
     - what: rectangle
-      where: meta.col.name ~ /^(ring|index)$/
+      where: meta.col.name ~ /ring|index/
       size: 14
 ```
 
@@ -469,7 +469,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Two panels showing the eight keys of the layout as gray squares. In the top panel, captioned where: meta.row ~ home, the three home-row keys matrix_pinky_home, matrix_ring_home, and matrix_index_home are filled pale red with red borders. In the bottom panel, captioned where: meta.col.name ~ /^(ring|index)$/, the four keys of the ring and index columns are filled pale red with red borders. The other keys, including both thumb keys, keep gray outlines](./assets/outlines_filter_full.png)
+![Two panels showing the eight keys of the layout as gray squares. In the top panel, captioned where: meta.row ~ home, the three home-row keys matrix_pinky_home, matrix_ring_home, and matrix_index_home are filled pale red with red borders. In the bottom panel, captioned where: meta.col.name ~ /ring|index/, the four keys of the ring and index columns are filled pale red with red borders. The other keys, including both thumb keys, keep gray outlines](./assets/outlines_filter_full.png)
 
 </div>
 </TabItem>

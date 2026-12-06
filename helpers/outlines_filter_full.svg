@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="720" viewBox="0 0 600 720">
   <!--
     Outlines filter example "Full filters": which keys two full form filters select.
-    Top panel: `where: meta.row ~ home`. Bottom panel: `where: meta.col.name ~ /^(ring|index)$/`.
+    Top panel: `where: meta.row ~ home`. Bottom panel: `where: meta.col.name ~ /ring|index/`.
     Copied from the "Tags" template (helpers/outlines_filter_tags.svg); only the selected keys,
     the captions and this comment differ.
     Traced from Ergogen v4.3.0 output (run with -d) for the shared filter base:
@@ -16,7 +16,7 @@
           columns: {tucky: , reachy.key.splay: -15}
       outlines:
         by_row: [{what: rectangle, where: meta.row ~ home, size: 14}]
-        by_column: [{what: rectangle, where: meta.col.name ~ /^(ring|index)$/, size: 14}]
+        by_column: [{what: rectangle, where: meta.col.name ~ /ring|index/, size: 14}]
     Points from points/points.yaml (x, y, r in Ergogen coordinates, y-up):
       matrix_pinky_bottom [0, 0, 0]    matrix_pinky_home [0, 19, 0]
       matrix_ring_bottom  [19, 5, 0]   matrix_ring_home  [19, 24, 0]
@@ -31,7 +31,7 @@
     Names are split after the zone prefix to fit inside the square.
 
     Panels: "panel" (top, `meta.row ~ home`) fills y 0..360, and "panel_2" (bottom,
-    `meta.col.name ~ /^(ring|index)$/`) is the same panel moved down with translate(0, 360).
+    `meta.col.name ~ /ring|index/`) is the same panel moved down with translate(0, 360).
     Groups in the bottom panel take the suffix "_2".
     Inside each panel, "keys" is drawn at 5 px per mm with the Ergogen origin (matrix_pinky_bottom)
     at (154, 189): px = 154 + 5x, py = 189 - 5y. Ergogen rotations are counterclockwise,
@@ -156,6 +156,6 @@
         <text y="30">reachy</text>
       </g>
     </g>
-    <text id="caption_2" class="caption" x="300" y="342">where: meta.col.name ~ /^(ring|index)$/</text>
+    <text id="caption_2" class="caption" x="300" y="342">where: meta.col.name ~ /ring|index/</text>
   </g>
 </svg>
