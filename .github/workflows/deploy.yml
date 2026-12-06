@@ -37,6 +37,8 @@ jobs:
       - name: Resolve Pages address
         id: pages
         env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          BASE_URL: ${{ vars.BASE_URL }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if pages=$(gh api "repos/$GITHUB_REPOSITORY/pages" 2> "$RUNNER_TEMP/pages.err"); then
@@ -52,6 +54,8 @@ jobs:
           fi
           origin=$(sed -E 's#^(https?://[^/]+).*#\1#' <<< "$url")
           path="${url#"$origin"}"
+          origin="${SITE_URL:-$origin}"
+          path="${BASE_URL:-$path}"
           [[ $path == */ ]] || path="$path/"
           {
             echo "site-url=$origin"
