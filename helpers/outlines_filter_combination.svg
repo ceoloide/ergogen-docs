@@ -14,7 +14,7 @@
         thumbs:
           key.tags: [thumb]
           anchor: {ref: matrix_index_bottom, shift: [0, -u - 4]}
-          columns: {tucky: , reachy.key.splay: -15}
+          columns: {tucky: , reachy.key: {spread: 21, splay: -15}}
       outlines:
         either: [{what: rectangle, where: [thumb, matrix_pinky_bottom], size: 14}]
         both: [{what: rectangle, where: [[alpha, /_home/]], size: 14}]
@@ -22,12 +22,12 @@
       matrix_pinky_bottom [0, 0, 0]    matrix_pinky_home [0, 19, 0]
       matrix_ring_bottom  [19, 5, 0]   matrix_ring_home  [19, 24, 0]
       matrix_index_bottom [38, 7, 0]   matrix_index_home [38, 26, 0]
-      thumbs_tucky        [38, -16, 0] thumbs_reachy     [57, -16, -15]
+      thumbs_tucky        [38, -16, 0] thumbs_reachy     [59, -16, -15]
     Every matrix key is tagged "alpha" and both thumb keys "thumb".
     Each key is a 14 x 14 mm switch square (not the 18 x 18 mm key size from meta), the
     `size: 14` the outline places, so the selected squares match the engine output exactly:
     outlines/either.svg holds matrix_pinky_bottom, thumbs_tucky and thumbs_reachy
-    (x -7..65.57, y -24.57..7 mm), and outlines/both.svg the three home-row squares
+    (x -7..67.57, y -24.57..7 mm), and outlines/both.svg the three home-row squares
     (x -7..45, y 12..33 mm).
     Names are split after the zone prefix to fit inside the square.
 
@@ -36,7 +36,7 @@
     Each panel has its label ("OR", "AND") in the top left corner and its `where` caption below the keys.
     Inside each panel, "keys" is drawn at 5 px per mm with the Ergogen origin (matrix_pinky_bottom)
     at (154, 189): px = 154 + 5x, py = 189 - 5y. Ergogen rotations are counterclockwise,
-    so r = -15 becomes rotate(15) in SVG. Keys span px 119..482, py 24..312.
+    so r = -15 becomes rotate(15) in SVG. Keys span px 119..492, py 24..312.
     To mark a key as selected, add the class "selected" to its group; nothing else changes.
     Export at 600 x 720 with headless Chrome.
   -->
@@ -99,7 +99,7 @@
         <text y="19">thumbs_</text>
         <text y="30">tucky</text>
       </g>
-      <g id="thumbs_reachy" class="key selected" transform="translate(285, 80) rotate(15)">
+      <g id="thumbs_reachy" class="key selected" transform="translate(295, 80) rotate(15)">
         <rect x="-35" y="-35" width="70" height="70" />
         <use xlink:href="#point" />
         <text y="19">thumbs_</text>
@@ -153,7 +153,7 @@
         <text y="19">thumbs_</text>
         <text y="30">tucky</text>
       </g>
-      <g id="thumbs_reachy_2" class="key" transform="translate(285, 80) rotate(15)">
+      <g id="thumbs_reachy_2" class="key" transform="translate(295, 80) rotate(15)">
         <rect x="-35" y="-35" width="70" height="70" />
         <use xlink:href="#point" />
         <text y="19">thumbs_</text>

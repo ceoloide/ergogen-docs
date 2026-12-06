@@ -294,7 +294,9 @@ points:
         shift: [0, -u - 4]
       columns:
         tucky:
-        reachy.key.splay: -15
+        reachy.key:
+          spread: 21
+          splay: -15
 outlines:
   tags:
     - what: rectangle
@@ -346,7 +348,9 @@ points:
         shift: [0, -u - 4]
       columns:
         tucky:
-        reachy.key.splay: -15
+        reachy.key:
+          spread: 21
+          splay: -15
 outlines:
   regex:
     - what: rectangle
@@ -398,7 +402,9 @@ points:
         shift: [0, -u - 4]
       columns:
         tucky:
-        reachy.key.splay: -15
+        reachy.key:
+          spread: 21
+          splay: -15
 outlines:
   negation:
     - what: rectangle
@@ -453,7 +459,9 @@ points:
         shift: [0, -u - 4]
       columns:
         tucky:
-        reachy.key.splay: -15
+        reachy.key:
+          spread: 21
+          splay: -15
 outlines:
   by_row:
     - what: rectangle
@@ -509,7 +517,9 @@ points:
         shift: [0, -u - 4]
       columns:
         tucky:
-        reachy.key.splay: -15
+        reachy.key:
+          spread: 21
+          splay: -15
 outlines:
   either:
     - what: rectangle
