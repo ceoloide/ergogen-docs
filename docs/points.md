@@ -1332,17 +1332,11 @@ points:
 <details>
 <summary>Asymmetry</summary>
 
-Here we mirror a four-column `matrix` zone with a global `mirror`, and use [`asym`](#mirroring) to leave one column off each half.
-Ergogen puts the mirror axis `1.5u` to the right of `matrix_inner_bottom`, half the `distance` of `3u`.
-Ergogen places the axis before it drops any keys, so `matrix_inner_bottom` can serve as the reference even though `asym: clone` removes it from the output.
-
-The `outer` column sets `asym: source`, so `matrix_outer_bottom` and `matrix_outer_top` get no mirrored copies.
-The `inner` column sets `asym: clone`, so Ergogen drops `matrix_inner_bottom` and `matrix_inner_top`, and only their `mirror_` copies remain.
-`pinky` and `index` keep the default `both` and show up on both halves, so each half ends up with six keys.
-
-We set `side: left` in `points.key` for the source keys and use the key-level [`mirror`](#keys) override to set `side: right` on their mirrored copies.
-
-In the Visualization tab, a dashed ghost marks each missing counterpart.
+Here we mirror a three-row `matrix` zone and put a rotary encoder on the left half, in place of the top `index` key.
+`index.rows.top` sets [`asym`](#mirroring) to `clone`, so Ergogen drops `matrix_index_top` and keeps only its mirror image on the right, `mirror_matrix_index_top`.
+The `encoder` zone is a single point one unit above `matrix_index_home`, right where the dropped key would sit.
+With `asym: source`, it stays on the left and gets no mirrored copy.
+The other keys keep the default `both`, so they show up on both halves.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -1352,18 +1346,21 @@ points:
   zones:
     matrix:
       columns:
-        outer.key.asym: source
         pinky:
-        index:
-        inner.key.asym: clone
+        ring:
+        middle:
+        index.rows.top.asym: clone
       rows:
         bottom:
+        home:
         top:
-  key:
-    side: left
-    mirror.side: right
+    encoder:
+      anchor:
+        ref: matrix_index_home
+        shift: [0, u]
+      key.asym: source
   mirror:
-    ref: matrix_inner_bottom
+    ref: matrix_index_bottom
     distance: 3u
 ```
 
@@ -1371,7 +1368,7 @@ points:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Asymmetry example, with the pinky and index columns in black on the source half and in blue on the mirrored half across a dashed axis, the outer column in red on the left only, the inner column in red on the right only, pale dashed ghosts where their counterparts would be, and side: left and side: right under the halves](./assets/points_asym.png)
+![Asymmetry example, with the left half in black and the right half in blue across a dashed mirror axis. A red circle marks the encoder in place of the left top index key, labeled asym: source, and the right top index key is red, labeled asym: clone](./assets/points_asym.png)
 
 </div>
 </TabItem>
