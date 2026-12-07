@@ -1383,7 +1383,14 @@ points:
 On a one-piece board, one Pro Micro can read both halves.
 The halves can share their row pins, but each column needs a pin of its own.
 So every column stores its pin in a custom `column_net` field, and the key-level [`mirror`](#keys) override gives its mirror image a different one.
-The rows set `row_net` without an override, so both halves share `P15` and `P14`.
+The rows set `row_net` without an override, so both halves share `P16` and `P10`.
+
+The switches and diodes read those fields as `{{column_net}}` and `{{row_net}}`, so every key connects straight to its pins.
+Since the nets carry the Pro Micro's own pin names, the `promicro` footprint needs no `params`.
+It sits on a bridge between the halves, turned so its USB port faces the top edge.
+
+<Tabs>
+<TabItem value="config" label="Config" default>
 
 ```yaml
 points:
@@ -1392,22 +1399,74 @@ points:
       columns:
         pinky.key:
           column_net: P21
-          mirror.column_net: P9
+          # highlight-next-line
+          mirror.column_net: P14
         ring.key:
+          stagger: 5
           column_net: P20
-          mirror.column_net: P8
-        middle.key:
+          # highlight-next-line
+          mirror.column_net: P15
+        index.key:
+          stagger: 2
           column_net: P19
-          mirror.column_net: P7
+          # highlight-next-line
+          mirror.column_net: P18
       rows:
-        bottom.row_net: P15
-        home.row_net: P14
+        bottom.row_net: P16
+        home.row_net: P10
   mirror:
-    ref: matrix_middle_bottom
+    ref: matrix_index_bottom
     distance: 3u
+outlines:
+  _keys:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  _bridge:
+    - what: rectangle
+      where:
+        aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+      size: [3u, 36]
+  board:
+    - _keys
+    - _bridge
+pcbs:
+  main:
+    outlines:
+      edge:
+        outline: board
+    footprints:
+      keys:
+        what: mx
+        where: /matrix_/
+        params:
+          from: "{{colrow}}"
+          to: "{{column_net}}"
+      diodes:
+        what: diode
+        where: /matrix_/
+        adjust:
+          shift: [0, -4.7]
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+      mcu:
+        what: promicro
+        where:
+          aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+        adjust:
+          rotate: -90
 ```
 
-`matrix_pinky_home` ends up with `column_net: P21` and `mirror_matrix_pinky_home` with `P9`, while both keep `row_net: P14`.
-A [switch footprint](./pcbs.md) can then read the pin as `{{column_net}}`, so each switch connects to its own column pin.
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+<div style={{textAlign: 'center'}}>
+
+![Key-level mirror override example: a one-piece board outline with a Pro Micro on the bridge between the halves, its USB port at the top edge. Green dashed lines run down each column to its pin, P21, P20 and P19 on the left and P18, P15 and P14 on the right. Blue dashed lines join each row to P10 and P16 on both sides](./assets/points_mirror_override.png)
+
+</div>
+</TabItem>
+</Tabs>
 
 </details>
