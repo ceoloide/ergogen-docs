@@ -701,12 +701,14 @@ Instead, we could write `adjust.shift: [.5 sx, 0]`, referencing the size's x val
 With this, let's see a list of what actual shapes we can place, what extra attributes they have, and what extra units they introduce:
 
 - **`rectangle`**: A basic rectangle primitive.
+  Ergogen gives each rectangle two units of its own, `sx` and `sy`, set to its width and height, so `bevel`, `corner`, and `adjust` can follow its size.
 
-  - **`size`**: Either a number or an array in the form `[num_x, num_y]`, representing the width/height of the rectangle(s) to place. If it's a single number `num`, it's interpreted as `[num, num]` (i.e., a square). Mandatory. Introduces `sx` and `sy` as units for width and height, respectively.
+  - **`size`**: Either a number or an array in the form `[num_x, num_y]`, representing the width/height of the rectangle(s) to place. If it's a single number `num`, it's interpreted as `[num, num]` (i.e., a square). Mandatory.
 
   - **`bevel`**: Optional beveling for the rectangles, default is `0`.
   
   - **`corner`**: Optional corner radius for the rectangles, default is `0`.
+    With `corner: 0.5 sy`, the short ends of a wide rectangle become half circles.
 
     :::caution
     `size` represents the final size of the resulting rectangle, so any `bevel` or `corner` values are subtracted from it appropriately to make room for the bevels/radii.
@@ -719,8 +721,9 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     :::
 
 - **`circle`**: A basic circle primitive.
+  Ergogen gives each circle a unit of its own, `r`, set to its radius.
 
-  - **`radius`**: The radius of the circle to place. Mandatory. Introduces `r` as a unit.
+  - **`radius`**: The radius of the circle to place. Mandatory.
 
 - **`polygon`**: A custom polygon.
 
@@ -735,6 +738,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 - **`outline`**: Allows reuse of an already existing outline as a primitive for further outlines.
 
   - **`name`**: The name to identify the outline to place. Mandatory.
+    The outline it names has to come before the current one in the config.
 
   - **`origin`**: An optional anchor to specify which point in the existing outline to consider as the origin (i.e., the location of the outline by which it's placed at the requested points during outlining).
 
@@ -795,7 +799,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 At this point, we're done with actual outline functionality, but there are some extra shorthands and conveniences worth mentioning.
 
 The first kind are `string shorthands`, where a part within an outline is given by a single string instead of a whole object.
-This is a streamlined way to refer to already existing outlines and combine them further.
+We can use this shorthand to combine outlines defined earlier in the config.
 The format of this string should start with a symbol from `[+, -, ~, ^]`, followed by a name, and is equivalent to adding/subtracting/intersecting/stacking an outline of that name, respectively.
 More specifically, `~something` is equivalent to:
 
@@ -818,6 +822,7 @@ joints: beveled
 
 Finally, "private" outlines: if we only want to use an outline as a building block for further outlines, we can start its name with an underscore (e.g., `_my_name`) to prevent it from being actually exported.
 (By convention, a starting underscore is kind of like a "private" marker.)
+Debug mode exports them anyway (see the [Output](./formats.md#output) section), so we can check each building block on its own.
 
 
 
