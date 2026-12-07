@@ -3,18 +3,18 @@
     Outlines example "Adjustments": adjust, expand, fillet and scale, each in its own outline.
     Traced from Ergogen v4.3.0 output (run with -d) for the shared outlines base points
     (matrix zone of pinky/ring/index x bottom/home with ring.key.stagger 5 and index.key.stagger 2,
-    thumbs zone anchored at matrix_index_bottom shifted [0, -u - 4], reachy.key.splay -15), and:
+    thumbs zone anchored at matrix_index_bottom shifted [0, -u - 4], reachy.key: {spread: 21, splay: -15}), and:
       outlines:
-        _keys:    [{what: rectangle, where: /^matrix_/, size: 18, bound: true}]
+        _keys:    [{what: rectangle, where: /matrix_/, size: 18, bound: true}]
         adjusted: [{what: rectangle, where: matrix_pinky_bottom, size: [10, 6], adjust.shift: [0.5 sx, -u]}]
-        expanded: [{what: outline, name: _keys, expand: 3)}]
+        expanded: [{what: outline, name: _keys, expand: 3}]
         filleted: [{what: outline, name: _keys, fillet: 2}]
         half:     [{what: outline, name: _keys, scale: 0.5}]
     Points from points/points.yaml (x, y in Ergogen coordinates, y-up, all r = 0):
       matrix_pinky_bottom [0, 0]    matrix_pinky_home [0, 19]
       matrix_ring_bottom  [19, 5]   matrix_ring_home  [19, 24]
       matrix_index_bottom [38, 7]   matrix_index_home [38, 26]
-    The thumb keys are not matched by /^matrix_/, so they are not drawn.
+    The thumb keys are not matched by /matrix_/, so they are not drawn.
     Geometry from the engine's outline models (absolute Ergogen millimeters, y-up):
       _keys     56 x 44, x -9..47, y -9..35
       adjusted  10 x 6, x 0..10, y -22..-16: sx = 10 and u = 19 (units.yaml), so the shift
@@ -102,7 +102,7 @@
     <g transform="translate(74, 164) scale(4, -4)">
       <path class="result" d="M -9 -12 L 9 -12 A 3 3 0 0 1 12 -9 L 12 -7 L 28 -7 A 3 3 0 0 1 30.8284 -5 L 47 -5 A 3 3 0 0 1 50 -2 L 50 35 A 3 3 0 0 1 47 38 L 29 38 A 3 3 0 0 1 26.1716 36 L 10 36 A 3 3 0 0 1 7 33 L 7 31 L -9 31 A 3 3 0 0 1 -12 28 L -12 -9 A 3 3 0 0 1 -9 -12 Z" />
     </g>
-    <text class="caption" x="150" y="278">expand: 3)</text>
+    <text class="caption" x="150" y="278">expand: 3</text>
   </g>
 
   <!-- fillet: _keys (gray) and the filleted outline (black), with the corner at (47, 35) magnified -->

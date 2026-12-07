@@ -1119,7 +1119,6 @@ outlines:
 
 We nudge a small rectangle off its key with `adjust`, then use `expand`, `fillet`, and `scale` on one bound block of keys for a plate edge, rounded corners, and a half-size preview.
 `0.5 sx` is half the rectangle's own width, so `adjust` moves it 5 millimeters to the right of `matrix_pinky_bottom` and one `u` down.
-The 56×44 millimeter `_keys` block grows to 62×50 in `expanded`, with round joints from the [`3)` shorthand](#syntactic-sugar), and shrinks to 28×22 in `half`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -1141,11 +1140,13 @@ points:
         shift: [0, -u - 4]
       columns:
         tucky:
-        reachy.key.splay: -15
+        reachy.key:
+          spread: 21
+          splay: -15
 outlines:
   _keys:
     - what: rectangle
-      where: /^matrix_/
+      where: /matrix_/
       size: 18
       bound: true
   adjusted:
@@ -1156,7 +1157,7 @@ outlines:
   expanded:
     - what: outline
       name: _keys
-      expand: 3)
+      expand: 3
   filleted:
     - what: outline
       name: _keys
