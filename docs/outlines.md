@@ -696,7 +696,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
   - **`bevel`**: Optional beveling for the rectangles, default is `0`.
   
   - **`corner`**: Optional corner radius for the rectangles, default is `0`.
-    Both `bevel` and `corner` can use the `sx` and `sy` units, so `corner: 0.5 sy` turns the short ends of a wide rectangle into half circles.
+    Both `bevel` and `corner` can use `sx` and `sy`, the rectangle's own width and height, so `corner: 0.5 sy` turns the short ends of a wide rectangle into half circles.
 
     :::caution
     `size` represents the final size of the resulting rectangle, so any `bevel` or `corner` values are subtracted from it appropriately to make room for the bevels/radii.
@@ -726,7 +726,6 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
   - **`name`**: The name to identify the outline to place. Mandatory.
     The outline it names has to come before the current one in the config.
-    Otherwise, Ergogen stops and reports that the outline doesn't exist, even though it's defined further down.
 
   - **`origin`**: An optional anchor to specify which point in the existing outline to consider as the origin (i.e., the location of the outline by which it's placed at the requested points during outlining).
 
