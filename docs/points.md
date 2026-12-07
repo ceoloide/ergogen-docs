@@ -1333,8 +1333,7 @@ points:
 <summary>Asymmetry</summary>
 
 Here we mirror a four-column `matrix` zone with a global `mirror`, and use [`asym`](#mirroring) to leave one column off each half.
-`matrix_inner_bottom` sits at `[57, 0]`.
-Ergogen adds 28.5mm, half the `distance` of `3u`, to its `x`, which puts the mirror axis at `x = 85.5`.
+Ergogen puts the mirror axis `1.5u` to the right of `matrix_inner_bottom`, half the `distance` of `3u`.
 Ergogen places the axis before it drops any keys, so `matrix_inner_bottom` can serve as the reference even though `asym: clone` removes it from the output.
 
 The `outer` column sets `asym: source`, so `matrix_outer_bottom` and `matrix_outer_top` get no mirrored copies.
@@ -1343,8 +1342,7 @@ The `inner` column sets `asym: clone`, so Ergogen drops `matrix_inner_bottom` an
 
 We set `side: left` in `points.key` for the source keys and use the key-level [`mirror`](#keys) override to set `side: right` on their mirrored copies.
 
-In the Visualization tab, the `both` keys are black on the source half and blue on the mirrored half.
-The keys that exist on one side only are red, and a dashed ghost marks each missing counterpart.
+In the Visualization tab, a dashed ghost marks each missing counterpart.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
