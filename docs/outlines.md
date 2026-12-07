@@ -1180,7 +1180,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Five panels with originals in gray and results in black: adjust shifts a rectangle from the index column's home key to beside the column along a red arrow that ends at the rectangle's center, scale halves the key block toward the origin, expand adds a 3 millimeter margin around it, a fillet of 2 rounds its corners but leaves the short stagger steps sharp, and a second fillet of 0.5 rounds those steps](./assets/outlines_adjust.png)
+![Five panels with originals in gray and results in black: adjust shifts a rectangle from the index column's home key to beside the column along an arrow that ends at a red marker on the rectangle's center, scale halves the key block toward the origin, expand adds a 3 millimeter margin around it, a fillet of 2 rounds its corners but leaves the short stagger steps sharp, and a second fillet of 0.5 rounds those steps](./assets/outlines_adjust.png)
 
 </div>
 </TabItem>
