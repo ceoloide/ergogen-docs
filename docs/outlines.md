@@ -989,11 +989,13 @@ points:
         shift: [0, -u - 4]
       columns:
         tucky:
-        reachy.key.splay: -15
+        reachy.key:
+          spread: 21
+          splay: -15
 outlines:
   _keys:
     - what: rectangle
-      where: /^matrix_/
+      where: /matrix_/
       size: 18
       bound: true
   add:
@@ -1016,7 +1018,7 @@ outlines:
   stack:
     - _keys
     - what: rectangle
-      where: /^matrix_/
+      where: /matrix_/
       size: 14
       operation: stack
 ```
