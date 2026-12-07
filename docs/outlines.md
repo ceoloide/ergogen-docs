@@ -1044,6 +1044,12 @@ We mirror the layout from the Tags example and place the same two parts in three
 The circle on `matrix_pinky_home` follows `asym`: the original half with the default `source`, the mirrored half with `clone`, and both halves with `both`.
 The squares use the `thumb` tag, which the mirrored thumb keys carry too, so `source` already reaches both halves and `clone` only the mirrored pair.
 
+:::caution
+A key name in `where` matches that key alone.
+Its mirrored copy is named `mirror_matrix_pinky_home`, so the `source` outline gets a single circle.
+To reach both halves, use a regex such as `/matrix_pinky_home/`, which matches both names, or set `asym: both`.
+:::
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
