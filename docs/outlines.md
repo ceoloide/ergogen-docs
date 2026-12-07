@@ -672,7 +672,8 @@ Options include:
 
 - **`fillet`** rounds the outline's corners when the radius is greater than the default of `0`.
   Ergogen applies it last, after `scale` and `expand`.
-  If the radius is larger than either of the corner's neighboring line segments, that corner is skipped.
+  Each rounded corner uses up part of both its edges (as much as the radius, at a right angle), and a corner stays sharp if an edge has too little length left.
+  So to round both ends of a short edge, keep the radius under half its length.
 
   :::tip
   Once a corner is filleted, it won't be filleted again, so it's safe to apply a `fillet` with increasingly smaller radii to catch every sharp corner if desired.
@@ -1117,8 +1118,12 @@ outlines:
 <details>
 <summary>Adjustments</summary>
 
-We nudge a small rectangle off its key with `adjust`, then use `expand`, `fillet`, and `scale` on one bound block of keys for a plate edge, rounded corners, and a half-size preview.
-`0.5 sx` is half the rectangle's own width, so `adjust` moves it 5 millimeters to the right of `matrix_pinky_bottom` and one `u` down.
+We place a rectangle for a Pro Micro controller beside the index column with `adjust`, then use `scale`, `expand`, and `fillet` on one bound block of keys for a half-size preview, a plate edge, and rounded corners.
+The rectangle is 20 millimeters wide and 36 tall, with room around the Pro Micro (about 18 × 33 millimeters).
+`adjust` starts from the center of `matrix_index_home`.
+`9` is half a key rectangle, and `0.5 sx` and `0.5 sy` are half the rectangle's own width and height, so its left side meets the column and the tops line up, whatever size we give it.
+A `fillet` of `2` is too big for the short edges at the index column's 2 millimeter stagger, so those corners stay sharp.
+`smoothed` fillets `filleted` again with `0.5` to round them too.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -1149,11 +1154,15 @@ outlines:
       where: /matrix_/
       size: 18
       bound: true
-  adjusted:
+  controller:
     - what: rectangle
-      where: matrix_pinky_bottom
-      size: [10, 6]
-      adjust.shift: [0.5 sx, -u]
+      where: matrix_index_home
+      size: [20, 36]
+      adjust.shift: [9 + 0.5 sx, 9 - 0.5 sy]
+  half:
+    - what: outline
+      name: _keys
+      scale: 0.5
   expanded:
     - what: outline
       name: _keys
@@ -1162,17 +1171,17 @@ outlines:
     - what: outline
       name: _keys
       fillet: 2
-  half:
+  smoothed:
     - what: outline
-      name: _keys
-      scale: 0.5
+      name: filleted
+      fillet: 0.5
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Four panels with originals in gray and results in black: adjust shifts a rectangle along a red arrow, expand adds a 3 millimeter margin around the key block, fillet rounds most of its corners, and scale halves it toward the origin](./assets/outlines_adjust.png)
+![Five panels with originals in gray and results in black: adjust shifts a rectangle from the index column's home key to beside the column along a red arrow, scale halves the key block toward the origin, expand adds a 3 millimeter margin around it, a fillet of 2 rounds its corners but leaves the short stagger steps sharp, and a second fillet of 0.5 rounds those steps](./assets/outlines_adjust.png)
 
 </div>
 </TabItem>
