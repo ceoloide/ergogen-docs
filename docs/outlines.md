@@ -1118,10 +1118,9 @@ outlines:
 <details>
 <summary>Adjustments</summary>
 
-We place a rectangle for a Pro Micro controller beside the index column with `adjust`, then use `scale`, `expand`, and `fillet` on one bound block of keys for a half-size preview, a plate edge, and rounded corners.
-The rectangle is 20 millimeters wide and 36 tall, with room around the Pro Micro (about 18 × 33 millimeters).
+We place a rectangle the size of a Pro Micro controller (about 18 × 33 millimeters) beside the index column with `adjust`, then use `scale`, `expand`, and `fillet` on one bound block of keys for a half-size preview, a plate edge, and rounded corners.
 `adjust` starts from the center of `matrix_index_home`.
-`9` is half a key rectangle, and `0.5 sx` and `0.5 sy` are half the rectangle's own width and height, so its left side meets the column and the tops line up, whatever size we give it.
+`9` reaches the right side of the column, `2` leaves a gap to the keys, and `0.5 sx` and `0.5 sy` are half the rectangle's own width and height, so it clears the column and lines up with its top edge, whatever size we give it.
 A `fillet` of `2` is too big for the short edges at the index column's 2 millimeter stagger, so those corners stay sharp.
 `smoothed` fillets `filleted` again with `0.5` to round them too.
 
@@ -1157,8 +1156,8 @@ outlines:
   controller:
     - what: rectangle
       where: matrix_index_home
-      size: [20, 36]
-      adjust.shift: [9 + 0.5 sx, 9 - 0.5 sy]
+      size: [18, 33]
+      adjust.shift: [9 + 2 + 0.5 sx, 9 - 0.5 sy]
   half:
     - what: outline
       name: _keys
@@ -1181,7 +1180,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Five panels with originals in gray and results in black: adjust shifts a rectangle from the index column's home key to beside the column along a red arrow, scale halves the key block toward the origin, expand adds a 3 millimeter margin around it, a fillet of 2 rounds its corners but leaves the short stagger steps sharp, and a second fillet of 0.5 rounds those steps](./assets/outlines_adjust.png)
+![Five panels with originals in gray and results in black: adjust shifts a rectangle from the index column's home key to beside the column along a red arrow that ends at the rectangle's center, scale halves the key block toward the origin, expand adds a 3 millimeter margin around it, a fillet of 2 rounds its corners but leaves the short stagger steps sharp, and a second fillet of 0.5 rounds those steps](./assets/outlines_adjust.png)
 
 </div>
 </TabItem>
