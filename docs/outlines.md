@@ -672,7 +672,8 @@ Options include:
 
 - **`fillet`** rounds the outline's corners when the radius is greater than the default of `0`.
   Ergogen applies it last, after `scale` and `expand`.
-  If the radius is larger than either of the corner's neighboring line segments, that corner is skipped.
+  Each rounded corner uses up part of both its edges (as much as the radius, at a right angle), and a corner stays sharp if an edge has too little length left.
+  So to round both ends of a short edge, keep the radius under half its length.
 
   :::tip
   Once a corner is filleted, it won't be filleted again, so it's safe to apply a `fillet` with increasingly smaller radii to catch every sharp corner if desired.
@@ -1117,20 +1118,136 @@ outlines:
 <details>
 <summary>Adjustments</summary>
 
+This example takes the keys from the filter examples to a PCB outline, one outline per step, in the order a builder would work: place the controller, add a logo, join everything into one board, then give it a margin and round its corners.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key:
+          spread: 21
+          splay: -15
+outlines:
+  _keys:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  controller:
+    - what: rectangle
+      where: matrix_index_home
+      size: [18, 33]
+      adjust.shift: [9 + 3 + 0.5 sx, 9 - 0.5 sy]
+  _logo:
+    - what: ergogen_logo
+      scale: 0.8
+  logo:
+    - what: outline
+      name: _logo
+      where: thumbs_tucky
+      adjust.shift: [-u, 0]
+  joined:
+    - what: outline
+      name: _keys
+    - what: outline
+      name: controller
+    - what: rectangle
+      where: matrix_index_home
+      size: [18, 12]
+      adjust.shift: [9 + 3 + 0.5 sx, 9 - 33 - 0.5 sy]
+    - what: rectangle
+      where: thumbs_tucky
+      size: [20, 18]
+      adjust.shift: [-u, 0]
+  expanded:
+    - what: outline
+      name: joined
+      expand: 3
+  pcb:
+    - what: outline
+      name: expanded
+      fillet: 1.5
 ```
 
 </TabItem>
-<TabItem value="visualization" label="Visualization">
+<TabItem value="1" label="1">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![The keys in light gray and a rectangle the size of a Pro Micro in black beside the index column, with a black arrow from a gray marker on the center of the index column's home key to a red marker on the center of the rectangle](./assets/outlines_adjust_1.png)
 
 </div>
+
+**Step 1**: `controller` places a rectangle the size of a Pro Micro (about 18 × 33 millimeters) beside the index column.
+`adjust` starts from the center of `matrix_index_home`.
+`9` reaches the right side of the column, `3` leaves a gap to the keys, and `0.5 sx` and `0.5 sy` are half the rectangle's own width and height.
+So the rectangle clears the column and lines up with its top edge, whatever size we give it.
+
+</TabItem>
+<TabItem value="2" label="2">
+<div style={{textAlign: 'center'}}>
+
+![Under the ring column, beside the left thumb key, the Ergogen logo at full size in gray and at 0.8 times that size in black, at the end of a black arrow that runs left from a gray marker on the left thumb key to a red marker on the logo's center](./assets/outlines_adjust_2.png)
+
+</div>
+
+**Step 2**: `_logo` shrinks the built-in `ergogen_logo` from 15 to 12 millimeters wide with `scale: 0.8`.
+`scale` works around `[0, 0]`, which is also where a part with no `where` sits, so we size the logo in an outline of its own before we place it.
+`logo` then puts that outline on the left thumb key, `thumbs_tucky`, and `adjust.shift: [-u, 0]` moves it one key spacing to the left, under the ring column.
+
+</TabItem>
+<TabItem value="3" label="3">
+<div style={{textAlign: 'center'}}>
+
+![The keys, the controller, and two rectangles combined into a black outline, with the rectangles in red: one below the controller reaching into the splayed thumb key, and one around the logo between the pinky column and the left thumb key](./assets/outlines_adjust_3.png)
+
+</div>
+
+**Step 3**: `joined` combines the keys, the controller, and two rectangles that fill in the board.
+The first one's `adjust` matches the controller's, except that `- 33` moves it down by the controller's height, so its top edge meets the controller's bottom edge.
+At 12 millimeters tall, it reaches into the splayed thumb key, and without it the next step would leave a narrow slit between the two.
+The second one sits on the same spot as the logo, so the logo lands on the board.
+At 20 millimeters wide, it reaches from the pinky column to the left thumb key, and it's as tall as that key, so their bottom edges line up.
+
+</TabItem>
+<TabItem value="4" label="4">
+<div style={{textAlign: 'center'}}>
+
+![The joined outline in gray, and the expanded outline in black around it, 3 millimeters bigger all around, in one piece with rounded outer corners and sharp inner ones](./assets/outlines_adjust_4.png)
+
+</div>
+
+**Step 4**: `expanded` grows `joined` by 3 millimeters, for a margin around the keys and the controller.
+Every slit between the pieces is narrower than twice that, so they all close up.
+`expand` rounds the outer corners (`joints` defaults to `round`), but the inner corners stay sharp.
+
+</TabItem>
+<TabItem value="5" label="5">
+<div style={{textAlign: 'center'}}>
+
+![The expanded outline in gray and the final pcb outline in black, with its rounded inner corners in red; an inset magnifies the corner below the pinky column, showing the sharp gray corner under the red arc](./assets/outlines_adjust_5.png)
+
+</div>
+
+**Step 5**: `pcb` rounds those inner corners with a `fillet` of `1.5`.
+Where the ring column steps up from the pinky column, the round joint from `expand` leaves only 2 millimeters of straight edge, so a radius of `2` or more would leave that corner sharp.
+The shallow bend under the thumb keys keeps its point, because `expand` leaves only a sliver of rounded edge beside it.
+
 </TabItem>
 </Tabs>
 
