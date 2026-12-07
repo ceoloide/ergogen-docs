@@ -1283,8 +1283,7 @@ We keep the `matrix` zone from the previous example and add the highlighted `cen
 By then, `matrix` has already rotated and mirrored itself, so `center` can anchor to the adjusted points, mirror copies included.
 
 The `center` anchor uses [`aggregate`](#attributes) to average `matrix_inner_bottom` and its mirror image `mirror_matrix_inner_bottom`.
-In the Visualization tab, the original key is green and its mirror image is blue.
-Since the two keys are mirror images, their average lands right on the mirror axis.
+In the Visualization tab, the average lands the key right on the mirror axis.
 The `-20°` and `20°` headings cancel out too, so the averaged point faces straight up at `0°`.
 With that heading, `shift: [0, -u]` moves it straight down by one unit.
 
