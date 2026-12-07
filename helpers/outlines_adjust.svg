@@ -8,7 +8,7 @@
         _keys:      [{what: rectangle, where: /matrix_/, size: 18, bound: true}]
         controller: [{what: rectangle, where: matrix_index_home, size: [18, 33],
                       adjust.shift: [9 + 2 + 0.5 sx, 9 - 0.5 sy]}]
-        half:       [{what: outline, name: _keys, scale: 0.5}]
+        logo:       [{what: ergogen_logo, scale: 3}]
         expanded:   [{what: outline, name: _keys, expand: 3}]
         filleted:   [{what: outline, name: _keys, fillet: 2}]
         smoothed:   [{what: outline, name: filleted, fillet: 0.5}]
@@ -25,8 +25,8 @@
                   so the shift [9 + 2 + 0.5 sx, 9 - 0.5 sy] is [20, -7.5] from matrix_index_home.
                   Its left edge is 2 mm right of the index keys, the tops line up, and reachy is
                   6.98 mm below it.
-      half        28 x 22, x -4.5..23.5, y -4.5..17.5: every coordinate of _keys halved,
-                  about [0, 0] (matrix_pinky_bottom).
+      logo        the built-in ergogen_logo, 15 x 9.058 and centered on its origin, placed on [0, 0]
+                  (no where); scale: 3 makes it 45 x 27.174, x -22.5..22.5, y -13.587..13.587.
       expanded    62 x 50, x -12..50, y -12..38, round joints (radius 3) on the 8 convex corners;
                   the concave corners stay sharp, and the two 2 mm steps are swallowed.
       filleted    56 x 44, radius 2 on 8 of the 12 corners; the four corners at the two 2 mm steps
@@ -42,7 +42,8 @@
     Layout: the adjust panel spans the full width, at translate(178, 156) scale(4, -4), so
     px = 178 + 4x, py = 156 - 4y; caption at y = 292. The other panels are 300 px wide, in
     Ergogen millimeters through translate(74, 164) scale(4, -4) inside each panel:
-    scale and expand at panel y = 314 (captions at panel y 238), fillet: 2 and fillet: 0.5 at
+    scale and expand at panel y = 314 (captions at panel y 238; the scale panel centers the
+    logo on panel px (150, 112)), fillet: 2 and fillet: 0.5 at
     panel y = 568 (captions at panel y 226). About 30 px separate each caption from the panels below.
     All panels share one 4 px per millimeter scale. Strokes use non-scaling-stroke, so their
     widths are in px. Annotations are in panel px.
@@ -110,22 +111,21 @@
     <text class="caption" x="300" y="292">adjust.shift: [9 + 2 + 0.5 sx, 9 - 0.5 sy]</text>
   </g>
 
-  <!-- scale: _keys (gray) and the half-size result (black), scaled about [0, 0] -->
+  <!-- scale: the built-in ergogen_logo (gray, 15 mm wide) and the same logo at scale: 3 (black),
+       both centered on [0, 0], where a part with no where is placed -->
   <g id="panel_scale" transform="translate(0, 314)">
-    <g transform="translate(74, 164) scale(4, -4)">
-      <use xlink:href="#keys" class="before" />
+    <g transform="translate(150, 112) scale(4, -4)">
+      <path class="before" d="M -7.5 4.529 L 7.5 4.529 L 7.5 1.527 L 6.003 3.002 L -7.5 3.002 Z M -4.476 0.764 L 2.129 0.764 L 0.602 -0.764 L -5.999 -0.764 Z M -7.5 -3.002 L 6.003 -3.002 L 7.5 -1.501 L 7.5 -4.529 L -7.5 -4.529 Z" />
     </g>
-    <!-- guides from [0, 0] (74, 164) to the outer corners of _keys, through the corners of half -->
-    <line class="guide" x1="74" y1="164" x2="38" y2="200" />
-    <line class="guide" x1="74" y1="164" x2="262" y2="172" />
-    <line class="guide" x1="74" y1="164" x2="262" y2="24" />
-    <line class="guide" x1="74" y1="164" x2="38" y2="52" />
-    <g transform="translate(74, 164) scale(4, -4)">
-      <path class="result" d="M -4.5 -4.5 L 4.5 -4.5 L 4.5 -2 L 14 -2 L 14 -1 L 23.5 -1 L 23.5 17.5 L 14.5 17.5 L 14.5 16.5 L 5 16.5 L 5 14 L -4.5 14 Z" />
+    <!-- guides from each outer corner of the logo to the same corner of the scaled logo; extended, they meet at [0, 0] (150, 112) -->
+    <line class="guide" x1="120" y1="93.884" x2="60" y2="57.652" />
+    <line class="guide" x1="180" y1="93.884" x2="240" y2="57.652" />
+    <line class="guide" x1="180" y1="130.116" x2="240" y2="166.348" />
+    <line class="guide" x1="120" y1="130.116" x2="60" y2="166.348" />
+    <g transform="translate(150, 112) scale(4, -4)">
+      <path class="result" d="M -22.5 13.587 L 22.5 13.587 L 22.5 4.581 L 18.009 9.006 L -22.5 9.006 Z M -13.428 2.292 L 6.387 2.292 L 1.806 -2.292 L -17.997 -2.292 Z M -22.5 -9.006 L 18.009 -9.006 L 22.5 -4.503 L 22.5 -13.587 L -22.5 -13.587 Z" />
     </g>
-    <use xlink:href="#point" x="74" y="164" />
-    <text class="note" x="86" y="140">[0, 0]</text>
-    <text class="caption" x="150" y="238">scale: 0.5</text>
+    <text class="caption" x="150" y="238">scale: 3</text>
   </g>
 
   <!-- expand: _keys (gray) and the outline 3 mm outside it with round joints (black) -->
