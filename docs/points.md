@@ -1332,62 +1332,19 @@ points:
 <details>
 <summary>Asymmetry</summary>
 
-Here we mirror a three-row `matrix` zone and put a rotary encoder on the right half, in place of the top key in the `outer` column.
-That column sits outside the letters, so the encoder doesn't cost us a letter key.
-`outer.rows.top` sets [`asym`](#mirroring) to `source`, so `matrix_outer_top` stays on the left and gets no mirrored copy.
-The `encoder` zone is a single point one unit above `matrix_outer_home`, in the same spot as `matrix_outer_top`.
-With `asym: clone`, Ergogen drops this source point and keeps only its mirror image, `mirror_encoder`, right where the missing key would sit on the right.
-The other keys keep the default `both`, so they show up on both halves.
+Here we build a one-piece board, with one Pro Micro on a bridge between the halves and a rotary encoder centered below it.
+The `encoder` zone is a single point `1.5u` to the right of `matrix_index_bottom`, half the mirror `distance`, so it sits right on the axis.
+It's also 7 mm lower, to clear the Pro Micro.
+With the default `both`, the global mirror would add a `mirror_encoder` on the same spot.
+Setting [`asym`](#mirroring) to `source` keeps just the one.
 
-<Tabs>
-<TabItem value="config" label="Config" default>
-
-```yaml
-points:
-  zones:
-    matrix:
-      columns:
-        outer.rows.top.asym: source
-        pinky:
-        ring:
-        middle:
-      rows:
-        bottom:
-        home:
-        top:
-    encoder:
-      anchor:
-        ref: matrix_outer_home
-        shift: [0, u]
-      key.asym: clone
-  mirror:
-    ref: matrix_middle_bottom
-    distance: 3u
-```
-
-</TabItem>
-<TabItem value="visualization" label="Visualization">
-<div style={{textAlign: 'center'}}>
-
-![Asymmetry example, with the left half in black and the right half in blue across a dashed mirror axis. The left top outer key is red, labeled asym: source, and a red circle marks the encoder in its place on the right, labeled asym: clone](./assets/points_asym.png)
-
-</div>
-</TabItem>
-</Tabs>
-
-</details>
-
-<details>
-<summary>Key-level mirror override</summary>
-
-On a one-piece board, one Pro Micro can read both halves.
-The halves can share their row pins, but each column needs a pin of its own.
+The Pro Micro reads both halves, which can share their row pins, but each column needs a pin of its own.
 So every column stores its pin in a custom `column_net` field, and the key-level [`mirror`](#keys) override gives its mirror image a different one.
 The rows set `row_net` without an override, so both halves share `P16` and `P10`.
 
 The switches and diodes read those fields as `{{column_net}}` and `{{row_net}}`, so every key connects straight to its pins.
 Since the nets carry the Pro Micro's own pin names, the `promicro` footprint needs no `params`.
-It sits on a bridge between the halves, turned so its USB port faces the top edge.
+It's turned so its USB port faces the top edge, and a second bridge rectangle around the encoder gives its pins room.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -1414,6 +1371,12 @@ points:
       rows:
         bottom.row_net: P16
         home.row_net: P10
+    encoder:
+      anchor:
+        ref: matrix_index_bottom
+        shift: [1.5u, -7]
+      # highlight-next-line
+      key.asym: source
   mirror:
     ref: matrix_index_bottom
     distance: 3u
@@ -1428,6 +1391,9 @@ outlines:
       where:
         aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
       size: [3u, 36]
+    - what: rectangle
+      where: encoder
+      size: [3u, 18]
   board:
     - _keys
     - _bridge
@@ -1451,6 +1417,15 @@ pcbs:
         params:
           from: "{{colrow}}"
           to: "{{row_net}}"
+      encoder:
+        what: rotary
+        where: encoder
+        params:
+          from: GND
+          to: P7
+          A: P8
+          B: GND
+          C: P9
       mcu:
         what: promicro
         where:
@@ -1463,7 +1438,7 @@ pcbs:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Key-level mirror override example: a one-piece board outline with a Pro Micro on the bridge between the halves, its USB port at the top edge. Green dashed lines run down each column to its pin, P21, P20 and P19 on the left and P18, P15 and P14 on the right. Blue dashed lines join each row to P10 and P16 on both sides](./assets/points_mirror_override.png)
+![Asymmetry example: a one-piece board outline with a Pro Micro on the bridge between the halves, its USB port at the top edge, and a rotary encoder centered below it. Green dashed lines run down each column to its pin, P21, P20 and P19 on the left and P18, P15 and P14 on the right. Blue dashed lines join each row to P10 and P16 on both sides](./assets/points_asym.png)
 
 </div>
 </TabItem>
