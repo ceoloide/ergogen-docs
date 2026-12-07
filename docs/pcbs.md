@@ -54,7 +54,7 @@ Additionally, the section can also be used to send arbitrary marks to other silk
 
 Then comes the meat of the pcb declaration: placing footprints.
 The `where`/`asym`/`adjust` keys do the exact same thing they did for [Outlines](./outlines.md#common-attributes), only now the points they produce will be used to place the footprint selected by the `what` key.
-Since `where: true` matches the mirrored points too, a single declaration with the default `asym: source` already fills both halves of a split board.
+Since `where: true` matches the mirrored points too, a single declaration fills both halves of a split board.
 
 For a list of built-in footprints available, please check the contents of [this folder](https://github.com/ergogen/ergogen/tree/master/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
 As for what parameters the chosen footprint can take, please refer to the footprint file's top comment (or the `params` section within the module exports).

@@ -625,13 +625,12 @@ Options include:
   The same values are available that we've discussed in the [Mirroring](./points.md#mirroring) section &ndash; the canonical choices are `source`/`clone`/`both`.
 
   - The default `source` returns the points the filter matches, as they are.
-    Mirrored points can match as well, so a broad filter such as `true`, a tag, or a regex that also fits `mirror_` names picks up both halves.
 
   - `clone` returns the mirror images of the points the filter matches.
     If a filter matches both halves of a mirrored pair, only the source half gets cloned.
     So `where: true` with `asym: clone` gives just the mirrored half.
 
-  - `both` returns both the regular matches and their mirror images.
+  - `both` returns both the regular matches and their mirror images, so it's the one to use for a shape on both halves of a split board.
 
     :::caution
     If the filter translates to an anchor, this check is ***strict*** &ndash; meaning that Ergogen will error out if the mirror image doesn't exist.
