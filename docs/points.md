@@ -1081,14 +1081,13 @@ points.zones.matrix:
 <details>
 <summary>Column arcs</summary>
 
-To bend a column into an arc, we give every key `orient: -8`.
-Key-level [`orient`](#keys) adds up within a column, so every key turns 8° further than the one below it.
+To bend a column into an arc, we give every key `orient: -6`.
+Key-level [`orient`](#keys) adds up within a column, so every key turns 6° further than the one below it.
 Then `padding` carries us up along that new heading.
 A negative angle turns clockwise, so the column curves to the right as it climbs.
-From bottom to top, the keys in `left` land at `[0, 0, -8°]`, `[2.64, 18.82, -16°]`, and `[7.88, 37.08, -24°]`.
 
-Each column starts over from the upright column anchor, so `right` repeats the same arc 30.4mm to the right.
-We widen its `spread` to `1.6u`, since the two top keys would collide at the default `u`.
+Each column starts over from the upright column anchor, so `right` repeats the same arc.
+Turned keys reach further out at their corners, so we add 1mm to both `padding` and `spread` to keep the usual 1mm gap between keycaps.
 
 `splay` turns a whole column at once instead, so all its keys share one angle and the column stays straight.
 
@@ -1098,10 +1097,12 @@ We widen its `spread` to `1.6u`, since the two top keys would collide at the def
 ```yaml
 points.zones.arc:
   key:
-    orient: -8
+    orient: -6
+    padding: u + 1
+    spread: u + 1
   columns:
     left:
-    right.key.spread: 1.6u
+    right:
   rows:
     bottom:
     home:
@@ -1112,7 +1113,7 @@ points.zones.arc:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Column arcs example, with two columns of three keys, each column following a dashed arc that curves to the right, and a red −8° arrow at each key for its added clockwise turn](./assets/points_arcs.png)
+![Column arcs example, with two columns of three keys, each column following a dashed arc that curves to the right, and a red −6° arrow at each key for its added clockwise turn](./assets/points_arcs.png)
 
 </div>
 </TabItem>
