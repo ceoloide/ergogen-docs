@@ -76,8 +76,7 @@ Anchors can be parsed from the following data types:
 
 ### Attributes
 
-When we declare an anchor as an object, we can use the following fields.
-Every number in them can also be a formula with [units](./units.md), so `shift: [u/2, -cy]` means `[9.5, -17]` with the default units.
+When we declare an anchor as an object, we can use the following fields:
 
 - **`ref`** is the starting point from where the anchor will perform its additional modifications.
   This field is parsed as an anchor itself, recursively.
