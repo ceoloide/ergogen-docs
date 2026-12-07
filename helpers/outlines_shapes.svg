@@ -26,9 +26,11 @@
                             then the previous corner): [-7, -7], [14, 0], [-7, 14]
 
     Panel: "keys" and "shapes" are drawn at 5 px per mm with the Ergogen origin
-    (matrix_pinky_bottom) at (158, 233): px = 158 + 5x, py = 233 - 5y.
+    (matrix_pinky_bottom) at (158, 225): px = 158 + 5x, py = 225 - 5y.
     Ergogen rotations are counterclockwise, so r = -15 becomes rotate(15) in SVG.
-    Keys span px 113..508 and py 58..368, and the labels reach up to py 22.
+    Keys span px 113..508 and py 50..360, and the labels reach up to py 31.
+    The labels name only the option each shape shows (corner, bevel, radius), since the shapes
+    themselves are obvious; "polygon" stays under the triangle.
     Shift labels (12 px DejaVu Sans): [-7, -7] ends 5 px left of the pinky key's left edge, and
     [14, 0] starts 6 px right of its right edge, 10 px below the ring key. [-7, 14] sits left
     of the key, 10 px below the pinky home key, with a black arrow to the triangle's top corner.
@@ -49,7 +51,7 @@
     </style>
   </defs>
   <rect id="background" width="600" height="390" fill="#ffffff" />
-  <g id="panel" transform="translate(158, 233)">
+  <g id="panel" transform="translate(158, 225)">
     <g id="keys">
       <g id="matrix_pinky_bottom" class="key" transform="translate(0, 0)">
         <rect x="-45" y="-45" width="90" height="90" />
@@ -87,17 +89,14 @@
     <g id="shapes">
       <g id="rectangle_corner" transform="translate(0, -95)">
         <rect class="shape" x="-45" y="-35" width="90" height="70" rx="10" ry="10" />
-        <text class="label" y="-70">rectangle</text>
         <text class="label" y="-53">corner: 2</text>
       </g>
       <g id="rectangle_bevel" transform="translate(95, -120)">
         <polygon class="shape" points="-25,-40 25,-40 40,-25 40,25 25,40 -25,40 -40,25 -40,-25" />
-        <text class="label" y="-70">rectangle</text>
         <text class="label" y="-53">bevel: 3</text>
       </g>
       <g id="circle" transform="translate(190, -130)">
         <circle class="shape" cx="0" cy="0" r="35" />
-        <text class="label" y="-70">circle</text>
         <text class="label" y="-53">radius: 7</text>
       </g>
       <g id="polygon" transform="translate(0, 0)">
