@@ -1166,15 +1166,24 @@ points:
   mirror: <axis> # global mirror
 ```
 
+Ergogen applies these adjustments in a fixed order:
+
+1. Zone by zone, it lays out the keys, then applies the zone's `rotate`, then its `mirror`.
+2. Once all zones are done, it applies the global `rotate`.
+3. Last comes the global `mirror`.
+
 
 
 ### Rotation
 
 In this context, `rotate` can apply an angle to all relevant points, most often used to simulate the inter-half angle of one-piece boards.
-If specified at the zone level, it applies to the points of that zone only &ndash; if specified globally, it applies to all points.
+If specified at the zone level, it applies to the points of that zone only.
+If specified globally, it applies to all points, including the copies a zone-level `mirror` has already made.
+Like any mirrored point, those copies turn in the opposite direction from their sources.
 
 The origin of the rotation is always assumed to be `[0, 0]`.
-This doesn't matter for global rotations, but should be considered for zone-level ones.
+Keep that pivot in mind for zone-level rotations.
+During a global rotation, a zone with its own `mirror` only stays symmetric if that mirror axis is at `x = 0`.
 
 
 
@@ -1184,10 +1193,17 @@ At this stage, all "original" points are declared and positioned.
 And since the default direction in Ergogen is left-to-right, this usually means the left side of the board.
 But there's usually two sides to a board, so to save us the work of replicating everything on the right, Ergogen offers a way to mirror "source" points automatically along an axis.
 
-If the `mirror` field is a number, it will be used as the x coordinate of the axis to mirror along.
-Otherwise, it's going to be treated as an anchor with an additional `distance` field, where the anchor defines an arbitrary reference point and `distance` defines how far away it should be from its eventual mirror image.
+The mirror axis is always vertical.
+When we set `mirror` to a number or a formula with units, Ergogen uses the result as the x coordinate of the axis.
+For example, `mirror: 4u` puts the axis at `x = 76`.
+If we give an anchor instead, it sets a reference point, and an extra `distance` field sets how far that point is from its mirror image.
+So the axis lands at the anchor's x plus half the `distance` (which defaults to `0`), and the anchor's y doesn't matter.
 
-As with rotation, mirroring can be applied to individual zones, or all of them simultaneously at the end, depending on which of the above two `mirror` declarations we use.
+Each mirrored copy is named after its source with a `mirror_` prefix, so `matrix_pinky_home` becomes `mirror_matrix_pinky_home`.
+Its `colrow` gets the same prefix, and its `meta.mirrored` is `true` (`false` on the source).
+
+As with rotation, we can set `mirror` for a single zone or globally.
+The global `mirror` skips every point of a zone that has its own `mirror`, so nothing gets mirrored twice.
 
 :::caution
 The `mirror` field can have different meanings depending on its location in the config.
@@ -1198,12 +1214,12 @@ These are not to be confused with the key-level `mirror` attribute (appearing at
 Now if our design is symmetric, we're done.
 Otherwise, we need to use the `asym` key-level attribute to indicate which side any given point should appear on.
 If it's set as `source`, mirroring will simply skip this key, as it should only be present on the source side, as it was declared.
-If the `asym` field is set as `clone`, mirroring will "move" the point instead of copying it, because it should only appear on the mirrored side.
+If the `asym` field is set as `clone`, mirroring marks the source point as skipped, so only its mirrored copy remains.
 The default value of `both` assumes symmetry &ndash; so the given point should appear on both sides of the board.
 
 :::tip
 The `source`/`clone` pair was chosen to replace the old `left`/`right` as the canonical options for the `asym` field so as not to make any hardcoded assumptions about the spatial relationships between original and mirrored positions.
-But as aliases, `origin`/`image`, `base`/`derived`, `primary`/`seconday` and even the old `left`/`right` pairs are also supported, so feel free to use whichever makes most sense to you.
+But as aliases, `origin`/`image`, `base`/`derived`, `primary`/`secondary`, and even the old `left`/`right` pairs are also supported, so feel free to use whichever makes most sense to you.
 :::
 
 And this concludes point definitions.
