@@ -1235,20 +1235,40 @@ This should be generic enough to describe any ergo layout, yet hopefully easy en
 <details>
 <summary>Zone-level adjustment</summary>
 
-arst neio
+We can lay out both halves of an angled keyboard from one two-by-two `matrix` zone by setting `rotate` and `mirror` in the zone itself.
+The zone has no `anchor`, so it starts at `[0, 0]`, and `matrix_outer_bottom` sits right on the [rotation](#rotation) origin.
+`rotate: -20` turns the whole zone 20° clockwise around that point.
+So `matrix_outer_bottom` stays put and only turns to `-20°`.
+Meanwhile, `matrix_inner_bottom` swings down around that pivot.
+
+The `mirror` anchor finds `matrix_inner_bottom` at its rotated position.
+Ergogen puts the [mirror axis](#mirroring) `1.5u` to its right, half the `distance` of `3u`, so `mirror_matrix_inner_bottom` lands exactly `3u` away from its source.
+The mirrored keys turn 20° counterclockwise instead, so both halves lean in towards the axis.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        outer:
+        inner:
+      rows:
+        bottom:
+        top:
+      rotate: -20
+      mirror:
+        ref: matrix_inner_bottom
+        distance: 3u
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Zone-level adjustment example in three panels. The first shows the upright two-by-two zone. The second shows it turned 20° clockwise about [0, 0], with the upright state in gray. The third shows the blue mirrored half across a dashed axis, with a bracket marking the 3u between the inner bottom key and its copy](./assets/points_zone_adjust.png)
 
 </div>
 </TabItem>
