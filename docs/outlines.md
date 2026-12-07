@@ -1065,7 +1065,9 @@ points:
         shift: [0, -u - 4]
       columns:
         tucky:
-        reachy.key.splay: -15
+        reachy.key:
+          spread: 21
+          splay: -15
   mirror:
     ref: matrix_index_bottom
     distance: 4u
