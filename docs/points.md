@@ -1376,3 +1376,38 @@ points:
 </Tabs>
 
 </details>
+
+<details>
+<summary>Key-level mirror override</summary>
+
+On a one-piece board, one Pro Micro can read both halves.
+The halves can share their row pins, but each column needs a pin of its own.
+So every column stores its pin in a custom `column_net` field, and the key-level [`mirror`](#keys) override gives its mirror image a different one.
+The rows set `row_net` without an override, so both halves share `P15` and `P14`.
+
+```yaml
+points:
+  zones:
+    matrix:
+      columns:
+        pinky.key:
+          column_net: P21
+          mirror.column_net: P9
+        ring.key:
+          column_net: P20
+          mirror.column_net: P8
+        middle.key:
+          column_net: P19
+          mirror.column_net: P7
+      rows:
+        bottom.row_net: P15
+        home.row_net: P14
+  mirror:
+    ref: matrix_middle_bottom
+    distance: 3u
+```
+
+`matrix_pinky_home` ends up with `column_net: P21` and `mirror_matrix_pinky_home` with `P9`, while both keep `row_net: P14`.
+A [switch footprint](./pcbs.md) can then read the pin as `{{column_net}}`, so each switch connects to its own column pin.
+
+</details>
