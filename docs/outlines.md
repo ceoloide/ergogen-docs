@@ -823,18 +823,60 @@ Finally, "private" outlines: if we only want to use an outline as a building blo
 <details>
 <summary>Shapes</summary>
 
+We place each basic shape on its own key in the layout from the filter examples.
+Both rectangles keep their full `size` when we round corners with `corner` or trim them with `bevel`.
+The rounded rectangle is still `18` millimeters wide, spanning the full width of its key.
+The polygon's `points` form a chain: the first `shift` starts from `matrix_pinky_bottom`, and each later one from the corner before it.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key:
+          spread: 21
+          splay: -15
+outlines:
+  shapes:
+    - what: rectangle
+      where: matrix_pinky_home
+      size: [18, 14]
+      corner: 2
+    - what: rectangle
+      where: matrix_ring_home
+      size: 16
+      bevel: 3
+    - what: circle
+      where: matrix_index_home
+      radius: 7
+    - what: polygon
+      where: matrix_pinky_bottom
+      points:
+        - shift: [-7, -7]
+        - shift: [14, 0]
+        - shift: [-7, 14]
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Four black shapes on the gray eight-key layout: a rounded rectangle (corner: 2), a beveled rectangle (bevel: 3), and a circle (radius: 7) along the home row, and a triangle with corners numbered 1 to 3 below the rounded rectangle](./assets/outlines_shapes.png)
 
 </div>
 </TabItem>
