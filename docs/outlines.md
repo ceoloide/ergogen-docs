@@ -1039,18 +1039,59 @@ outlines:
 <details>
 <summary>Asymmetry</summary>
 
+With `asym`, we choose which half of a split board gets a shape, such as a reset-button hole on one side only.
+We mirror the layout from the Tags example and place a circle on `matrix_pinky_home` in three outlines, one per `asym` value.
+`source` keeps the circle on the original half, `clone` moves it to the mirrored half, and `both` puts one on each half.
+
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key:
+          spread: 21
+          splay: -15
+  mirror:
+    ref: matrix_index_bottom
+    distance: 4u
+outlines:
+  source:
+    - what: circle
+      where: matrix_pinky_home
+      radius: 5
+      asym: source
+  clone:
+    - what: circle
+      where: matrix_pinky_home
+      radius: 5
+      asym: clone
+  both:
+    - what: circle
+      where: matrix_pinky_home
+      radius: 5
+      asym: both
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Across three panels split by a dashed mirror axis, a red circle marks the left pinky home key for source, the right pinky home key for clone, and both pinky home keys for both](./assets/outlines_asym.png)
 
 </div>
 </TabItem>
