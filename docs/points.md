@@ -23,7 +23,7 @@ Throughout this doc, we'll often reference points in the form `[x, y, r°]`.
 </div>
 
 Points are an important part of keyboard creation as they can later be used to position shapes (to form board outlines) and PCB footprints &ndash; optionally by using filters to use only a subset.
-But thing would get pretty tedious if we had to lay out each point manually, and downright horrific if any kind of trigonometry came into play!
+But things would get pretty tedious if we had to lay out each point manually, and downright horrific if any kind of trigonometry came into play!
 So Ergogen tries to do as much of the heavy lifting as it can while providing more comfortable declaration alternatives.
 
 <br />
@@ -76,7 +76,7 @@ Anchors can be parsed from the following data types:
 
 ### Attributes
 
-In a full, object anchor declaration, the following fields can be used:
+When we declare an anchor as an object, we can use the following fields:
 
 - **`ref`** is the starting point from where the anchor will perform its additional modifications.
   This field is parsed as an anchor itself, recursively.
@@ -84,7 +84,7 @@ In a full, object anchor declaration, the following fields can be used:
 
 - **`aggregate`** is an alternative to `ref` when the combination of several locations is required as the starting point for further adjustment.
   They're mutually exclusive, so we can use either `ref` or `aggregate` in any given anchor.
-  The aggregate field is always an object, containing:
+  The `aggregate` field is always an object, containing:
 
   - a `parts` array containing the sub-anchors we want to aggregate, and 
   - a `method` string to indicate *how* we want to aggregate them.
@@ -137,7 +137,7 @@ In a full, object anchor declaration, the following fields can be used:
   <br/>
 
   :::tip
-  Let's say you have a point rotated 45° and want to shift is "visually right". You could either reset its rotation via `orient`, then shift, then reset the rotation with `rotate`; or, you could do the shift and then declare that this whole anchor only `affect`s `"x"`. The *amount* of shifting wouldn't be the same, but the important thing is that you could constrain the movement to the X axis this way.
+  Let's say you have a point rotated 45° and want to shift it "visually right". You could either reset its rotation via `orient`, then shift, then reset the rotation with `rotate`; or, you could do the shift and then declare that this whole anchor only `affect`s `"x"`. The *amount* of shifting wouldn't be the same, but the important thing is that you could constrain the movement to the X axis this way.
 
   Or let's say you want to copy the rotation of another, already existing point into your current anchor calculation. You can do so using a multi-anchor (see above), `ref`erencing the existing point in the second part, and then declare `affect: "r"` to prevent it from overwriting anything else, thereby setting just the rotation.
   :::
