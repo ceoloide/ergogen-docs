@@ -1,37 +1,49 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- "Asymmetry" example in docs/points.md, exported to docs/assets/points_asym.png.
-     Traced from Ergogen v4.3.0 output (points/points.yaml) for that config, at 3.0 px per mm
-     so both halves fit the 600 px width. Source keys are black, mirrored keys blue, and the two
-     points that exist on one half only are red: the encoder (asym: source), drawn as a 17 mm knob,
-     and mirror_matrix_index_top (asym: clone). Key strokes sit just inside each 18 mm keycap so the
-     1 mm gaps stay visible at this scale. Coordinates were computed from those numbers with a script. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="245" viewBox="0 0 600 245">
-  <rect id="frame" x="0" y="0" width="600" height="245" style="fill:#ffffff;stroke:none" />
-  <path id="axis" d="M 300.00,20.00 V 233.00" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
-  <rect id="key-matrix_pinky_bottom" x="17.95" y="173.45" width="51.09" height="51.09" transform="rotate(0.00 43.50 199.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-matrix_pinky_home" x="17.95" y="116.45" width="51.09" height="51.09" transform="rotate(0.00 43.50 142.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-matrix_pinky_top" x="17.95" y="59.45" width="51.09" height="51.09" transform="rotate(0.00 43.50 85.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-matrix_ring_bottom" x="74.95" y="173.45" width="51.09" height="51.09" transform="rotate(0.00 100.50 199.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-matrix_ring_home" x="74.95" y="116.45" width="51.09" height="51.09" transform="rotate(0.00 100.50 142.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-matrix_ring_top" x="74.95" y="59.45" width="51.09" height="51.09" transform="rotate(0.00 100.50 85.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-matrix_middle_bottom" x="131.95" y="173.45" width="51.09" height="51.09" transform="rotate(0.00 157.50 199.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-matrix_middle_home" x="131.95" y="116.45" width="51.09" height="51.09" transform="rotate(0.00 157.50 142.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-matrix_middle_top" x="131.95" y="59.45" width="51.09" height="51.09" transform="rotate(0.00 157.50 85.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-matrix_index_bottom" x="188.95" y="173.45" width="51.09" height="51.09" transform="rotate(0.00 214.50 199.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-matrix_index_home" x="188.95" y="116.45" width="51.09" height="51.09" transform="rotate(0.00 214.50 142.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
-  <circle id="encoder" cx="214.50" cy="85.00" r="25.50" style="fill:none;stroke:#ff2626;stroke-width:2.91" />
-  <rect id="key-mirror_matrix_pinky_bottom" x="530.96" y="173.45" width="51.09" height="51.09" transform="rotate(0.00 556.50 199.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_pinky_home" x="530.96" y="116.45" width="51.09" height="51.09" transform="rotate(0.00 556.50 142.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_pinky_top" x="530.96" y="59.45" width="51.09" height="51.09" transform="rotate(0.00 556.50 85.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_ring_bottom" x="473.95" y="173.45" width="51.09" height="51.09" transform="rotate(0.00 499.50 199.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_ring_home" x="473.95" y="116.45" width="51.09" height="51.09" transform="rotate(0.00 499.50 142.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_ring_top" x="473.95" y="59.45" width="51.09" height="51.09" transform="rotate(0.00 499.50 85.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_middle_bottom" x="416.95" y="173.45" width="51.09" height="51.09" transform="rotate(0.00 442.50 199.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_middle_home" x="416.95" y="116.45" width="51.09" height="51.09" transform="rotate(0.00 442.50 142.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_middle_top" x="416.95" y="59.45" width="51.09" height="51.09" transform="rotate(0.00 442.50 85.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_index_bottom" x="359.95" y="173.45" width="51.09" height="51.09" transform="rotate(0.00 385.50 199.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_index_home" x="359.95" y="116.45" width="51.09" height="51.09" transform="rotate(0.00 385.50 142.00)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
-  <rect id="key-mirror_matrix_index_top" x="359.95" y="59.45" width="51.09" height="51.09" transform="rotate(0.00 385.50 85.00)" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
-  <text id="label-encoder" x="214.50" y="46.00" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:middle">asym: source</text>
-  <text id="label-mirror_matrix_index_top" x="385.50" y="46.00" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:middle">asym: clone</text>
+     Traced from Ergogen v4.3.0 output (points/points.yaml) for that config, at 2.1 px per mm
+     so both six-column halves fit the 600 px width; strokes are scaled to match. Source keys are
+     black, mirrored keys blue, and the two points that exist on one half only are red:
+     matrix_outer_top (asym: source) and mirror_encoder (asym: clone), drawn as a 17 mm knob.
+     Coordinates were computed from those numbers with a script. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="190" viewBox="0 0 600 190">
+  <rect id="frame" x="0" y="0" width="600" height="190" style="fill:#ffffff;stroke:none" />
+  <path id="axis" d="M 300.00,16.00 V 180.00" style="fill:none;stroke:#808080;stroke-width:2.30;stroke-dasharray:4.60,2.30;stroke-linecap:butt" />
+  <rect id="key-matrix_outer_bottom" x="22.77" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 40.65 150.70)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_outer_home" x="22.77" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 40.65 110.80)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_outer_top" x="22.77" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 40.65 70.90)" style="fill:none;stroke:#ff2626;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_pinky_bottom" x="62.67" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 80.55 150.70)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_pinky_home" x="62.67" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 80.55 110.80)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_pinky_top" x="62.67" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 80.55 70.90)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_ring_bottom" x="102.57" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 120.45 150.70)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_ring_home" x="102.57" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 120.45 110.80)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_ring_top" x="102.57" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 120.45 70.90)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_middle_bottom" x="142.47" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 160.35 150.70)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_middle_home" x="142.47" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 160.35 110.80)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_middle_top" x="142.47" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 160.35 70.90)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_index_bottom" x="182.37" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 200.25 150.70)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_index_home" x="182.37" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 200.25 110.80)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_index_top" x="182.37" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 200.25 70.90)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_inner_bottom" x="222.27" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 240.15 150.70)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_inner_home" x="222.27" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 240.15 110.80)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-matrix_inner_top" x="222.27" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 240.15 70.90)" style="fill:none;stroke:#000000;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_outer_bottom" x="541.47" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 559.35 150.70)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_outer_home" x="541.47" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 559.35 110.80)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_pinky_bottom" x="501.57" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 519.45 150.70)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_pinky_home" x="501.57" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 519.45 110.80)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_pinky_top" x="501.57" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 519.45 70.90)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_ring_bottom" x="461.67" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 479.55 150.70)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_ring_home" x="461.67" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 479.55 110.80)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_ring_top" x="461.67" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 479.55 70.90)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_middle_bottom" x="421.77" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 439.65 150.70)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_middle_home" x="421.77" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 439.65 110.80)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_middle_top" x="421.77" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 439.65 70.90)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_index_bottom" x="381.87" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 399.75 150.70)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_index_home" x="381.87" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 399.75 110.80)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_index_top" x="381.87" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 399.75 70.90)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_inner_bottom" x="341.97" y="132.82" width="35.76" height="35.76" transform="rotate(0.00 359.85 150.70)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_inner_home" x="341.97" y="92.92" width="35.76" height="35.76" transform="rotate(0.00 359.85 110.80)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_inner_top" x="341.97" y="53.02" width="35.76" height="35.76" transform="rotate(0.00 359.85 70.90)" style="fill:none;stroke:#0589de;stroke-width:2.04;stroke-linecap:round" />
+  <circle id="mirror_encoder" cx="559.35" cy="70.90" r="17.85" style="fill:none;stroke:#ff2626;stroke-width:2.04" />
+  <text id="label-matrix_outer_top" x="21.75" y="40.00" style="font-size:16.0px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">asym: source</text>
+  <text id="label-mirror_encoder" x="578.25" y="40.00" style="font-size:16.0px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:end">asym: clone</text>
 </svg>

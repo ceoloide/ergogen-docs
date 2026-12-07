@@ -1332,10 +1332,11 @@ points:
 <details>
 <summary>Asymmetry</summary>
 
-Here we mirror a three-row `matrix` zone and put a rotary encoder on the left half, in place of the top `index` key.
-`index.rows.top` sets [`asym`](#mirroring) to `clone`, so Ergogen drops `matrix_index_top` and keeps only its mirror image on the right, `mirror_matrix_index_top`.
-The `encoder` zone is a single point one unit above `matrix_index_home`, right where the dropped key would sit.
-With `asym: source`, it stays on the left and gets no mirrored copy.
+Here we mirror a three-row `matrix` zone and put a rotary encoder on the right half, in place of the top key in the `outer` column.
+That column sits outside the letters, so the encoder doesn't cost us a letter key.
+`outer.rows.top` sets [`asym`](#mirroring) to `source`, so `matrix_outer_top` stays on the left and gets no mirrored copy.
+The `encoder` zone is a single point one unit above `matrix_outer_home`, in the same spot as `matrix_outer_top`.
+With `asym: clone`, Ergogen drops this source point and keeps only its mirror image, `mirror_encoder`, right where the missing key would sit on the right.
 The other keys keep the default `both`, so they show up on both halves.
 
 <Tabs>
@@ -1346,21 +1347,23 @@ points:
   zones:
     matrix:
       columns:
+        outer.rows.top.asym: source
         pinky:
         ring:
         middle:
-        index.rows.top.asym: clone
+        index:
+        inner:
       rows:
         bottom:
         home:
         top:
     encoder:
       anchor:
-        ref: matrix_index_home
+        ref: matrix_outer_home
         shift: [0, u]
-      key.asym: source
+      key.asym: clone
   mirror:
-    ref: matrix_index_bottom
+    ref: matrix_inner_bottom
     distance: 3u
 ```
 
@@ -1368,7 +1371,7 @@ points:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Asymmetry example, with the left half in black and the right half in blue across a dashed mirror axis. A red circle marks the encoder in place of the left top index key, labeled asym: source, and the right top index key is red, labeled asym: clone](./assets/points_asym.png)
+![Asymmetry example, with the left half in black and the right half in blue across a dashed mirror axis. The left top outer key is red, labeled asym: source, and a red circle marks the encoder in its place on the right, labeled asym: clone](./assets/points_asym.png)
 
 </div>
 </TabItem>
