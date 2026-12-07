@@ -237,7 +237,7 @@ So we might not even *need* tags for, say, differentiating zones because we know
 The usual regex flags are also supported if specified after the trailing slash, so feel free to use case-insensitive, multiline, or even unicode expressions should the need arise.
 
 Finally, if it would be easier to select what we **don't** want instead of what we **do** want, filters support negation if prefixed by a `-` (minus).
-So while saying `matrix_pinky_home` select only that one key, `-matrix_pinky_home` selects everything *except* that key.
+So while saying `matrix_pinky_home` selects only that one key, `-matrix_pinky_home` selects everything *except* that key.
 This also works with both tags and regexes, of course, so `-alpha` selects everything that isn't tagged with `alpha` (assuming the existence of an alpha tag), and `-/pinky/` selects keys where the "pinky" substring *isn't* found anywhere within the name or any of its tags.
 
 
@@ -257,6 +257,17 @@ Enter full form filters.
 In the background, writing `something` gets translated as `meta.name,meta.tags ~ something`, where `meta` is each key's metadata containing all key-level attributes (see [Keys](./points.md#keys)) and `~` is the similarity operator.
 So if we want to check against something else (say, we declared our own `foobar` field among the other key-level attributes), then we can simply say `meta.foobar ~ something`.
 As for operators, only similarity (`~`) is implemented for now, but others (such as mathematical relations) will be added in the future.
+
+Separate the three components with spaces, and the attributes within the list with commas only (`meta.name,meta.tags`).
+If a space slips into the list or goes missing around `~`, as in `meta.row~home`, Ergogen reads the whole string as one plain name or tag, so the filter matches nothing and Ergogen doesn't complain.
+Each attribute is a dotted path into the point, so nested data works too: `meta.row ~ home`, `meta.col.name ~ pinky`, or `meta.zone.name ~ matrix`.
+
+Ergogen compares each key's final values as text, so `meta.stagger ~ 5` matches a stagger of `5`, and `meta.mirrored ~ true` matches mirrored keys.
+Units are worked out before that, so a key with `stagger: u` matches `meta.stagger ~ 19`, while `meta.stagger ~ u` matches nothing.
+A value that starts with `-` always reads as negation, though.
+So `meta.splay ~ -15` selects every key whose splay isn't `15`, and matching a negative number takes a regex such as `/-15/`.
+For an array, any element can match, and for an object, any key can, just like the two forms of `tags`.
+With several attributes, a filter matches if any of them match, while a negated filter matches only if none of them do.
 
 For even more advanced usage, we can combine simple filters with AND/OR logical relations into complex filters using arrays.
 Odd levels of array nesting represent OR, while even levels represent AND.
