@@ -1081,20 +1081,39 @@ points.zones.matrix:
 <details>
 <summary>Column arcs</summary>
 
-arst neio
+To bend a column into an arc, we give every key `orient: -6`.
+Key-level [`orient`](#keys) adds up within a column, so every key turns 6° further than the one below it.
+Then `padding` carries us up along that new heading.
+A negative angle turns clockwise, so the column curves to the right as it climbs.
+
+Each column starts over from the upright column anchor, so `right` repeats the same arc.
+Turned keys reach further out at their corners, so we add 1mm to both `padding` and `spread` to keep the usual 1mm gap between keycaps.
+
+`splay` turns a whole column at once instead, so all its keys share one angle and the column stays straight.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones.arc:
+  key:
+    orient: -6
+    padding: u + 1
+    spread: u + 1
+  columns:
+    left:
+    right:
+  rows:
+    bottom:
+    home:
+    top:
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Column arcs example, with two columns of three keys, each column following a dashed arc that curves to the right, and a red −6° arrow at each key for its added clockwise turn](./assets/points_arcs.png)
 
 </div>
 </TabItem>
