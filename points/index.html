@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Points | Ergogen docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ceoloide.github.io/ergogen-docs/points"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Points | Ergogen docs"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/ergogen-docs/img/ergogen.png"><link data-rh="true" rel="canonical" href="https://ceoloide.github.io/ergogen-docs/points"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/points" hreflang="en"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/points" hreflang="x-default"><link rel="stylesheet" href="/ergogen-docs/assets/css/styles.c626e90c.css">
-<script src="/ergogen-docs/assets/js/runtime~main.840a76ab.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/runtime~main.0d6f14ab.js" defer="defer"></script>
 <script src="/ergogen-docs/assets/js/main.72138e22.js" defer="defer"></script>
 </head>
 <body>
@@ -20,7 +20,7 @@ Additionally, rotation represents the direction of the Y axis, and changes to it
 Throughout this doc, we&#x27;ll often reference points in the form <code>[x, y, r°]</code>.</p>
 <div style="text-align:center"><p><img decoding="async" loading="lazy" alt="Ergogen coordinate system" src="/ergogen-docs/assets/images/coords-ee00aa0b69818bfd30e9f4f3ff662bcd.png" width="800" height="417" class="img_ev3q"></p></div>
 <p>Points are an important part of keyboard creation as they can later be used to position shapes (to form board outlines) and PCB footprints – optionally by using filters to use only a subset.
-But thing would get pretty tedious if we had to lay out each point manually, and downright horrific if any kind of trigonometry came into play!
+But things would get pretty tedious if we had to lay out each point manually, and downright horrific if any kind of trigonometry came into play!
 So Ergogen tries to do as much of the heavy lifting as it can while providing more comfortable declaration alternatives.</p>
 <br>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="anchors">Anchors<a href="#anchors" class="hash-link" aria-label="Direct link to Anchors" title="Direct link to Anchors" translate="no">​</a></h2>
@@ -44,7 +44,7 @@ Through this <em>follow-the-dots</em> functionality, you can get to many interes
 </li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="attributes">Attributes<a href="#attributes" class="hash-link" aria-label="Direct link to Attributes" title="Direct link to Attributes" translate="no">​</a></h3>
-<p>In a full, object anchor declaration, the following fields can be used:</p>
+<p>When we declare an anchor as an object, we can use the following fields:</p>
 <ul>
 <li class="">
 <p><strong><code>ref</code></strong> is the starting point from where the anchor will perform its additional modifications.
@@ -54,7 +54,7 @@ So in its easiest form, it can be a string to designate an existing starting poi
 <li class="">
 <p><strong><code>aggregate</code></strong> is an alternative to <code>ref</code> when the combination of several locations is required as the starting point for further adjustment.
 They&#x27;re mutually exclusive, so we can use either <code>ref</code> or <code>aggregate</code> in any given anchor.
-The aggregate field is always an object, containing:</p>
+The <code>aggregate</code> field is always an object, containing:</p>
 <ul>
 <li class="">a <code>parts</code> array containing the sub-anchors we want to aggregate, and</li>
 <li class="">a <code>method</code> string to indicate <em>how</em> we want to aggregate them.</li>
@@ -104,7 +104,7 @@ The value can be:</p>
 <li class="">an <em><strong>array</strong></em> containing a subset of the one letter strings <code>&quot;x&quot;</code>, <code>&quot;y&quot;</code>, or <code>&quot;r&quot;</code> only.</li>
 </ul>
 <br>
-<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>tip</div><div class="admonitionContent_BuS1"><p>Let&#x27;s say you have a point rotated 45° and want to shift is &quot;visually right&quot;. You could either reset its rotation via <code>orient</code>, then shift, then reset the rotation with <code>rotate</code>; or, you could do the shift and then declare that this whole anchor only <code>affect</code>s <code>&quot;x&quot;</code>. The <em>amount</em> of shifting wouldn&#x27;t be the same, but the important thing is that you could constrain the movement to the X axis this way.</p><p>Or let&#x27;s say you want to copy the rotation of another, already existing point into your current anchor calculation. You can do so using a multi-anchor (see above), <code>ref</code>erencing the existing point in the second part, and then declare <code>affect: &quot;r&quot;</code> to prevent it from overwriting anything else, thereby setting just the rotation.</p></div></div>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>tip</div><div class="admonitionContent_BuS1"><p>Let&#x27;s say you have a point rotated 45° and want to shift it &quot;visually right&quot;. You could either reset its rotation via <code>orient</code>, then shift, then reset the rotation with <code>rotate</code>; or, you could do the shift and then declare that this whole anchor only <code>affect</code>s <code>&quot;x&quot;</code>. The <em>amount</em> of shifting wouldn&#x27;t be the same, but the important thing is that you could constrain the movement to the X axis this way.</p><p>Or let&#x27;s say you want to copy the rotation of another, already existing point into your current anchor calculation. You can do so using a multi-anchor (see above), <code>ref</code>erencing the existing point in the second part, and then declare <code>affect: &quot;r&quot;</code> to prevent it from overwriting anything else, thereby setting just the rotation.</p></div></div>
 </li>
 <li class="">
 <p><strong><code>resist</code></strong> states that we do <strong>not</strong> want the special treatment usually afforded to mirrored points.
