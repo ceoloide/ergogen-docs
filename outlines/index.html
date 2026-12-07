@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Outlines | Ergogen docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ceoloide.github.io/ergogen-docs/outlines"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Outlines | Ergogen docs"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/ergogen-docs/img/ergogen.png"><link data-rh="true" rel="canonical" href="https://ceoloide.github.io/ergogen-docs/outlines"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/outlines" hreflang="en"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/outlines" hreflang="x-default"><link rel="stylesheet" href="/ergogen-docs/assets/css/styles.c626e90c.css">
-<script src="/ergogen-docs/assets/js/runtime~main.3c7a1b9a.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/runtime~main.840a76ab.js" defer="defer"></script>
 <script src="/ergogen-docs/assets/js/main.72138e22.js" defer="defer"></script>
 </head>
 <body>
@@ -189,8 +189,7 @@ If <code>true</code>, the corresponding binding rectangles are added to each rel
 The same values are available that we&#x27;ve discussed in the <a class="" href="/ergogen-docs/points#mirroring">Mirroring</a> section – the canonical choices are <code>source</code>/<code>clone</code>/<code>both</code>.</p>
 <ul>
 <li class="">
-<p>The default <code>source</code> returns the points the filter matches, as they are.
-Mirrored points can match as well, so a broad filter such as <code>true</code>, a tag, or a regex that also fits <code>mirror_</code> names picks up both halves.</p>
+<p>The default <code>source</code> returns the points the filter matches, as they are.</p>
 </li>
 <li class="">
 <p><code>clone</code> returns the mirror images of the points the filter matches.
@@ -198,7 +197,7 @@ If a filter matches both halves of a mirrored pair, only the source half gets cl
 So <code>where: true</code> with <code>asym: clone</code> gives just the mirrored half.</p>
 </li>
 <li class="">
-<p><code>both</code> returns both the regular matches and their mirror images.</p>
+<p><code>both</code> returns both the regular matches and their mirror images, so it&#x27;s the one to use for a shape on both halves of a split board.</p>
 <div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>caution</div><div class="admonitionContent_BuS1"><p>If the filter translates to an anchor, this check is <em><strong>strict</strong></em> – meaning that Ergogen will error out if the mirror image doesn&#x27;t exist.
 On the other hand, the mirror check is permissive for regular filters, including them if they exist and ignoring the cases where they don&#x27;t.</p></div></div>
 </li>

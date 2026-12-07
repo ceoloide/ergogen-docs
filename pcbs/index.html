@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">PCBs | Ergogen docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ceoloide.github.io/ergogen-docs/pcbs"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="PCBs | Ergogen docs"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/ergogen-docs/img/ergogen.png"><link data-rh="true" rel="canonical" href="https://ceoloide.github.io/ergogen-docs/pcbs"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/pcbs" hreflang="en"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/pcbs" hreflang="x-default"><link rel="stylesheet" href="/ergogen-docs/assets/css/styles.c626e90c.css">
-<script src="/ergogen-docs/assets/js/runtime~main.3c7a1b9a.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/runtime~main.840a76ab.js" defer="defer"></script>
 <script src="/ergogen-docs/assets/js/main.72138e22.js" defer="defer"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@ Simply reference one of the previously defined outlines through the <code>outlin
 Additionally, the section can also be used to send arbitrary marks to other silk or user defined layers, if its <code>layer</code> setting is specified.</p>
 <p>Then comes the meat of the pcb declaration: placing footprints.
 The <code>where</code>/<code>asym</code>/<code>adjust</code> keys do the exact same thing they did for <a class="" href="/ergogen-docs/outlines#common-attributes">Outlines</a>, only now the points they produce will be used to place the footprint selected by the <code>what</code> key.
-Since <code>where: true</code> matches the mirrored points too, a single declaration with the default <code>asym: source</code> already fills both halves of a split board.</p>
+Since <code>where: true</code> matches the mirrored points too, a single declaration fills both halves of a split board.</p>
 <p>For a list of built-in footprints available, please check the contents of <a href="https://github.com/ergogen/ergogen/tree/master/src/footprints" target="_blank" rel="noopener noreferrer" class="">this folder</a> – the basename of each file here is what we can specify under the <code>what</code> key.
 As for what parameters the chosen footprint can take, please refer to the footprint file&#x27;s top comment (or the <code>params</code> section within the module exports).</p>
 <p>Footprint parameters can take simple values like a <em><strong>boolean</strong></em>, <em><strong>number</strong></em>, or <em><strong>string</strong></em>, or groups of values like an <em><strong>array</strong></em> or <em><strong>object</strong></em>.
