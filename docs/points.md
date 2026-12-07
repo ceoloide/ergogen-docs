@@ -1332,21 +1332,113 @@ points:
 <details>
 <summary>Asymmetry</summary>
 
-arst neio
-- don't forget a key-level mirror example here, too
+Here we build a one-piece board, with one Pro Micro on a bridge between the halves and a rotary encoder centered below it.
+The `encoder` zone is a single point `1.5u` to the right of `matrix_index_bottom`, half the mirror `distance`, so it sits right on the axis.
+It's also 7 mm lower, to clear the Pro Micro.
+With the default `both`, the global mirror would add a `mirror_encoder` on the same spot.
+Setting [`asym`](#mirroring) to `source` keeps just the one.
+
+The Pro Micro reads both halves, which can share their row pins, but each column needs a pin of its own.
+So every column stores its pin in a custom `column_net` field, and the key-level [`mirror`](#keys) override gives its mirror image a different one.
+The rows set `row_net` without an override, so both halves share `P16` and `P10`.
+
+The switches and diodes read those fields as `{{column_net}}` and `{{row_net}}`, so every key connects straight to its pins.
+Since the nets carry the Pro Micro's own pin names, the `promicro` footprint needs no `params`.
+It's turned so its USB port faces the top edge, and a second bridge rectangle around the encoder gives its pins room.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        pinky.key:
+          column_net: P21
+          # highlight-next-line
+          mirror.column_net: P14
+        ring.key:
+          stagger: 5
+          column_net: P20
+          # highlight-next-line
+          mirror.column_net: P15
+        index.key:
+          stagger: 2
+          column_net: P19
+          # highlight-next-line
+          mirror.column_net: P18
+      rows:
+        bottom.row_net: P16
+        home.row_net: P10
+    encoder:
+      anchor:
+        ref: matrix_index_bottom
+        shift: [1.5u, -7]
+      # highlight-next-line
+      key.asym: source
+  mirror:
+    ref: matrix_index_bottom
+    distance: 3u
+outlines:
+  _keys:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  _bridge:
+    - what: rectangle
+      where:
+        aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+      size: [3u, 36]
+    - what: rectangle
+      where: encoder
+      size: [3u, 18]
+  board:
+    - _keys
+    - _bridge
+pcbs:
+  main:
+    outlines:
+      edge:
+        outline: board
+    footprints:
+      keys:
+        what: mx
+        where: /matrix_/
+        params:
+          from: "{{colrow}}"
+          to: "{{column_net}}"
+      diodes:
+        what: diode
+        where: /matrix_/
+        adjust:
+          shift: [0, -4.7]
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+      encoder:
+        what: rotary
+        where: encoder
+        params:
+          from: GND
+          to: P7
+          A: P8
+          B: GND
+          C: P9
+      mcu:
+        what: promicro
+        where:
+          aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+        adjust:
+          rotate: -90
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Asymmetry example: a one-piece board outline with a Pro Micro on the bridge between the halves, its USB port at the top edge, and a rotary encoder centered below it. Green dashed lines run down each column to its pin, P21, P20 and P19 on the left and P18, P15 and P14 on the right. Blue dashed lines join each row to P10 and P16 on both sides](./assets/points_asym.png)
 
 </div>
 </TabItem>
