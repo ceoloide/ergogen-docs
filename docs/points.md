@@ -1284,10 +1284,9 @@ By then, `matrix` has already rotated and mirrored itself, so `center` can ancho
 
 The `center` anchor uses [`aggregate`](#attributes) to average `matrix_inner_bottom` and its mirror image `mirror_matrix_inner_bottom`.
 In the Visualization tab, the original key is green and its mirror image is blue.
-Since the two keys are mirror images, their average lands right on the mirror axis, at `[46.35, -6.5]`.
+Since the two keys are mirror images, their average lands right on the mirror axis.
 The `-20°` and `20°` headings cancel out too, so the averaged point faces straight up at `0°`.
 With that heading, `shift: [0, -u]` moves it straight down by one unit.
-That puts `center` at `[46.35, -25.5, 0°]`.
 
 The `matrix` zone's `mirror` only copies that zone's own keys, so `center` gets no `mirror_center` twin.
 That's handy here, since the twin would land right on top of it.
