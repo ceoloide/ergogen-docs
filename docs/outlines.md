@@ -795,6 +795,43 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
 
 
+### Outlines from a bundle
+
+Some shapes are easier to draw than to piece together from parts, such as a logo for the case or a plate cutout we reuse on every board.
+If the config lives in a bundle, we can save these shapes as `.svg` or `.js` files in its `outlines/` folder and place them by name, just like a built-in shape.
+To know how a bundle is laid out and which name each file gets, see the [Bundles](./formats.md#bundles) section.
+
+For an SVG outline, Ergogen reads the `d` data of each `<path>` element as millimeters.
+A part that places the outline takes the same options as an [`svg`](#shapes) part, apart from `paths`, which the file provides.
+Ergogen isn't an SVG renderer, so export the file with its document size in millimeters and every object converted to a path.
+It also ignores whether a path is visible, so paths in a hidden layer come along too.
+Ergogen reads every SVG file while it loads the bundle, so a file it can't use stops the run even if no part places it.
+
+A JavaScript file is for shapes that need code, such as an ellipse, which none of the built-in shapes can draw.
+It exports a function that builds the shape with [MakerJS](https://maker.js.org/), the same way the built-in shapes do:
+
+```js
+const makerjs = require('makerjs')
+
+module.exports = (config, name, points, outlines, units) => {
+    // config holds only the part's own keys, such as radius
+    const [rx, ry] = config.radius || [10, 5]
+    return [point => {
+        // draw around [0, 0]; Ergogen turns and moves it onto the point
+        const model = new makerjs.models.Ellipse(rx, ry)
+        const bbox = makerjs.measure.modelExtents(model)
+        return [model, {low: bbox.low, high: bbox.high}]
+    }, units]
+}
+```
+
+Saved as `outlines/oval.js`, it places a 24 by 12 millimeter ellipse on each point of a part with `what: oval` and `radius: [12, 6]`.
+Ergogen calls the outer function once per part, then the inner one for each point the part's `where` selects.
+The bounding box tells `bound` where the shape's edges are.
+Unlike an SVG outline, a JavaScript shape doesn't flip on mirrored points by itself, so the function has to check `point.meta.mirrored` and flip an asymmetric shape on its own.
+
+If we call Ergogen from our own JavaScript instead of the CLI, `ergogen.inject('outline', name, fn)` registers the same kind of function without a bundle.
+
 ### Syntactic sugar
 
 At this point, we're done with actual outline functionality, but there are some extra shorthands and conveniences worth mentioning.
