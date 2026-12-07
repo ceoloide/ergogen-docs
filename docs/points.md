@@ -1279,20 +1279,49 @@ points:
 <details>
 <summary>Post-adjustment zones</summary>
 
-arst neio
+We keep the `matrix` zone from the previous example and add the highlighted `center` zone, a single key between the two halves.
+By then, `matrix` has already rotated and mirrored itself, so `center` can anchor to the adjusted points, mirror copies included.
+
+The `center` anchor uses [`aggregate`](#attributes) to average `matrix_inner_bottom` and its mirror image `mirror_matrix_inner_bottom`.
+In the Visualization tab, the average lands the key right on the mirror axis.
+The `-20°` and `20°` headings cancel out too, so the averaged point faces straight up at `0°`.
+With that heading, `shift: [0, -u]` moves it straight down by one unit.
+
+The `matrix` zone's `mirror` only copies that zone's own keys, so `center` gets no `mirror_center` twin.
+That's handy here, since the twin would land right on top of it.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        outer:
+        inner:
+      rows:
+        bottom:
+        top:
+      rotate: -20
+      mirror:
+        ref: matrix_inner_bottom
+        distance: 3u
+    # highlight-start
+    center:
+      anchor:
+        aggregate.parts:
+          - matrix_inner_bottom
+          - mirror_matrix_inner_bottom
+        shift: [0, -u]
+    # highlight-end
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Post-adjustment zones example, with both rotated halves of the matrix, a dashed line between the green and blue inner bottom keys, their averaged point halfway between them, and an arrow one unit down to the red center key](./assets/points_post_adjust.png)
 
 </div>
 </TabItem>
