@@ -1238,13 +1238,12 @@ This should be generic enough to describe any ergo layout, yet hopefully easy en
 We can lay out both halves of an angled keyboard from one two-by-two `matrix` zone by setting `rotate` and `mirror` in the zone itself.
 The zone has no `anchor`, so it starts at `[0, 0]`, and `matrix_outer_bottom` sits right on the [rotation](#rotation) origin.
 `rotate: -20` turns the whole zone 20° clockwise around that point.
-So `matrix_outer_bottom` stays at `[0, 0]` and only turns to `-20°`.
-Meanwhile, `matrix_inner_bottom` swings down from `[19, 0, 0°]` to `[17.85, -6.5, -20°]`.
+So `matrix_outer_bottom` stays put and only turns to `-20°`.
+Meanwhile, `matrix_inner_bottom` swings down around that pivot.
 
 The `mirror` anchor finds `matrix_inner_bottom` at its rotated position.
-Ergogen adds 28.5mm, half the `distance` of `3u`, to its `x` of `17.85`, which puts the [mirror axis](#mirroring) at `x = 46.35`.
-`mirror_matrix_inner_bottom` lands at `[74.85, -6.5, 20°]`, 57mm (`3u`) away from its source.
-`mirror_matrix_outer_bottom` ends up furthest out, at `[92.71, 0, 20°]`.
+Ergogen puts the [mirror axis](#mirroring) 28.5mm to its right, half the `distance` of `3u`.
+So `mirror_matrix_inner_bottom` lands 57mm (`3u`) away from its source.
 The mirrored keys turn 20° counterclockwise instead, so both halves lean in towards the axis.
 
 <Tabs>
