@@ -1351,8 +1351,6 @@ points:
         pinky:
         ring:
         middle:
-        index:
-        inner:
       rows:
         bottom:
         home:
@@ -1363,7 +1361,7 @@ points:
         shift: [0, u]
       key.asym: clone
   mirror:
-    ref: matrix_inner_bottom
+    ref: matrix_middle_bottom
     distance: 3u
 ```
 
