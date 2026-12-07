@@ -848,7 +848,9 @@ points:
         shift: [0, -u - 4]
       columns:
         tucky:
-        reachy.key.splay: -15
+        reachy.key:
+          spread: 21
+          splay: -15
 outlines:
   shapes:
     - what: rectangle

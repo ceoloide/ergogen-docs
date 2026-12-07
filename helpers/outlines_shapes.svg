@@ -15,9 +15,8 @@
       matrix_pinky_bottom [0, 0, 0]    matrix_pinky_home [0, 19, 0]
       matrix_ring_bottom  [19, 5, 0]   matrix_ring_home  [19, 24, 0]
       matrix_index_bottom [38, 7, 0]   matrix_index_home [38, 26, 0]
-      thumbs_tucky        [38, -16, 0] thumbs_reachy     [57, -16, -15]
-    Keys are the 18 x 18 mm squares of points/demo.svg (thumbs_reachy overlaps thumbs_tucky
-    by about 1 mm at its lower left corner there too).
+      thumbs_tucky        [38, -16, 0] thumbs_reachy     [59, -16, -15]
+    Keys are the 18 x 18 mm squares of points/demo.svg.
     Shapes, from outlines/shapes.svg, relative to their point:
       rectangle, corner: 2  x -9..9, y -7..7, corner radius 2
       rectangle, bevel: 3   octagon (+-5, +-8), (+-8, +-5)
@@ -27,7 +26,7 @@
     Panel: "keys" and "shapes" are drawn at 5 px per mm with the Ergogen origin
     (matrix_pinky_bottom) at (158, 233): px = 158 + 5x, py = 233 - 5y.
     Ergogen rotations are counterclockwise, so r = -15 becomes rotate(15) in SVG.
-    Keys span px 113..498 and py 58..368, and the labels reach up to py 22.
+    Keys span px 113..508 and py 58..368, and the labels reach up to py 22.
     Export at 600 x 390 with headless Chrome.
   -->
   <defs>
@@ -73,7 +72,7 @@
         <rect x="-45" y="-45" width="90" height="90" />
         <use xlink:href="#point" />
       </g>
-      <g id="thumbs_reachy" class="key" transform="translate(285, 80) rotate(15)">
+      <g id="thumbs_reachy" class="key" transform="translate(295, 80) rotate(15)">
         <rect x="-45" y="-45" width="90" height="90" />
         <use xlink:href="#point" />
       </g>
