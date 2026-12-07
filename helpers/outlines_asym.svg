@@ -8,17 +8,13 @@
             columns: {pinky: , ring.key.stagger: 5, index.key.stagger: 2}
             rows: {bottom: , home: }
           thumbs:
-            key.tags: [thumb]
             anchor: {ref: matrix_index_bottom, shift: [0, -u - 4]}
             columns: {tucky: , reachy.key: {spread: 21, splay: -15}}
         mirror: {ref: matrix_index_bottom, distance: 4u}
       outlines:
-        source: [{what: circle, where: matrix_pinky_home, radius: 5},
-                 {what: rectangle, where: thumb, size: 14}]
-        clone:  [{what: circle, where: matrix_pinky_home, radius: 5, asym: clone},
-                 {what: rectangle, where: thumb, size: 14, asym: clone}]
-        both:   [{what: circle, where: matrix_pinky_home, radius: 5, asym: both},
-                 {what: rectangle, where: thumb, size: 14, asym: both}]
+        source: [{what: circle, where: matrix_pinky_home, radius: 5, asym: source}]
+        clone:  [{what: circle, where: matrix_pinky_home, radius: 5, asym: clone}]
+        both:   [{what: circle, where: matrix_pinky_home, radius: 5, asym: both}]
     The mirror axis is at x = 38 + 4u / 2 = 76 mm.
     Points from points/points.yaml (x, y, r in Ergogen coordinates, y-up):
       matrix_pinky_bottom [0, 0, 0]      mirror_matrix_pinky_bottom [152, 0, 0]
@@ -29,19 +25,12 @@
       matrix_index_home   [38, 26, 0]    mirror_matrix_index_home   [114, 26, 0]
       thumbs_tucky        [38, -16, 0]   mirror_thumbs_tucky        [114, -16, 0]
       thumbs_reachy       [59, -16, -15] mirror_thumbs_reachy       [93, -16, 15]
-    Shapes from outlines/<name>.svg:
-      source  circle at matrix_pinky_home, squares on all four thumb keys
-              (thumbs_tucky, thumbs_reachy, mirror_thumbs_tucky, mirror_thumbs_reachy)
-      clone   circle at mirror_matrix_pinky_home, squares on mirror_thumbs_tucky and
-              mirror_thumbs_reachy only (the tag matches both halves, so only the source half is cloned)
-      both    circles at matrix_pinky_home and mirror_matrix_pinky_home (152 mm apart),
-              squares on all four thumb keys
-    The rotated squares have corners at [50.43, -20.95], [63.95, -24.57], [67.57, -11.05],
-    [54.05, -7.43] (thumbs_reachy) and [101.57, -20.95], [88.05, -24.57], [84.43, -11.05],
-    [97.95, -7.43] (mirror_thumbs_reachy).
+    Circles from outlines/<name>.dxf (center x, y in mm):
+      source  [0, 19], matrix_pinky_home
+      clone   [152, 19], mirror_matrix_pinky_home
+      both    [0, 19] and [152, 19]
 
-    Keys are 14 x 14 mm switch squares in gray, the `size: 14` the outline places, so the red
-    squares sit exactly on the gray ones. The circle has radius 5 mm.
+    Keys are 14 x 14 mm switch squares in gray. The circle has radius 5 mm.
 
     Drawing: each panel is 600 x 240 px, with its keys at 3.2 px per mm and the Ergogen origin
     (matrix_pinky_bottom) at panel px (57, 125): px = 57 + 3.2x, py = 125 - 3.2y.
@@ -109,10 +98,6 @@
     <use xlink:href="#keys" />
     <g id="shapes_source" class="shape">
       <use xlink:href="#hole" transform="translate(57, 64.2)" /><!-- matrix_pinky_home -->
-      <use xlink:href="#square" transform="translate(178.6, 176.2)" /><!-- thumbs_tucky -->
-      <use xlink:href="#square" transform="translate(245.8, 176.2) rotate(15)" /><!-- thumbs_reachy -->
-      <use xlink:href="#square" transform="translate(421.8, 176.2)" /><!-- mirror_thumbs_tucky -->
-      <use xlink:href="#square" transform="translate(354.6, 176.2) rotate(-15)" /><!-- mirror_thumbs_reachy -->
     </g>
     <use xlink:href="#points" />
     <text class="caption" x="300" y="228">source</text>
@@ -123,8 +108,6 @@
     <use xlink:href="#keys" />
     <g id="shapes_clone" class="shape">
       <use xlink:href="#hole" transform="translate(543.4, 64.2)" /><!-- mirror_matrix_pinky_home -->
-      <use xlink:href="#square" transform="translate(421.8, 176.2)" /><!-- mirror_thumbs_tucky -->
-      <use xlink:href="#square" transform="translate(354.6, 176.2) rotate(-15)" /><!-- mirror_thumbs_reachy -->
     </g>
     <use xlink:href="#points" />
     <text class="caption" x="300" y="228">clone</text>
@@ -136,10 +119,6 @@
     <g id="shapes_both" class="shape">
       <use xlink:href="#hole" transform="translate(57, 64.2)" /><!-- matrix_pinky_home -->
       <use xlink:href="#hole" transform="translate(543.4, 64.2)" /><!-- mirror_matrix_pinky_home -->
-      <use xlink:href="#square" transform="translate(178.6, 176.2)" /><!-- thumbs_tucky -->
-      <use xlink:href="#square" transform="translate(245.8, 176.2) rotate(15)" /><!-- thumbs_reachy -->
-      <use xlink:href="#square" transform="translate(421.8, 176.2)" /><!-- mirror_thumbs_tucky -->
-      <use xlink:href="#square" transform="translate(354.6, 176.2) rotate(-15)" /><!-- mirror_thumbs_reachy -->
     </g>
     <use xlink:href="#points" />
     <text class="caption" x="300" y="228">both</text>

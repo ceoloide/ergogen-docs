@@ -1040,15 +1040,8 @@ outlines:
 <summary>Asymmetry</summary>
 
 With `asym`, we choose which half of a split board gets a shape, such as a reset-button hole on one side only.
-We mirror the layout from the Tags example and place the same two parts in three outlines, one per `asym` value.
-The circle on `matrix_pinky_home` follows `asym`: the original half with the default `source`, the mirrored half with `clone`, and both halves with `both`.
-The squares use the `thumb` tag, which the mirrored thumb keys carry too, so `source` already reaches both halves and `clone` only the mirrored pair.
-
-:::caution
-A key name in `where` matches that key alone.
-Its mirrored copy is named `mirror_matrix_pinky_home`, so the `source` outline gets a single circle.
-To reach both halves, use a regex such as `/matrix_pinky_home/`, which matches both names, or set `asym: both`.
-:::
+We mirror the layout from the Tags example and place a circle on `matrix_pinky_home` in three outlines, one per `asym` value.
+`source` keeps the circle on the original half, `clone` moves it to the mirrored half, and `both` puts one on each half.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -1065,7 +1058,6 @@ points:
         bottom:
         home:
     thumbs:
-      key.tags: [thumb]
       anchor:
         ref: matrix_index_bottom
         shift: [0, -u - 4]
@@ -1082,26 +1074,16 @@ outlines:
     - what: circle
       where: matrix_pinky_home
       radius: 5
-    - what: rectangle
-      where: thumb
-      size: 14
+      asym: source
   clone:
     - what: circle
       where: matrix_pinky_home
       radius: 5
       asym: clone
-    - what: rectangle
-      where: thumb
-      size: 14
-      asym: clone
   both:
     - what: circle
       where: matrix_pinky_home
       radius: 5
-      asym: both
-    - what: rectangle
-      where: thumb
-      size: 14
       asym: both
 ```
 
@@ -1109,7 +1091,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Across three panels split by a dashed mirror axis, red shapes mark the left pinky home key and all four thumb keys for source, the right pinky home key and right thumb pair for clone, and both pinky home keys and all four thumb keys for both](./assets/outlines_asym.png)
+![Across three panels split by a dashed mirror axis, a red circle marks the left pinky home key for source, the right pinky home key for clone, and both pinky home keys for both](./assets/outlines_asym.png)
 
 </div>
 </TabItem>
