@@ -690,13 +690,14 @@ Instead, we could write `adjust.shift: [.5 sx, 0]`, referencing the size's x val
 With this, let's see a list of what actual shapes we can place, what extra attributes they have, and what extra units they introduce:
 
 - **`rectangle`**: A basic rectangle primitive.
+  Ergogen gives each rectangle two units of its own, `sx` and `sy`, set to its width and height, so `bevel`, `corner`, and `adjust` can follow its size.
 
-  - **`size`**: Either a number or an array in the form `[num_x, num_y]`, representing the width/height of the rectangle(s) to place. If it's a single number `num`, it's interpreted as `[num, num]` (i.e., a square). Mandatory. Introduces `sx` and `sy` as units for width and height, respectively.
+  - **`size`**: Either a number or an array in the form `[num_x, num_y]`, representing the width/height of the rectangle(s) to place. If it's a single number `num`, it's interpreted as `[num, num]` (i.e., a square). Mandatory.
 
   - **`bevel`**: Optional beveling for the rectangles, default is `0`.
   
   - **`corner`**: Optional corner radius for the rectangles, default is `0`.
-    Both `bevel` and `corner` can use `sx` and `sy`, which Ergogen sets to the rectangle's width and height from `size`, so `corner: 0.5 sy` turns the short ends of a wide rectangle into half circles.
+    With `corner: 0.5 sy`, the short ends of a wide rectangle become half circles.
 
     :::caution
     `size` represents the final size of the resulting rectangle, so any `bevel` or `corner` values are subtracted from it appropriately to make room for the bevels/radii.
@@ -709,8 +710,9 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     :::
 
 - **`circle`**: A basic circle primitive.
+  Ergogen gives each circle a unit of its own, `r`, set to its radius.
 
-  - **`radius`**: The radius of the circle to place. Mandatory. Introduces `r` as a unit.
+  - **`radius`**: The radius of the circle to place. Mandatory.
 
 - **`polygon`**: A custom polygon.
 
