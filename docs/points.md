@@ -1242,8 +1242,7 @@ So `matrix_outer_bottom` stays put and only turns to `-20°`.
 Meanwhile, `matrix_inner_bottom` swings down around that pivot.
 
 The `mirror` anchor finds `matrix_inner_bottom` at its rotated position.
-Ergogen puts the [mirror axis](#mirroring) 28.5mm to its right, half the `distance` of `3u`.
-So `mirror_matrix_inner_bottom` lands 57mm (`3u`) away from its source.
+Ergogen puts the [mirror axis](#mirroring) `1.5u` to its right, half the `distance` of `3u`, so `mirror_matrix_inner_bottom` lands exactly `3u` away from its source.
 The mirrored keys turn 20° counterclockwise instead, so both halves lean in towards the axis.
 
 <Tabs>
