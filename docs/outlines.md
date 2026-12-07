@@ -696,7 +696,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
   - **`bevel`**: Optional beveling for the rectangles, default is `0`.
   
   - **`corner`**: Optional corner radius for the rectangles, default is `0`.
-    Both `bevel` and `corner` can use `sx` and `sy`, the rectangle's own width and height, so `corner: 0.5 sy` turns the short ends of a wide rectangle into half circles.
+    Both `bevel` and `corner` can use `sx` and `sy`, which Ergogen sets to the rectangle's width and height from `size`, so `corner: 0.5 sy` turns the short ends of a wide rectangle into half circles.
 
     :::caution
     `size` represents the final size of the resulting rectangle, so any `bevel` or `corner` values are subtracted from it appropriately to make room for the bevels/radii.
