@@ -1322,7 +1322,7 @@ points:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Post-adjustment zones example, with both rotated halves of the matrix, a dashed line between the green and blue inner bottom keys, their averaged point halfway between them, and a red arrow one unit down to the red center key](./assets/points_post_adjust.png)
+![Post-adjustment zones example, with both rotated halves of the matrix, a dashed line between the green and blue inner bottom keys, their averaged point halfway between them, and an arrow one unit down to the red center key](./assets/points_post_adjust.png)
 
 </div>
 </TabItem>
