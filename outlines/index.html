@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Outlines | Ergogen docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ceoloide.github.io/ergogen-docs/outlines"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Outlines | Ergogen docs"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/ergogen-docs/img/ergogen.png"><link data-rh="true" rel="canonical" href="https://ceoloide.github.io/ergogen-docs/outlines"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/outlines" hreflang="en"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/outlines" hreflang="x-default"><link rel="stylesheet" href="/ergogen-docs/assets/css/styles.c626e90c.css">
-<script src="/ergogen-docs/assets/js/runtime~main.dd308748.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/runtime~main.57c7f20f.js" defer="defer"></script>
 <script src="/ergogen-docs/assets/js/main.72138e22.js" defer="defer"></script>
 </head>
 <body>
@@ -254,16 +254,18 @@ Instead, we could write <code>adjust.shift: [.5 sx, 0]</code>, referencing the s
 <p>With this, let&#x27;s see a list of what actual shapes we can place, what extra attributes they have, and what extra units they introduce:</p>
 <ul>
 <li class="">
-<p><strong><code>rectangle</code></strong>: A basic rectangle primitive.</p>
+<p><strong><code>rectangle</code></strong>: A basic rectangle primitive.
+Ergogen gives each rectangle two units of its own, <code>sx</code> and <code>sy</code>, set to its width and height, so <code>bevel</code>, <code>corner</code>, and <code>adjust</code> can follow its size.</p>
 <ul>
 <li class="">
-<p><strong><code>size</code></strong>: Either a number or an array in the form <code>[num_x, num_y]</code>, representing the width/height of the rectangle(s) to place. If it&#x27;s a single number <code>num</code>, it&#x27;s interpreted as <code>[num, num]</code> (i.e., a square). Mandatory. Introduces <code>sx</code> and <code>sy</code> as units for width and height, respectively.</p>
+<p><strong><code>size</code></strong>: Either a number or an array in the form <code>[num_x, num_y]</code>, representing the width/height of the rectangle(s) to place. If it&#x27;s a single number <code>num</code>, it&#x27;s interpreted as <code>[num, num]</code> (i.e., a square). Mandatory.</p>
 </li>
 <li class="">
 <p><strong><code>bevel</code></strong>: Optional beveling for the rectangles, default is <code>0</code>.</p>
 </li>
 <li class="">
-<p><strong><code>corner</code></strong>: Optional corner radius for the rectangles, default is <code>0</code>.</p>
+<p><strong><code>corner</code></strong>: Optional corner radius for the rectangles, default is <code>0</code>.
+With <code>corner: 0.5 sy</code>, the short ends of a wide rectangle become half circles.</p>
 <div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>caution</div><div class="admonitionContent_BuS1"><p><code>size</code> represents the final size of the resulting rectangle, so any <code>bevel</code> or <code>corner</code> values are subtracted from it appropriately to make room for the bevels/radii.
 This can lead to an error if the size is too small (or the <code>bevel</code>/<code>corner</code> values are too large).</p></div></div>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>tip</div><div class="admonitionContent_BuS1"><p>Corners and bevels can be used simultaneously.
@@ -272,9 +274,10 @@ Corner radii are applied after beveling, leading to rounded bevels.</p></div></d
 </ul>
 </li>
 <li class="">
-<p><strong><code>circle</code></strong>: A basic circle primitive.</p>
+<p><strong><code>circle</code></strong>: A basic circle primitive.
+Ergogen gives each circle a unit of its own, <code>r</code>, set to its radius.</p>
 <ul>
-<li class=""><strong><code>radius</code></strong>: The radius of the circle to place. Mandatory. Introduces <code>r</code> as a unit.</li>
+<li class=""><strong><code>radius</code></strong>: The radius of the circle to place. Mandatory.</li>
 </ul>
 </li>
 <li class="">
@@ -294,7 +297,8 @@ A vertex with <code>resist: true</code> keeps its <code>shift</code> as written.
 <p><strong><code>outline</code></strong>: Allows reuse of an already existing outline as a primitive for further outlines.</p>
 <ul>
 <li class="">
-<p><strong><code>name</code></strong>: The name to identify the outline to place. Mandatory.</p>
+<p><strong><code>name</code></strong>: The name to identify the outline to place. Mandatory.
+The outline it names has to come before the current one in the config.</p>
 </li>
 <li class="">
 <p><strong><code>origin</code></strong>: An optional anchor to specify which point in the existing outline to consider as the origin (i.e., the location of the outline by which it&#x27;s placed at the requested points during outlining).</p>
@@ -360,7 +364,7 @@ Set a smaller positive distance in millimeters for a closer fit (and slower unio
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="syntactic-sugar">Syntactic sugar<a href="#syntactic-sugar" class="hash-link" aria-label="Direct link to Syntactic sugar" title="Direct link to Syntactic sugar" translate="no">​</a></h3>
 <p>At this point, we&#x27;re done with actual outline functionality, but there are some extra shorthands and conveniences worth mentioning.</p>
 <p>The first kind are <code>string shorthands</code>, where a part within an outline is given by a single string instead of a whole object.
-This is a streamlined way to refer to already existing outlines and combine them further.
+We can use this shorthand to combine outlines defined earlier in the config.
 The format of this string should start with a symbol from <code>[+, -, ~, ^]</code>, followed by a name, and is equivalent to adding/subtracting/intersecting/stacking an outline of that name, respectively.
 More specifically, <code>~something</code> is equivalent to:</p>
 <div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-yaml codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token key atrule">what</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> outline</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">where</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> undefined </span><span class="token comment" style="color:rgb(98, 114, 164)"># meaning [0, 0, 0°], so just placing the outline where it is</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">name</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> something</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">operation</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> intersect</span><br></div></code></pre></div></div>
@@ -369,7 +373,8 @@ More specifically, <code>~something</code> is equivalent to:</p>
 So an <code>expand</code> value of <code>3]</code> would translate to:</p>
 <div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-yaml codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token key atrule">expand</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token number">3</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">joints</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> beveled</span><br></div></code></pre></div></div>
 <p>Finally, &quot;private&quot; outlines: if we only want to use an outline as a building block for further outlines, we can start its name with an underscore (e.g., <code>_my_name</code>) to prevent it from being actually exported.
-(By convention, a starting underscore is kind of like a &quot;private&quot; marker.)</p>
+(By convention, a starting underscore is kind of like a &quot;private&quot; marker.)
+Debug mode exports them anyway (see the <a class="" href="/ergogen-docs/formats#output">Output</a> section), so we can check each building block on its own.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="examples-2">Examples<a href="#examples-2" class="hash-link" aria-label="Direct link to Examples" title="Direct link to Examples" translate="no">​</a></h3>
 <details class="details_lb9f alert alert--info details_b_Ee" data-collapsed="true"><summary>Shapes</summary><div><div class="collapsibleContent_i85q"><p>We place each basic shape on its own key in the layout from the filter examples.
 Both rectangles keep their full <code>size</code> when we round corners with <code>corner</code> or trim them with <code>bevel</code>.
