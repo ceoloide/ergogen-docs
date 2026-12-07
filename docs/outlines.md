@@ -892,7 +892,7 @@ outlines:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Four black shapes on the gray eight-key layout: a rounded rectangle (corner: 2), a beveled rectangle (bevel: 3), and a circle (radius: 7) along the home row, and a triangle with corners numbered 1 to 3 below the rounded rectangle](./assets/outlines_shapes.png)
+![Four black shapes on the gray eight-key layout: a rounded rectangle (corner: 2), a beveled rectangle (bevel: 3), and a circle (radius: 7) along the home row, and below the rounded rectangle a triangle whose corners carry the shift that reaches each one: [-7, -7] at the bottom left, [14, 0] at the bottom right, and [-7, 14] at the top, with an arrow](./assets/outlines_shapes.png)
 
 </div>
 </TabItem>
