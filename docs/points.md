@@ -1040,20 +1040,37 @@ points:
 <details>
 <summary>Row overrides</summary>
 
-arst neio
+Rows hold the last two levels of [inheritance](#inheritance), so they're where we tweak a whole row or a single key.
+In this plain three-column zone, `rows.home` sets `padding: u + 3` (row-wide, level 5), so every `top` key sits 22mm above its `home` key instead of the usual 19mm.
+Meanwhile, `pinky.rows.home` sets `width: 1.5u - 1` (key-specific, level 6), so only `matrix_pinky_home` gets the keycap of a 1.5u key, like the outer keys on an ErgoDox.
+Ergogen grows a key evenly around its point, so we also `shift` it a quarter unit outward.
+Its inner edge then lines up with the key below, clear of `matrix_ring_home`.
+And `pinky.rows.top: $unset` drops the pinky's `top` key, so the zone has eight keys instead of nine.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones.matrix:
+  columns:
+    pinky.rows:
+      home:
+        width: 1.5u - 1
+        shift: [-0.25u, 0]
+      top: $unset
+    ring:
+    middle:
+  rows:
+    bottom:
+    home.padding: u + 3
+    top:
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Row overrides example, with a taller gap between the home and top rows, a wider pinky home key shifted outward, and no pinky top key](./assets/points_rows.png)
 
 </div>
 </TabItem>
