@@ -599,10 +599,9 @@ points:
         reachy.key:
           spread: 21
           splay: -15
-          # highlight-start
           height: 1.5u - 1
+          # highlight-next-line
           tags: {cap_1u: $unset, cap_1_5u: true}
-          # highlight-end
 outlines:
   one_unit:
     - what: rectangle
