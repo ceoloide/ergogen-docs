@@ -972,6 +972,9 @@ The second `arc` lists two points to reach the bottom-left corner of `matrix_pin
 Each arc's middle point sits beyond the ring key, far enough out that the curve clears every keycap, which takes more room at the bottom, where the pinky column hangs lower.
 The part has no `where`, so Ergogen draws the path once, where the keys are.
 
+<Tabs>
+<TabItem value="config" label="Config" default>
+
 ```yaml
 points.zones.matrix:
   columns:
@@ -1004,6 +1007,16 @@ outlines:
             - ref: matrix_pinky_bottom
               shift: [-9, -9]
 ```
+
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+<div style={{textAlign: 'center'}}>
+
+![The six keys of the matrix as gray squares inside one black outline: an arc over the top, from the top-left corner of the pinky home key to the top-right corner of the index home key, a straight right side, an arc under the bottom, and a straight left side. Red dots mark the six listed points, which are the four corners of the outline and the middle of each arc, just beyond the ring keys](./assets/outlines_path.png)
+
+</div>
+</TabItem>
+</Tabs>
 
 </details>
 
