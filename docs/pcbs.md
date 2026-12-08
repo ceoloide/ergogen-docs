@@ -97,7 +97,7 @@ Ergogen fills in templates as text, so it uses the parameter's type to decide ho
 - For an ***array***, ***object***, or ***anchor***, Ergogen reads the text as YAML, so `"[{{row}}, 2]"` becomes a list.
 
 Ergogen skips templating and type conversion for a number, boolean, list, or object you write directly, like `10`, `true`, or `[1, 2]`.
-Write `6` rather than `"6"` or `2 * 3`, and `false` rather than `"0"`.
+Write a boolean as `true` or `false` and a plain number as the number itself, like `6`, without quotes.
 
 A footprint's `params` can also hold a `mirror` object.
 Its values override the normal ones whenever the footprint lands on a [mirrored point](./points.md#mirroring), just like the key-level `mirror` attribute does for points.
