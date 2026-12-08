@@ -4,10 +4,6 @@ sidebar_position: 10
 
 # Usage
 
-## Web
-
-TODO
-
 ## CLI
 
 ### For end users
