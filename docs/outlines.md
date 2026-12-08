@@ -805,30 +805,10 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 ### Library outlines
 
 Ergogen also comes with outlines of common keyboard components, which a part places by name in `what`, just like a built-in shape.
+To know which ones there are, see [this folder](https://github.com/ergogen/ergogen/tree/v4.3.0/src/outlines), where the name of each file is what goes in `what`.
 A part that places one takes the same options as an [`svg`](#shapes) part, apart from `paths`.
 Where a built-in footprint has the same name, the outline sits on the point the same way, so the two line up when they share a `where`.
 On a mirrored point, though, the outline flips and the footprint doesn't, so set `resist: true` to keep them lined up there.
-
-- **`mx`**: a Cherry MX switch, with its 15.6 mm flange, housing, and stem.
-- **`choc_v1`**: a Kailh Choc v1 switch (PG1350), 15 mm across its flange.
-- **`choc_v2`**: a Kailh Choc v2 switch (PG1353), 15 mm across its flange.
-- **`alps`**: an Alps SKBM switch, 15.5 by 12.8 mm.
-- **`mx_hotswap_socket`**: a Kailh hotswap socket for MX switches, in the top half of the key.
-- **`choc_hotswap_socket`**: a Kailh hotswap socket for Choc switches, in the bottom half of the key.
-- **`promicro`**: a Pro Micro with a USB-C connector, 34.5 by 17.8 mm with the connector, which points to the left.
-- **`oled`**: a 128 by 32 pixel SSD1306 OLED module, 38 by 12 mm, which reaches left and down from the point.
-- **`rotary`**: an EC11 rotary encoder with a 17 mm knob over its body.
-- **`scrollwheel`**: a Panasonic EVQWGD001 roller encoder, 18.2 by 14.2 mm.
-- **`trrs`**: a PJ-320A TRRS jack, 6.1 by 14.1 mm, which reaches left and down from the point and takes the plug at its top end.
-- **`jstph`**: a two-pin JST PH connector, 5.9 by 7.6 mm, which reaches down from the point and takes the plug at its bottom end.
-- **`rgb`**: a WS2812B RGB LED, 5 mm square.
-- **`ergogen_logo`**: the Ergogen logo, 15 mm wide.
-- **`debug`**: two arrows from the point, a 7 mm one along its up direction and a 5 mm one along its right, so `where: true` shows where every point sits and which way it faces.
-  On a mirrored point the short arrow points left, unless the part sets `resist: true`.
-
-These are drawings for seeing where the components go, and `operation: stack` shows them on top of a board.
-Each detail is a closed outline of its own: `stack` draws them all, an `add` merges them into the board, and a `subtract` leaves every one as an edge.
-So subtracting `mx` from a plate gives a 15.6 mm hole with the housing and stem still drawn inside it, not the 14 mm hole a switch needs.
 
 
 
