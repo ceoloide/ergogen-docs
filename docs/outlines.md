@@ -265,7 +265,7 @@ Each attribute is a dotted path into the point, so nested data works too: `meta.
 
 Ergogen compares each key's final values as text, so `meta.stagger ~ 5` matches a stagger of `5`, and `meta.foobar ~ true` matches the keys where we set `foobar: true`.
 Units are worked out before that, so a key with `stagger: u` matches `meta.stagger ~ 19`, while `meta.stagger ~ u` matches nothing.
-But a field of our own is compared as we wrote it, so a key with `foobar: u` matches `meta.foobar ~ u`.
+But Ergogen doesn't work out units in a field of our own, so a key with `foobar: u` matches `meta.foobar ~ u`.
 A value that starts with `-` always reads as negation, though.
 So `meta.splay ~ -15` selects every key whose splay isn't `15`, and matching a negative number takes a regex such as `/-15/`.
 For an array, any element can match, and for an object, any key can, just like the two forms of `tags`.
@@ -746,7 +746,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
   - **`origin`**: An optional anchor to specify which point in the existing outline to consider as the origin (i.e., the location of the outline by which it's placed at the requested points during outlining).
 
     :::tip
-    `origin` and the globally available `adjust` move the outline in opposite directions for the same `shift`, because `origin` picks the spot that lands on each point, while `adjust` moves the outline after placing it.
+    Unlike the globally available `adjust`, which moves the outline after placing it, `origin` picks the spot of the outline that lands on each point.
     Both options are available for flexibility, feel free to use either (or both in conjunction, if appropriate).
     :::
 
@@ -763,7 +763,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     Sides longer than 18 millimeters get extra points along them, so the hull can't fold into a wide or tall key.
     Set `extend: false` to run the hull through the key centers instead.
 
-  - **`symmetric`** makes the hull depend only on where the points are (`true` by default).
+  - **`symmetric`** makes the hull depend only on where the points sit relative to each other, not on which way the layout is turned or flipped (`true` by default).
     So mirrored points give a mirrored hull.
 
 - **`svg`** draws a shape from SVG path data, so a logo, a name plate, or a curved cutout that would be awkward as a `polygon` can come straight from a vector editor.
@@ -809,7 +809,7 @@ Ergogen isn't an SVG renderer, so export the file with its document size in mill
 It also ignores whether a path is visible, so paths in a hidden layer come along too.
 Ergogen reads every SVG file while it loads the bundle, so a file it can't read stops the run even if no part places it.
 
-A JavaScript file is for shapes that need code, such as an ellipse that takes its size from the part's own keys, which SVG path data can't do.
+A JavaScript file is for shapes that need code, such as an ellipse whose size comes from a `radius` on the part, which SVG path data can't do.
 It exports a function that builds the shape with [MakerJS](https://maker.js.org/), the same way the built-in shapes do:
 
 ```js
