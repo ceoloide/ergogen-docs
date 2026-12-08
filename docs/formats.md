@@ -29,7 +29,7 @@ return {points: {zones}}
 
 An assignment to `module.exports` won't work.
 
-The CLI prints `Interpreting format: YAML` for YAML and JSON configs, and `Interpreting format: JS` for JavaScript configs.
+The CLI prints `Interpreting format: YAML` for YAML and JSON configs, `Interpreting format: JS` for JavaScript configs, and `Interpreting format: KLE (Auto-debug)` for a Keyboard Layout Editor export.
 
 ### Bundles
 
@@ -62,7 +62,7 @@ For footprints and templates, stop at the first dot, so `footprints/my/switch.v2
 If a bundled file and a built-in one have the same name in the config, Ergogen uses the bundled file.
 For example, with `footprints/mx.js` in the bundle, Ergogen uses that footprint wherever the config says `what: mx`.
 
-See how to write [footprints](./pcbs.md#footprints), [PCB templates](./pcbs.md#templates), and [outline files](./outlines.md).
+See how to write [footprints](./pcbs.md#footprints), [PCB templates](./pcbs.md#templates), and [outline files](./outlines.md#outlines-from-a-bundle).
 In bundled JavaScript, Ergogen lets you use `require()` to load only `makerjs` and the engine's own `package.json` (to read its version).
 
 When the bundle is a folder, Ergogen follows symbolic links to other folders, which is handy for sharing one footprint library between several boards.
@@ -108,5 +108,5 @@ Here's which files each mode writes:
 | "Private" outlines, cases, and PCBs (names starting with `_`) | ❌ | ❌ | ✅ |
 
 :::note
-If a normal run would write no files, Ergogen prints a message and tries again in debug mode, without immediately failing.
+If a normal run would write no files, Ergogen prints a message and tries again in debug mode instead of stopping.
 :::
