@@ -103,7 +103,7 @@ When we declare an anchor as an object, we can use the following fields:
   - a ***number***, in which case that number is simply added to the current rotation of the in-progress point calculation; or
   - a ***sub-anchor***, in which case the point "turns towards" the point we reference (meaning its rotations will be exactly set to hit that point if a line was projected from it).
 
-  A sub-anchor without its own `ref` starts from the same point as the anchor it belongs to.
+  A sub-anchor without its own `ref` starts from the same point as the anchor it belongs to, before that anchor's own `ref` or `aggregate` takes effect.
   In a multi-anchor, that's the result of the previous step, not `[0, 0]`.
   To turn towards a fixed spot, use an existing point's name or give the sub-anchor its own `ref`.
 
@@ -114,7 +114,7 @@ When we declare an anchor as an object, we can use the following fields:
 - **`shift`** is for shifting (or, more formally, translating) the point on the XY plane.
   The value can be:
 
-  - a ***array of exactly two numbers***, specifying the `x` and `y` shift, respectively, or
+  - an ***array of exactly two numbers***, specifying the `x` and `y` shift, respectively, or
   - a single ***number***, which would get parsed as `[number, number]`.
 
   <br/>
@@ -157,8 +157,8 @@ When we declare an anchor as an object, we can use the following fields:
 <summary>Basic</summary>
 
 To get the gist of what's happening, take a look at the following anchor config and its visualization.
-It first orients itself 45°, then it shift "one to the right", but since its orientation is now 45°, "right" means "up and to the right" along the diagonal line.
-Once it gets there (at [&radic;2/2, &radic;2/2], on the unit circle), it finally rotates another 135°, which (when added to its existing rotation) results is 180°, so it's looking "down".
+It first orients itself 45°, then it shifts "one to the right", but since its orientation is now 45°, "right" means "up and to the right" along the diagonal line.
+Once it gets there (at [&radic;2/2, &radic;2/2], on the unit circle), it finally rotates another 135°, which (when added to its existing rotation) results in 180°, so it's looking "down".
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -226,7 +226,7 @@ anchor:
 
 Here we can see how to aggregate two existing points.
 `left` is at `[-1, 0, -90°]`, marked green, while `right` is at `[1, 0, 90°]`, marked blue.
-Aggregating without a `method` defaults to `average`, so what we get as our aggregated point is the good 'ol `[0, 0, 0°]` that we would have started with anyway.
+Aggregating without a `method` defaults to `average`, so what we get as our aggregated point is the good ol' `[0, 0, 0°]` that we would have started with anyway.
 Note that the rotation also got averaged, not just the `x`/`y` coordinates.
 
 From here on out, it's the same as if we `ref`erenced a single existing starting point, or left it empty for the default `[0, 0, 0°]`.
@@ -304,7 +304,7 @@ It would be easy to add 180° to its rotation, if we knew it &ndash; but as we s
 Fortunately, we don't have to recalculate it, either.
 We can just `ref`erence the existing point, and then pick-and-choose what we want to reuse from it using `affect`.
 
-So we get a multi-anchor going by first shifting our point to where we want it to be on the x/y plane, then adding a second part that `ref`s the existing point and make some further adjustments.
+So we get a multi-anchor going by first shifting our point to where we want it to be on the x/y plane, then adding a second part that `ref`s the existing point and makes some further adjustments.
 Normally, specifying a `ref` would overwrite all progress we've made so far, but `affect` to the rescue.
 Only the rotation carries over, so we end up at `[0, 1, 135°]`, facing the opposite way from `existing`.
 
@@ -508,7 +508,7 @@ These are the following:
   Its default value is `0` (also overrideable with the `$default_stagger` internal variable).
 
 - **`spread`**:
-  Once a column has been laid out, `spread` (the horizontal space between this column and the next) is applied before the layout of the next column begins.
+  Once a column has been laid out, the next column's `spread` (the horizontal space between the two) is applied before its layout begins.
   Its default value is `u` (also overrideable with the `$default_spread` internal variable).
 
 - **`splay`**:
@@ -522,7 +522,7 @@ These are the following:
 - **`orient`** / **`shift`** / **`rotate`**:
   The names might be familiar from the anchor section.
   And indeed, they do behave very similarly &ndash; only they are interpreted **cumulatively** within a column.
-  The current key `orients` (default = `0`), `shifts` (default = `[0, 0]`), and rotates (default = `0`), and in doing so, not only positions itself, but provides the starting point for the *next* row within the column (to which the above `padding` can be applied).
+  The current key `orient`s (default = `0`), `shift`s (default = `[0, 0]`), and `rotate`s (default = `0`), and in doing so, not only positions itself, but provides the starting point for the *next* row within the column (to which the above `padding` can be applied).
 
 - **`adjust`**:
   This field is also used to adjust individual points &ndash; but, as opposed to the above trio, it's parsed as an actual anchor, and it applies **independently**, affecting only the current key and not the cumulative column layout.
@@ -534,7 +534,7 @@ These are the following:
   The default is no bind (represented by `-1`, to differentiate from `0` length reaches).
 
 - **`autobind`**:
-  Enables automatically assigned binding in relevant direction to combine traditional keywells.
+  Enables automatically assigned binding in the relevant directions to combine traditional keywells.
   For a more in-depth explanation, check the [outlines section](./outlines.md).
   Its default value is `10` (also overrideable with the `$default_autobind` internal variable).
 
@@ -568,12 +568,13 @@ These are the following:
 
   :::note
   Single key zones are common helpers for defining and naming interesting points on the board.
-  To spare you from having to reference these as `zonename_default_default` (each `default` being the default column or row name, respectively, when nothing is specified), `default` suffices are always trimmed.
+  To spare you from having to reference these as `zonename_default_default` (each `default` being the default column or row name, respectively, when nothing is specified), `default` suffixes are always trimmed.
   So for single key zones, the name of the key is equivalent to the name of the zone.
   :::
 
 - **`width`** / **`height`**:
   Helper values to signify the keycap width/height intended for the current position(s).
+  Their default value is `u - 1` (also overrideable with the `$default_width` and `$default_height` internal variables).
 
   :::caution
   Ergogen uses `width` and `height` to draw the keycaps in the **demo**.
@@ -796,7 +797,7 @@ Note that this is where key-level `orient`/`shift`/`rotate` would take effect, i
 
 </div>
 
-**Step 3**: When a row anchor is finalized, a key is laid out there &ndash; shown here by 18mm by 18mm squares, representing regular keycaps.
+**Step 3**: When a row anchor is finalized, a key is laid out there &ndash; shown here by 18 mm by 18 mm squares, representing regular keycaps.
 It's worth emphasizing that the keys we're generating here are always defined as the *middle points* of these visualization squares.
 They're *not* the squares themselves, as we don't always necessarily want to put rectangles at these locations.
 
@@ -965,7 +966,7 @@ With the `default` row name trimmed, that key is `thumbfan_near`.
 
 </div>
 
-**Step 3**: For the `home` column, we `spread` by 21.25mm instead of the default 19mm, to give the fanned keys a bit more room.
+**Step 3**: For the `home` column, we `spread` by 21.25 mm instead of the default 19 mm, to give the fanned keys a bit more room.
 That takes the column anchor to the place shown in gray.
 Then `splay: -28` turns the column 28° clockwise around its `origin`.
 We set `origin` to `[-11.75, -9]` from the column anchor.
@@ -981,7 +982,7 @@ Hinging there keeps `home` clear of `near` as it swings down.
 </div>
 
 **Step 4**: The `far` column repeats the recipe, starting from the `home` column anchor, which is still turned 28° clockwise.
-So the 21.25mm `spread` follows that tilt.
+So the 21.25 mm `spread` follows that tilt.
 We measure `origin` in the same tilted frame.
 With `[-9.5, -9]`, the hinge sits between `home` and `far`, level with their bottom edges and just left of `far`'s bottom left corner.
 Another `splay: -28` turns the column a further 28° clockwise.
@@ -1041,7 +1042,7 @@ points:
 <summary>Row overrides</summary>
 
 Rows hold the last two levels of [inheritance](#inheritance), so they're where we tweak a whole row or a single key.
-In this plain three-column zone, `rows.home` sets `padding: u + 3` (row-wide, level 5), so every `top` key sits 22mm above its `home` key instead of the usual 19mm.
+In this plain three-column zone, `rows.home` sets `padding: u + 3` (row-wide, level 5), so every `top` key sits 22 mm above its `home` key instead of the usual 19 mm.
 Meanwhile, `pinky.rows.home` sets `width: 1.5u - 1` (key-specific, level 6), so only `matrix_pinky_home` gets the keycap of a 1.5u key, like the outer keys on an ErgoDox.
 Ergogen grows a key evenly around its point, so we also `shift` it a quarter unit outward.
 Its inner edge then lines up with the key below, clear of `matrix_ring_home`.
@@ -1087,7 +1088,7 @@ Then `padding` carries us up along that new heading.
 A negative angle turns clockwise, so the column curves to the right as it climbs.
 
 Each column starts over from the upright column anchor, so `right` repeats the same arc.
-Turned keys reach further out at their corners, so we add 1mm to both `padding` and `spread` to keep the usual 1mm gap between keycaps.
+Turned keys reach further out at their corners, so we add 1 mm to both `padding` and `spread` to keep the usual 1 mm gap between keycaps.
 
 `splay` turns a whole column at once instead, so all its keys share one angle and the column stays straight.
 
@@ -1196,7 +1197,7 @@ But there's usually two sides to a board, so to save us the work of replicating 
 The mirror axis is always vertical.
 When we set `mirror` to a number or a formula with units, Ergogen uses the result as the x coordinate of the axis.
 For example, `mirror: 4u` puts the axis at `x = 76`.
-If we give an anchor instead, it sets a reference point, and an extra `distance` field sets how far that point is from its mirror image.
+If we give an anchor object instead, it sets a reference point, and an extra `distance` field sets how far that point is from its mirror image.
 So the axis lands at the anchor's x plus half the `distance` (which defaults to `0`), and the anchor's y doesn't matter.
 
 Each mirrored copy is named after its source with a `mirror_` prefix, so `matrix_pinky_home` becomes `mirror_matrix_pinky_home`.
@@ -1208,7 +1209,7 @@ The global `mirror` skips every point of a zone that has its own `mirror`, so no
 :::caution
 The `mirror` field can have different meanings depending on its location in the config.
 As we just saw, `points.mirror` and `points.zones.<zone_name>.mirror` are for declaring what points should be mirrored to the other side and along what axis.
-These are not to be confused with the key-level `mirror` attribute (appearing at any of the 6 levels we've discussed for [inheritance](#inheritance)), which provides a way to override any other key-level attribute for mirrored versions of points.
+These are not to be confused with the key-level `mirror` attribute (appearing at any of levels 2 to 6 we've discussed for [inheritance](#inheritance)), which provides a way to override any other key-level attribute for mirrored versions of points.
 :::
 
 Now if our design is symmetric, we're done.
@@ -1424,8 +1425,8 @@ pcbs:
           from: GND
           to: P7
           A: P8
-          B: GND
-          C: P9
+          B: P9
+          C: GND
       mcu:
         what: promicro
         where:
