@@ -614,7 +614,7 @@ Now let's see how those `<part>`s are made.
 Each part has the following common attributes:
 
 - **`what`**: declares *what* shape we want to place (`outline` by default, so a part with only a `name` reuses an existing outline).
-  Valid values are the [shapes](#shapes) `rectangle`, `circle`, `polygon`, `outline`, `path`, `hull`, and `svg`, plus the names of the built-in library outlines and of any outlines from a [bundle](./formats.md#bundles).
+  Valid values are the [shapes](#shapes) `rectangle`, `circle`, `polygon`, `outline`, `path`, `hull`, and `svg`, plus the names of the [built-in library outlines](#library-outlines) and of any outlines from a [bundle](./formats.md#bundles).
 
 - **`where`**: declares *where* we want to place those shapes &ndash; this is where we can use the previously discussed filters.
 
@@ -750,6 +750,22 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     Both options are available for flexibility, feel free to use either (or both in conjunction, if appropriate).
     :::
 
+- **`path`** draws an outline from straight lines and curves, such as a board whose edges curve past the keys.
+  Its points are anchors, so the curves follow the keys when the layout changes.
+
+  - **`segments`** is the mandatory list of pieces, drawn in order.
+    Each one has a `type` and a list of `points`, and each segment after the first starts where the one before it ends, so it lists one point fewer:
+
+    | `type` | Points in the first segment | Points in a later segment | Draws |
+    | --- | --- | --- | --- |
+    | `line` | 2 or more | 1 or more | straight lines through the points |
+    | `arc` | 3 | 2 | an arc from the start, through the middle point, to the end |
+    | `s_curve` | 2 | 1 | an S-shaped curve between two points that differ in both x and y |
+    | `bezier` | 3 or 4 | 2 or 3 | a Bézier curve from the start to the end, bending toward the one or two points listed between them |
+
+    The points chain and mirror like `polygon` points, so a point without a `ref` starts from the previous one.
+    If the last point doesn't land on the first, Ergogen joins the two with a straight line to close the shape.
+
 - **`hull`** wraps one outline around a group of keys, such as a whole half with its thumb cluster, without listing every corner the way a `polygon` would.
 
   - **`points`** is the mandatory list of anchors to wrap, usually just point names.
@@ -787,6 +803,15 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
   - **`accuracy`** sets how closely Ergogen follows Bézier curves and elliptical arcs, and by default it scales with the size of each curve.
     Set a smaller positive distance in millimeters for a closer fit (and slower unions).
+
+### Library outlines
+
+Ergogen also comes with outlines of common keyboard components, which a part places by name in `what`, just like a built-in shape.
+To know which ones there are, see [this folder](https://github.com/ergogen/ergogen/tree/v4.3.0/src/outlines), where the name of each file is what goes in `what`.
+A part that places one takes the same options as an [`svg`](#shapes) part, apart from `paths`.
+Where a built-in footprint has the same name, the outline sits on the point the same way, so the two line up when they share a `where`.
+On a mirrored point, though, the outline flips and the footprint doesn't, so set `resist: true` to keep them lined up there.
+
 
 
 
@@ -931,6 +956,64 @@ outlines:
 <div style={{textAlign: 'center'}}>
 
 ![Four black shapes on the gray eight-key layout: a rounded rectangle (corner: 2), a beveled rectangle (bevel: 3), and a circle (radius: 7) along the home row, and below the rounded rectangle a triangle whose corners carry the shift that reaches each one: [-7, -7] at the bottom left, [14, 0] at the bottom right, and [-7, 14] at the top, with an arrow](./assets/outlines_shapes.png)
+
+</div>
+</TabItem>
+</Tabs>
+
+</details>
+
+<details>
+<summary>Path</summary>
+
+A `path` gives the 3×2 matrix from the filter examples smooth top and bottom edges instead of the steps the stagger leaves.
+The first `arc` runs from the top-left corner of the 18 mm keycap on `matrix_pinky_home`, past the ring column, to the top-right corner of `matrix_index_home`.
+The `line` starts where the arc ends, so it lists one point, the bottom-right corner of `matrix_index_bottom`.
+The second `arc` lists two points to reach the bottom-left corner of `matrix_pinky_bottom`, and Ergogen closes the left side with a straight line.
+Each arc's middle point sits beyond the ring key, far enough out that the curve clears every keycap, which takes more room at the bottom, where the pinky column hangs lower.
+The part has no `where`, so Ergogen draws the path once, where the keys are.
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+points.zones.matrix:
+  columns:
+    pinky:
+    ring.key.stagger: 5
+    index.key.stagger: 2
+  rows:
+    bottom:
+    home:
+outlines:
+  board:
+    - what: path
+      segments:
+        - type: arc
+          points:
+            - ref: matrix_pinky_home
+              shift: [-9, 9]
+            - ref: matrix_ring_home
+              shift: [0, 11]
+            - ref: matrix_index_home
+              shift: [9, 9]
+        - type: line
+          points:
+            - ref: matrix_index_bottom
+              shift: [9, -9]
+        - type: arc
+          points:
+            - ref: matrix_ring_bottom
+              shift: [0, -15]
+            - ref: matrix_pinky_bottom
+              shift: [-9, -9]
+```
+
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+<div style={{textAlign: 'center'}}>
+
+![The six keys of the matrix as gray squares inside one black outline: an arc over the top, from the top-left corner of the pinky home key to the top-right corner of the index home key, a straight right side, an arc under the bottom, and a straight left side. Red dots mark the six listed points, which are the four corners of the outline and the middle of each arc, just beyond the ring keys](./assets/outlines_path.png)
 
 </div>
 </TabItem>
