@@ -838,7 +838,7 @@ A JavaScript outline is for shapes that need code, and its file decides which ex
 Say the bundle has an `outlines/oval.js` that draws an ellipse.
 A part with `what: oval` and `radius: [12, 6]` then places a 24 by 12 millimeter one on each of its points.
 Unlike an SVG outline, a JavaScript shape only flips on mirrored points if its code does that.
-To write one (this `oval` included) or to register it from your own code with `ergogen.inject`, see [Extending Ergogen](./extending.md#outlines).
+To write one (this `oval` included), see [Extending Ergogen](./extending.md#outlines), or register it from your own code with [`ergogen.inject`](./extending.md#injection).
 
 ### Syntactic sugar
 

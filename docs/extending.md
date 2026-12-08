@@ -119,7 +119,8 @@ As you saw in the previous section, the `body` function of a footprint gets a `p
   You can read the point's name from `meta.name` or check whether it's mirrored with `meta.mirrored`.
   Ergogen's Y axis points up, so `point.y` has the opposite sign from the flipped `y` above.
 
-- `isxy`, `iaxy`, `esxy`, `eaxy`: these functions help with positioning sub-elements inside and outside the main `module`/`footprint` context. See the next section for details.
+- `isxy`, `iaxy`, `esxy`, `eaxy`: these functions help with positioning sub-elements inside and outside the main `module`/`footprint` context.
+  See the next section for details.
 
 - `local_net`: This function defines nets local to each footprint instance by prefixing each net name with that instance's `ref`.
   For example, in a diode footprint with designator `D`, `local_net('trace')` returns an indexed net object named `D1_trace` for the first instance, `D2_trace` for the second, and so on.
