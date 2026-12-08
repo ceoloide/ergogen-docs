@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Config overview | Ergogen docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ceoloide.github.io/ergogen-docs/config-overview"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Config overview | Ergogen docs"><meta data-rh="true" name="description" content="The heart of Ergogen is a single YAML config file."><meta data-rh="true" property="og:description" content="The heart of Ergogen is a single YAML config file."><link data-rh="true" rel="icon" href="/ergogen-docs/img/ergogen.png"><link data-rh="true" rel="canonical" href="https://ceoloide.github.io/ergogen-docs/config-overview"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/config-overview" hreflang="en"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/config-overview" hreflang="x-default"><link rel="stylesheet" href="/ergogen-docs/assets/css/styles.c626e90c.css">
-<script src="/ergogen-docs/assets/js/runtime~main.1d0f7514.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/runtime~main.35616038.js" defer="defer"></script>
 <script src="/ergogen-docs/assets/js/main.dbe32af4.js" defer="defer"></script>
 </head>
 <body>
@@ -17,7 +17,7 @@ You can also use JSON.
 Any JSON document is valid YAML, so Ergogen reads it the same way.
 You can even write the config in JavaScript.
 When the input isn&#x27;t valid YAML, Ergogen runs it as the body of a function, so your code has to <code>return</code> the config object.
-A JSON export from the <a href="http://www.keyboard-layout-editor.com/" target="_blank" rel="noopener noreferrer" class="">Keyboard Layout Editor</a> (KLE) works too.
+A JSON export from the <a href="https://www.keyboard-layout-editor.com/" target="_blank" rel="noopener noreferrer" class="">Keyboard Layout Editor</a> (KLE) works too.
 Ergogen recognizes the export and turns its keys into points.
 It also switches on debug mode, since you usually only need the points when importing a layout.
 Ergogen tells these formats apart by what&#x27;s in the file, not by its extension.</p>
@@ -45,7 +45,6 @@ If you leave out <code>points</code>, or if <code>points</code> produces no poin
 <p>Describes a KiCad PCB.
 Ergogen lets you place footprints on points and add outlines, such as the edge cut, to the board layers.
 By default, the template is <code>kicad5</code>, but you can pick <code>kicad8</code> instead.</p>
-<hr>
 <p>In the following sections we&#x27;ll have an in-depth look into each of these.
 There&#x27;s also a completely separate <a class="" href="/ergogen-docs/preprocessing">preprocessing</a> step to help reduce unnecessary repetition.
 Of course, if the declarative nature of the config is still not terse enough (despite the preprocessor, the built-in YAML references, and the Ergogen-based inheritance detailed later), there&#x27;s nothing stopping you from writing code that generates the config.
