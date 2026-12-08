@@ -19,7 +19,6 @@ To get acquainted with Ergogen quickly, your best bet is following these steps i
 
 1. Try one of the web-based deployments: the [main release](https://ergogen.xyz), or the [experimental (dev) release](https://ergogen.ceoloide.com/) to preview in-development features.
    There's no need to download the CLI unless you want to A) use custom modifications or B) contribute code.
-   Click things, look at outputs; see if things start to make sense.
    To start small, choose Empty Configuration and replace the text in the editor with this config:
 
    ```yaml
@@ -41,8 +40,9 @@ To get acquainted with Ergogen quickly, your best bet is following these steps i
          bound: true
    ```
 
-   The preview shows six keys in three columns, each column a bit higher than the one to its left.
+   The preview shows the six keys as separate squares in three columns, each column a bit higher than the one to its left.
    Choose `board.dxf` under Outputs to see the `board` outline: an 18 mm square on each key, joined into one shape by `bound: true`.
+   Click things, look at outputs; see if things start to make sense.
 
 1. Search the [`#ergogen`](https://github.com/topics/ergogen) topic on GitHub to look at (and reverse engineer) a variety of real-life configs using Ergogen. Pop them into the web UI, see what they do, tinker with them; things should start to make more and more sense.
 
