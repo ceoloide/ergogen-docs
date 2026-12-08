@@ -6,17 +6,19 @@ sidebar_position: 10
 
 ## CLI
 
-### For end users
-
 :::info
 Ergogen needs Node.js 24 or newer.
 :::
 
-If command line is more your thing, you can install the latest ergogen release by issuing:
+### For end users
+
+If the command line is more your thing, you can install the latest ergogen release by issuing:
 
 ```shell
 npm i -g ergogen
 ```
+
+With npm 12 or newer, add `--allow-git=all` to that command, since two of Ergogen's dependencies come from GitHub.
 
 Once it's installed, you can pass an input config and an output folder to the `ergogen` command like so:
 
@@ -28,6 +30,7 @@ The input doesn't have to be a single YAML file.
 Ergogen takes any of these:
 
 - a config file in YAML, JSON, or JavaScript (`.yaml`, `.yml`, `.json`, or `.js`), recognized by its content rather than its extension;
+- a JSON export from the Keyboard Layout Editor (KLE);
 - a `.zip` or `.ekb` bundle; or
 - a folder laid out like a bundle.
 
@@ -53,15 +56,11 @@ When a run goes through, `ergogen` exits with `0`.
 Otherwise, the exit code says where it stopped, which comes in handy when you call `ergogen` from a script:
 
 - `1` means no config was given.
-- `2` means the config is missing or can't be read (a broken bundle lands here too).
-- `3` means something went wrong while processing the config.
+- `2` means the config is missing or can't be opened (a broken bundle lands here too).
+- `3` means something went wrong while processing the config, including text that Ergogen can't parse.
   The command prints the error before it exits.
 
 ### For development
-
-:::info
-Ergogen needs Node.js 24 or newer.
-:::
 
 If you want to sneak a peek of the features being developed on the cutting edge, or would like to contribute stuff, you can clone the repo locally by:
 
@@ -70,6 +69,8 @@ git clone https://github.com/ergogen/ergogen.git
 cd ergogen
 npm install
 ```
+
+With npm 12 or newer, the last line needs `--allow-git=all` too.
 
 The clone starts on `develop`, the default branch, where new work lands first.
 

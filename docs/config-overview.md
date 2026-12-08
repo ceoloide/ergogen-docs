@@ -9,7 +9,7 @@ You can also use JSON.
 Any JSON document is valid YAML, so Ergogen reads it the same way.
 You can even write the config in JavaScript.
 When the input isn't valid YAML, Ergogen runs it as the body of a function, so your code has to `return` the config object.
-A JSON export from the [Keyboard Layout Editor](http://www.keyboard-layout-editor.com/) (KLE) works too.
+A JSON export from the [Keyboard Layout Editor](https://www.keyboard-layout-editor.com/) (KLE) works too.
 Ergogen recognizes the export and turns its keys into points.
 It also switches on debug mode, since you usually only need the points when importing a layout.
 Ergogen tells these formats apart by what's in the file, not by its extension.
@@ -55,9 +55,6 @@ Details how the case outlines are to be 3D-ized to form a 3D-printable object.
 Describes a KiCad PCB.
 Ergogen lets you place footprints on points and add outlines, such as the edge cut, to the board layers.
 By default, the template is `kicad5`, but you can pick `kicad8` instead.
-
-
-<hr/>
 
 In the following sections we'll have an in-depth look into each of these.
 There's also a completely separate [preprocessing](./preprocessing.md) step to help reduce unnecessary repetition.
