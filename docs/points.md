@@ -966,8 +966,9 @@ With the `default` row name trimmed, that key is `thumbfan_near`.
 
 </div>
 
-**Step 3**: For the `home` column, we `spread` by 21.25 mm instead of the default 19 mm, to give the fanned keys a bit more room.
-That takes the column anchor to the place shown in gray.
+**Step 3**: For the `home` column, we `spread` by 21.25 mm instead of the default 19 mm, to leave room for a 1.25u thumb key there.
+Half of that key's extra 0.25u would stick out on each side, so `far` needs the same `spread`.
+The `spread` takes the column anchor to the place shown in gray.
 Then `splay: -28` turns the column 28° clockwise around its `origin`.
 We set `origin` to `[-11.75, -9]` from the column anchor.
 The green circle marks the pivot, just past the bottom right corner of `near` and level with both keys' bottom edges.
