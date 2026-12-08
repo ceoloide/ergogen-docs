@@ -51,7 +51,7 @@ bind: num | [num_x, num_y] | [num_t, num_r, num_b, num_l] # defer to autobind by
 ```
 
 To recap, `bind` is a [key-level attribute](./points.md#keys), so it should be specified in the `points` section, benefiting from the same extension process every key-level attribute does.
-A single `num` applies to all directions, `num_x` horizontally, `num_y` vertically, and the `t`/`r`/`b`/`l` versions to top/right/bottom/left, respectively.
+Valid values follow CSS standards, so `num` applies to all directions, `num_x` horizontally, `num_y` vertically, and the `t`/`r`/`b`/`l` versions to top/right/bottom/left, respectively.
 
 ### Automatic
 
