@@ -406,7 +406,8 @@ All four of these are used in the form `[i/e][s/a]xy(x, y)` - so, a function cal
 
 Besides footprints, Ergogen also provides a set of default, built-in templates for different KiCad versions (found in [this folder](https://github.com/ergogen/ergogen/tree/v4.3.0/src/templates)).
 `kicad5`, the default, writes the PCB file in KiCad 5's format, and `kicad8` writes it in KiCad 8's format.
-But, again, designers might want a custom template. And, again, they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), only supply a `.js` file that looks something like the following:
+But, again, designers might want a custom template.
+And, again, they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), only supply a `.js` file that looks something like the following:
 
 ```js
 module.exports = {
