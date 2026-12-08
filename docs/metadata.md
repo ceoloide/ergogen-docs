@@ -4,13 +4,13 @@ sidebar_position: 3
 
 # Metadata
 
-The `meta` top level key can contain arbitrary metadata documenting the keyboard in question, from e-mail addresses and GitHub links to your Nan's favorite pie recipe.
+The `meta` top-level key can contain arbitrary metadata documenting the keyboard in question, from e-mail addresses and GitHub links to your Nan's favorite pie recipe.
 A `meta` block looks something like the following:
 
 ```yaml
 meta:
   engine: 4.3.0
-  version: 0.2
+  version: v0.2
   author: Jane Doe
   url: https://example.com/my-board   # ignored by Ergogen
 ```
