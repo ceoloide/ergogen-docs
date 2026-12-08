@@ -26,7 +26,7 @@ The only fields Ergogen interprets and uses from it are:
 
   :::caution
   Quote the shorter forms.
-  YAML reads unquoted `engine: 4.3` and `engine: 5` as numbers, so Ergogen stops with `TypeError: str.split is not a function`, an error that doesn't name `meta.engine`.
+  YAML reads unquoted `engine: 4.3` and `engine: 5` as numbers, and `engine` has to be text.
   A full `4.3.0` is safe without quotes, because it isn't a valid number.
   :::
 
