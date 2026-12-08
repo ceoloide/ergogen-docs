@@ -612,7 +612,7 @@ Now let's see how those `<part>`s are made.
 Each part has the following common attributes:
 
 - **`what`**: declares *what* shape we want to place (`outline` by default, so a part with only a `name` reuses an existing outline).
-  Valid values are the [shapes](#shapes) `rectangle`, `circle`, `polygon`, `outline`, `path`, `hull`, and `svg`, plus the names of the built-in library outlines and of any outlines from a [bundle](./formats.md#bundles).
+  Valid values are the [shapes](#shapes) `rectangle`, `circle`, `polygon`, `outline`, `path`, `hull`, and `svg`, plus the names of the [built-in library outlines](#library-outlines) and of any outlines from a [bundle](./formats.md#bundles).
 
 - **`where`**: declares *where* we want to place those shapes &ndash; this is where we can use the previously discussed filters.
 
@@ -748,6 +748,22 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     Both options are available for flexibility, feel free to use either (or both in conjunction, if appropriate).
     :::
 
+- **`path`** draws an outline from straight lines and curves, such as a board whose edges curve past the keys.
+  Its points are anchors, so the curves follow the keys when the layout changes.
+
+  - **`segments`** is the mandatory list of pieces, drawn in order.
+    Each one has a `type` and a list of `points`, and each segment after the first starts where the one before it ends, so it lists one point fewer:
+
+    | `type` | Points in the first segment | Points in a later segment | Draws |
+    | --- | --- | --- | --- |
+    | `line` | 2 or more | 1 or more | straight lines through the points |
+    | `arc` | 3 | 2 | an arc from the start, through the middle point, to the end |
+    | `s_curve` | 2 | 1 | an S-shaped curve between two points that differ in both x and y |
+    | `bezier` | 3 or 4 | 2 or 3 | a Bézier curve from the start to the end, bending toward the one or two points listed between them |
+
+    The points chain and mirror like `polygon` points, so a point without a `ref` starts from the previous one.
+    Ergogen joins the last point back to the first with a straight line to close the shape.
+
 - **`hull`** wraps one outline around a group of keys, such as a whole half with its thumb cluster, without listing every corner the way a `polygon` would.
 
   - **`points`** is the mandatory list of anchors to wrap, usually just point names.
@@ -785,6 +801,34 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
   - **`accuracy`** sets how closely Ergogen follows Bézier curves and elliptical arcs, and by default it scales with the size of each curve.
     Set a smaller positive distance in millimeters for a closer fit (and slower unions).
+
+### Library outlines
+
+Ergogen also comes with outlines of common keyboard parts, which a part places by name in `what`, just like a built-in shape.
+Where a built-in footprint has the same name, the outline sits on the point the same way, so the two line up when they share a `where`.
+A part that places one takes the same options as an [`svg`](#shapes) part, apart from `paths`.
+
+- **`mx`**: a Cherry MX switch, with its 15.6 mm flange, housing, and stem.
+- **`choc_v1`**: a Kailh Choc v1 switch (PG1350), 15 mm across its flange.
+- **`choc_v2`**: a Kailh Choc v2 switch (PG1353), 15 mm across its flange.
+- **`alps`**: an Alps SKBM switch, 15.5 by 12.8 mm.
+- **`mx_hotswap_socket`**: a Kailh hotswap socket for MX switches, in the top half of the key.
+- **`choc_hotswap_socket`**: a Kailh hotswap socket for Choc switches, in the bottom half of the key.
+- **`promicro`**: a Pro Micro with a USB-C connector, 34.5 by 17.8 mm with the connector, which points to the left.
+- **`oled`**: a 128 by 32 pixel SSD1306 OLED module, 38 by 12 mm, which reaches left and down from the point.
+- **`rotary`**: an EC11 rotary encoder with a 17 mm knob over its body.
+- **`scrollwheel`**: a Panasonic EVQWGD001 roller encoder, 18.2 by 14.2 mm.
+- **`trrs`**: a PJ-320A TRRS jack, 6.1 by 14.1 mm, which reaches down from the point and takes the plug at its top end.
+- **`jstph`**: a two-pin JST PH connector, 5.9 by 7.6 mm, which reaches down from the point and takes the plug at its bottom end.
+- **`rgb`**: a WS2812B RGB LED, 5 mm square.
+- **`ergogen_logo`**: the Ergogen logo, 15 mm wide.
+- **`debug`**: two arrows from the point, a 7 mm one along its up direction and a 5 mm one along its right, so `where: true` shows where every point sits and which way it faces.
+  On a mirrored point the short arrow points left, unless the part sets `resist: true`.
+
+These are drawings for seeing where the parts go, and `operation: stack` shows them on top of a board.
+Each detail is a closed outline of its own: `stack` draws them all, an `add` merges them into the board, and a `subtract` leaves every one as an edge.
+So subtracting `mx` from a plate gives a 15.6 mm hole with the housing and stem still drawn inside it, not the 14 mm hole a switch needs.
+
 
 
 
@@ -934,6 +978,51 @@ outlines:
 </div>
 </TabItem>
 </Tabs>
+
+</details>
+
+<details>
+<summary>Path</summary>
+
+A `path` gives the 3×2 matrix from the filter examples smooth top and bottom edges instead of the steps the stagger leaves.
+The first `arc` runs from the top-left corner of the 18 mm keycap on `matrix_pinky_home`, past the ring column, to the top-right corner of `matrix_index_home`.
+The `line` starts where the arc ends, so it lists one point, the bottom-right corner of `matrix_index_bottom`.
+The second `arc` lists two points to reach the bottom-left corner of `matrix_pinky_bottom`, and Ergogen closes the left side with a straight line.
+Each arc's middle point sits beyond the ring key, far enough out that the curve clears every keycap, which takes more room at the bottom, where the pinky column hangs lower.
+The part has no `where`, so Ergogen draws the path once, where the keys are.
+
+```yaml
+points.zones.matrix:
+  columns:
+    pinky:
+    ring.key.stagger: 5
+    index.key.stagger: 2
+  rows:
+    bottom:
+    home:
+outlines:
+  board:
+    - what: path
+      segments:
+        - type: arc
+          points:
+            - ref: matrix_pinky_home
+              shift: [-9, 9]
+            - ref: matrix_ring_home
+              shift: [0, 11]
+            - ref: matrix_index_home
+              shift: [9, 9]
+        - type: line
+          points:
+            - ref: matrix_index_bottom
+              shift: [9, -9]
+        - type: arc
+          points:
+            - ref: matrix_ring_bottom
+              shift: [0, -15]
+            - ref: matrix_pinky_bottom
+              shift: [-9, -9]
+```
 
 </details>
 
