@@ -834,30 +834,11 @@ Ergogen isn't an SVG renderer, so export the file with its document size in mill
 It also ignores whether a path is visible, so paths in a hidden layer come along too.
 Ergogen reads every SVG file while it loads the bundle, so a file it can't read stops the run even if no part places it.
 
-A JavaScript file is for shapes that need code, such as an ellipse whose size comes from a `radius` on the part, which SVG path data can't do.
-It exports a function that builds the shape with [MakerJS](https://maker.js.org/), the same way the built-in shapes do:
-
-```js
-const makerjs = require('makerjs')
-
-module.exports = (config, name, points, outlines, units) => {
-    // config holds only the part's own keys, such as radius
-    const [rx, ry] = config.radius || [10, 5]
-    return [point => {
-        // draw around [0, 0]; Ergogen turns and moves it onto the point
-        const model = new makerjs.models.Ellipse(rx, ry)
-        const bbox = makerjs.measure.modelExtents(model)
-        return [model, {low: bbox.low, high: bbox.high}]
-    }, units]
-}
-```
-
-Saved as `outlines/oval.js`, it places a 24 by 12 millimeter ellipse on each point of a part with `what: oval` and `radius: [12, 6]`.
-Ergogen calls the outer function once per part, then the inner one for each point the part's `where` selects.
-The bounding box tells `bound` where the shape's edges are.
-Unlike an SVG outline, a JavaScript shape doesn't flip on mirrored points by itself, so the function has to check `point.meta.mirrored` and flip an asymmetric shape on its own.
-
-If we call Ergogen from our own JavaScript instead of the CLI, `ergogen.inject('outline', name, fn)` registers the same kind of function without a bundle.
+A JavaScript outline is for shapes that need code, and its file decides which extra settings a part can give it.
+Say the bundle has an `outlines/oval.js` that draws an ellipse.
+A part with `what: oval` and `radius: [12, 6]` then places a 24 by 12 millimeter one on each of its points.
+Unlike an SVG outline, a JavaScript shape only flips on mirrored points if its code does that.
+To write one (this `oval` included), see [Extending Ergogen](./extending.md#outlines), or register it from your own code with [`ergogen.inject`](./extending.md#injection).
 
 ### Syntactic sugar
 
