@@ -226,7 +226,14 @@ Since names are unique, this makes it easy to single out a point, but nothing mo
 
 Enter the [`tags`](./points.md#keys) key-level attribute.
 It can be either an array (containing string tags, or "labels" that should apply to the given point), or an object (in which case the keys from its key/value pairs count).
-Arrays are probably more readable, while objects might be more easily extendable via inheritance or preprocessing.
+Arrays are probably more readable, while objects are easier to extend via [inheritance](./points.md#inheritance) or preprocessing.
+Ergogen merges two arrays position by position instead of appending to them.
+So a column that declares `[cap_1_5u]` in a zone tagged `[thumb, cap_1u]` ends up with `[cap_1_5u, cap_1u]`, and `thumb` is gone.
+
+Two objects merge key by key, so with the object form at both levels, the column only has to say what changes.
+`cap_1_5u: true` adds a tag, and `cap_1u: $unset` removes an inherited one.
+Filters ignore an object's values, so `cap_1u: false` doesn't remove anything.
+A new tag still needs a value such as `true`, because Ergogen drops a bare `cap_1_5u:` while merging it into inherited tags.
 Use whichever form makes sense.
 
 By default, string filters consider not only the name of each key but their tags, too.
@@ -549,6 +556,72 @@ outlines:
 <div style={{textAlign: 'center'}}>
 
 ![The OR panel highlights matrix_pinky_bottom and both thumb keys in pale red with red borders, and the AND panel highlights matrix_pinky_home, matrix_ring_home, and matrix_index_home the same way, while the other keys keep gray outlines](./assets/outlines_filter_combination.png)
+
+</div>
+</TabItem>
+</Tabs>
+
+</details>
+
+
+
+
+<details>
+<summary>Multiple tags and inheritance</summary>
+
+With the layout from the Tags example, we also tag every key with its keycap size, and give `thumbs_reachy` a 1.5u keycap standing upright.
+Since the tags are objects, the `reachy` column only declares what changes: it drops `cap_1u`, adds `cap_1_5u`, and keeps the zone's `thumb`.
+The `one_unit` part, `where: cap_1u`, places a 14 mm square on every key but `thumbs_reachy`.
+In `big_thumb`, `where: [[thumb, cap_1_5u]]` picks `thumbs_reachy` alone, while `other_thumb` negates the second tag to pick `thumbs_tucky`.
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+points:
+  zones:
+    matrix:
+      key.tags: {alpha: true, cap_1u: true}
+      columns:
+        pinky:
+        ring.key.stagger: 5
+        index.key.stagger: 2
+      rows:
+        bottom:
+        home:
+    thumbs:
+      key.tags: {thumb: true, cap_1u: true}
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0, -u - 4]
+      columns:
+        tucky:
+        reachy.key:
+          spread: 21
+          splay: -15
+          height: 1.5u - 1
+          # highlight-next-line
+          tags: {cap_1u: $unset, cap_1_5u: true}
+outlines:
+  one_unit:
+    - what: rectangle
+      where: cap_1u
+      size: 14
+  big_thumb:
+    - what: rectangle
+      where: [[thumb, cap_1_5u]]
+      size: 14
+  other_thumb:
+    - what: rectangle
+      where: [[thumb, -cap_1_5u]]
+      size: 14
+```
+
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+<div style={{textAlign: 'center'}}>
+
+![Three panels of the eight-key layout, with selected keys filled pale red and outlined in red. The top panel, where: cap_1u, selects every key except thumbs_reachy. The middle panel, where: [[thumb, cap_1_5u]], selects only thumbs_reachy. The bottom panel, where: [[thumb, -cap_1_5u]], selects only thumbs_tucky](./assets/outlines_filter_inheritance.png)
 
 </div>
 </TabItem>
