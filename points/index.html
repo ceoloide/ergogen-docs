@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Points | Ergogen docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ceoloide.github.io/ergogen-docs/points"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Points | Ergogen docs"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/ergogen-docs/img/ergogen.png"><link data-rh="true" rel="canonical" href="https://ceoloide.github.io/ergogen-docs/points"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/points" hreflang="en"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/points" hreflang="x-default"><link rel="stylesheet" href="/ergogen-docs/assets/css/styles.c626e90c.css">
-<script src="/ergogen-docs/assets/js/runtime~main.37152689.js" defer="defer"></script>
-<script src="/ergogen-docs/assets/js/main.2cdda659.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/runtime~main.742ba451.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/main.1ad30e55.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -239,6 +239,7 @@ Its default value is <code>10</code> (also overrideable with the <code>$default_
 <p><strong><code>tags</code></strong>:
 Labels a group of keys (say, the thumb cluster) so that one <a class="" href="/ergogen-docs/outlines#filtering">filter</a> can select them all.
 The value can be an <em><strong>array of strings</strong></em> or an <em><strong>object</strong></em> whose keys count as the tags.
+Objects merge by key across <a href="#inheritance" class="">inheritance</a> levels, so a more specific level can add a tag with a value such as <code>true</code> or remove an inherited one with <code>$unset</code> (see <a class="" href="/ergogen-docs/outlines#filtering">Filtering</a>).
 Keys start with no tags, and tags never change a key&#x27;s position.</p>
 </li>
 <li class="">
