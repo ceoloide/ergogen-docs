@@ -18,7 +18,7 @@ We place an 18 mm square at each point, bind and add the squares to make one out
 </div>
 
 Once the raw points are available, we often want to turn them into solid, continuous outlines.
-We do this by selecting an arbitrary subset of points and placing shapes there to form a part, and then use boolean operations (i.e., addition, subtraction, or intersection) to combine parts into a final outline to export.
+We do this by selecting an arbitrary subset of points and placing shapes there to form a part, and then using boolean operations (i.e., addition, subtraction, or intersection) to combine parts into a final outline to export.
 We'll get back to how an individual part looks soon &ndash; but first, we need to get familiar with binding and filtering.
 
 <br />
@@ -51,7 +51,7 @@ bind: num | [num_x, num_y] | [num_t, num_r, num_b, num_l] # defer to autobind by
 ```
 
 To recap, `bind` is a [key-level attribute](./points.md#keys), so it should be specified in the `points` section, benefiting from the same extension process every key-level attribute does.
-Valid values follow CSS standards, so `num` applies to all directions, `num_x` horizontally, `num_y` vertically, and the `t`/`r`/`b`/`l` versions to top/right/bottom/left, respectively.
+A single `num` applies to all directions, `num_x` horizontally, `num_y` vertically, and the `t`/`r`/`b`/`l` versions to top/right/bottom/left, respectively.
 
 ### Automatic
 
@@ -64,6 +64,7 @@ Within a column, each key binds up if there's a key above it and down if there's
 For sideways binding, Ergogen looks at the columns declared right before and after this one.
 A key binds towards a neighboring column if its `y` position falls within that column's range, from its lowest key to its highest.
 This stops a key that hangs below a staggered neighbor from growing into the empty space beside it.
+Ergogen compares the keys' `y` positions on the finished board but grows each key along its own sides, so in a rotated zone or a splayed column, keys can grow on the wrong sides or not at all.
 Ergogen only compares columns within one zone, and a mirrored zone counts as a zone of its own.
 So a thumb cluster in its own zone won't autobind to the matrix, and the two halves of a mirrored board won't autobind to each other.
 
@@ -262,8 +263,9 @@ Separate the three components with spaces, and the attributes within the list wi
 If a space slips into the list or goes missing around `~`, as in `meta.row~home`, Ergogen reads the whole string as one plain name or tag, so the filter matches nothing and Ergogen doesn't complain.
 Each attribute is a dotted path into the point, so nested data works too: `meta.row ~ home`, `meta.col.name ~ pinky`, or `meta.zone.name ~ matrix`.
 
-Ergogen compares each key's final values as text, so `meta.stagger ~ 5` matches a stagger of `5`, and `meta.mirrored ~ true` matches mirrored keys.
+Ergogen compares each key's final values as text, so `meta.stagger ~ 5` matches a stagger of `5`, and `meta.foobar ~ true` matches the keys where we set `foobar: true`.
 Units are worked out before that, so a key with `stagger: u` matches `meta.stagger ~ 19`, while `meta.stagger ~ u` matches nothing.
+But a field of our own is compared as we wrote it, so a key with `foobar: u` matches `meta.foobar ~ u`.
 A value that starts with `-` always reads as negation, though.
 So `meta.splay ~ -15` selects every key whose splay isn't `15`, and matching a negative number takes a regex such as `/-15/`.
 For an array, any element can match, and for an object, any key can, just like the two forms of `tags`.
@@ -271,7 +273,7 @@ With several attributes, a filter matches if any of them match, while a negated 
 
 For even more advanced usage, we can combine simple filters with AND/OR logical relations into complex filters using arrays.
 Odd levels of array nesting represent OR, while even levels represent AND.
-So, for example, writing `[something, other]` would mean that all points are returned where either `something` **OR** `other` matches the name/tags, while `[[something, other]]` would only return points where both `something` **AND** `other` matches (note the double arrays in the latter case).
+So, for example, writing `[something, other]` would mean that all points are returned where either `something` **OR** `other` matches the name/tags, while `[[something, other]]` would only return points where both `something` **AND** `other` match (note the double arrays in the latter case).
 
 ### Examples
 
@@ -619,7 +621,7 @@ Each part has the following common attributes:
 - **`operation`**: indicates how we want the current part to combine with the cumulative result of previous parts.
 Options include:
 
-  - **`add`**: produces an union &ndash; this is the default operation.
+  - **`add`**: produces a union &ndash; this is the default operation.
   - **`subtract`**: subtracts this part from the in-progress result.
   - **`intersect`**: computes the intersection of this part and the in-progress result.
   - **`stack`**: just draws the current part "on top of" the in-progress result (possibly crossing lines instead of calculating unions).
@@ -662,7 +664,7 @@ Options include:
 - **`expand`** grows the outline by the given distance in millimeters, after any `scale`.
   A negative value shrinks it.
   Unlike `scale`, it draws a new boundary outside (or inside) the starting shape, so it usually changes the shape as well as its size.
-  For more info, see the relevant [Maker.JS docs](https://maker.js.org/docs/advanced-drawing/#Expanding%20paths).
+  For more info, see the relevant [MakerJS docs](https://maker.js.org/docs/advanced-drawing/#Expanding%20paths).
 
 - **`joints`**: a companion to `expand`, specifying which type of treatment to apply to the joints during expansion/shrinking.
 
@@ -744,7 +746,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
   - **`origin`**: An optional anchor to specify which point in the existing outline to consider as the origin (i.e., the location of the outline by which it's placed at the requested points during outlining).
 
     :::tip
-    `origin` is functionally identical to the globally available `adjust`, only it applies before placing each outline at the target points while `adjust` applies afterwards.
+    `origin` and the globally available `adjust` move the outline in opposite directions for the same `shift`, because `origin` picks the spot that lands on each point, while `adjust` moves the outline after placing it.
     Both options are available for flexibility, feel free to use either (or both in conjunction, if appropriate).
     :::
 
@@ -761,7 +763,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
     Sides longer than 18 millimeters get extra points along them, so the hull can't fold into a wide or tall key.
     Set `extend: false` to run the hull through the key centers instead.
 
-  - **`symmetric`** makes the hull depend only on where the points are, not on the order we list them in (`true` by default).
+  - **`symmetric`** makes the hull depend only on where the points are (`true` by default).
     So mirrored points give a mirrored hull.
 
 - **`svg`** draws a shape from SVG path data, so a logo, a name plate, or a curved cutout that would be awkward as a `polygon` can come straight from a vector editor.
@@ -805,9 +807,9 @@ For an SVG outline, Ergogen reads the `d` data of each `<path>` element as milli
 A part that places the outline takes the same options as an [`svg`](#shapes) part, apart from `paths`, which the file provides.
 Ergogen isn't an SVG renderer, so export the file with its document size in millimeters and every object converted to a path.
 It also ignores whether a path is visible, so paths in a hidden layer come along too.
-Ergogen reads every SVG file while it loads the bundle, so a file it can't use stops the run even if no part places it.
+Ergogen reads every SVG file while it loads the bundle, so a file it can't read stops the run even if no part places it.
 
-A JavaScript file is for shapes that need code, such as an ellipse, which none of the built-in shapes can draw.
+A JavaScript file is for shapes that need code, such as an ellipse that takes its size from the part's own keys, which SVG path data can't do.
 It exports a function that builds the shape with [MakerJS](https://maker.js.org/), the same way the built-in shapes do:
 
 ```js
@@ -839,11 +841,10 @@ At this point, we're done with actual outline functionality, but there are some 
 The first kind are `string shorthands`, where a part within an outline is given by a single string instead of a whole object.
 We can use this shorthand to combine outlines defined earlier in the config.
 The format of this string should start with a symbol from `[+, -, ~, ^]`, followed by a name, and is equivalent to adding/subtracting/intersecting/stacking an outline of that name, respectively.
-More specifically, `~something` is equivalent to:
+More specifically, `~something` is equivalent to a part without a `where`, which places the outline where it is:
 
 ```yaml
 what: outline
-where: undefined # meaning [0, 0, 0°], so just placing the outline where it is
 name: something
 operation: intersect
 ```
