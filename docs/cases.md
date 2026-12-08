@@ -22,26 +22,26 @@ Declarations might look something like the following:
 
 ```yaml
 cases:
-    case_name:
-        - what: outline # default option
-          name: <outline ref>
-          extrude: <number> # default = 1, in mm
-          shift: [<x>, <y>, <z>] # default = [0, 0, 0], in mm
-          rotate: [<ax>, <ay>, <az>] # default = [0, 0, 0], in degrees
-          operation: add | subtract | intersect # default = add
-        - what: case
-          name: <case_ref>
-          # no extrude here
-          shift: # same as above
-          rotate: # same as above
-          operation: # same as above
-        - ...
-    ...
+  <case_name>:
+    - what: outline # default option
+      name: <outline_ref>
+      extrude: <number> # default = 1, in mm
+      shift: [<x>, <y>, <z>] # default = [0, 0, 0], in mm
+      rotate: [<ax>, <ay>, <az>] # default = [0, 0, 0], in degrees
+      operation: add | subtract | intersect # default = add
+    - what: case
+      name: <case_ref>
+      # no extrude here
+      shift: # same as above
+      rotate: # same as above
+      operation: # same as above
+    - ...
+  ...
 ```
 
 When the `what` is `outline`, `name` specifies which outline to import onto the xy plane, while `extrude` specifies how much it should be extruded along the z axis.
 An `extrude` of `0` isn't a valid height.
-To leave a part out, mark it [`$skip: true`](./preprocessing.md#parameterization) instead.
+To leave a part out, remove it or comment it out.
 
 When the `what` is `case`, `name` specifies which case to reuse.
 Ergogen builds cases from top to bottom, so that case has to appear earlier in the config.
@@ -64,7 +64,7 @@ Stacking is omitted as it makes no sense here.
 
 Ergogen writes each case as a [JSCAD script](./formats.md#output), not a mesh, so a slicer can't open it as is.
 To get an STL, load your config in the [web UI](https://ergogen.xyz).
-It converts each case and lists `<name>.stl` for download next to `<name>.jscad`, as long as its STL Preview setting is on (the default).
+It converts each case and lists `<name>.stl` for download, as long as its STL Preview setting is on (the default).
 If you use the CLI, open the `.jscad` file in [OpenJSCAD v1](https://neorama.de) and export it as STL from there.
 
 ## Examples
