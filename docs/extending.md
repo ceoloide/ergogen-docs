@@ -159,9 +159,9 @@ All four of these are used in the form `[i/e][s/a]xy(x, y)`, a function call wit
 <summary>One spot, four helpers</summary>
 
 This footprint marks one spot, 6 mm to the right of its center and 4 mm up, with each of the four helpers.
-KiCad's y points down, so up is `-4`.
+KiCad's `y` points down, opposite Ergogen's upward `point.y`, so up is `-4`.
 The internal helpers place two pads inside the module, and the external ones place two vias outside it, on the board itself.
-We put it on a thumb key turned by `-15` and on its mirrored copy, with the board's origin halfway between them.
+We put it on a thumb key turned 15° clockwise (`rotate: -15`) and on its mirrored copy, with the board's origin halfway between them.
 
 All four land on the same spot on the left key.
 On the mirrored key, `isxy` and `esxy` land on the mirror image of that spot, while `iaxy` and `eaxy` keep the offset as written, so that pair ends up asymmetric.
