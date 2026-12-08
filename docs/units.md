@@ -102,7 +102,7 @@ $default_autobind: 10
 ## Functions
 
 Formulas are [mathjs](https://mathjs.org/docs/reference/functions.html) expressions, so they can use its functions, such as `sqrt` or `max`.
-Its trigonometry takes radians, so `sin(90)` gives about `0.894`, while `sin(90 deg)` gives `1`.
+Its trigonometry uses radians, so `sin(90)` gives about `0.894`, while `sin(90 deg)` gives `1`.
 
 Formulas can also solve triangles for us, which helps when a part of the keyboard is easier to describe by its lengths than by its angles.
 Take a thumb fan on a fixed radius: we know how far apart the keys should sit and how far away the pivot is, but the `splay` between neighboring keys takes a bit of trigonometry.
