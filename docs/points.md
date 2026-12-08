@@ -1209,7 +1209,7 @@ The global `mirror` skips every point of a zone that has its own `mirror`, so no
 :::caution
 The `mirror` field can have different meanings depending on its location in the config.
 As we just saw, `points.mirror` and `points.zones.<zone_name>.mirror` are for declaring what points should be mirrored to the other side and along what axis.
-These are not to be confused with the key-level `mirror` attribute (appearing at any of levels 2 to 6 we've discussed for [inheritance](#inheritance)), which provides a way to override any other key-level attribute for mirrored versions of points.
+These are not to be confused with the key-level `mirror` attribute (appearing at any of levels 2 to 6 in the [inheritance](#inheritance) list), which provides a way to override any other key-level attribute for mirrored versions of points.
 :::
 
 Now if our design is symmetric, we're done.
