@@ -48,15 +48,15 @@ The `pcbs.outlines` and the `pcbs.footprints` sections can both contain either a
 Use whichever is more convenient.
 :::
 
-The most common use for the `pcbs.<pcb_name>.outlines` section is to define an edge cut for the pcb.
+The most common use for the `pcbs.<pcb_name>.outlines` section is to define an edge cut for the PCB.
 Simply reference one of the previously defined outlines through the `outline` setting and you're good to go.
 Additionally, the section can also be used to send arbitrary marks to other silk or user defined layers, if its `layer` setting is specified.
 
-Then comes the meat of the pcb declaration: placing footprints.
+Then comes the meat of the PCB declaration: placing footprints.
 The `where`/`asym`/`adjust` keys do the exact same thing they did for [Outlines](./outlines.md#common-attributes), only now the points they produce will be used to place the footprint selected by the `what` key.
 Since `where: true` matches the mirrored points too, a single declaration fills both halves of a split board.
 
-For a list of built-in footprints available, please check the contents of [this folder](https://github.com/ergogen/ergogen/tree/master/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
+For a list of built-in footprints available, please check the contents of [this folder](https://github.com/ergogen/ergogen/tree/v4.3.0/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
 As for what parameters the chosen footprint can take, please refer to the footprint file's top comment (or the `params` section within the module exports).
 
 Footprint parameters can take simple values like a ***boolean***, ***number***, or ***string***, or groups of values like an ***array*** or ***object***.
@@ -65,7 +65,7 @@ Each parameter's default value in the footprint also sets its type.
 
 - **Nets** have unique string names and internal numbers that tell KiCad which components to connect when you route the PCB.
   Some nets, like `from` and `to` on the built-in switch and diode footprints, have no default, so your config has to set them.
-  Ergogen rejects a net name that reads as a number, even in quotes, so `"1"` or the unit `u` gives a `should be of type string` error.
+  Ergogen rejects a net name that reads as a number, even in quotes, such as `"1"` or the unit `u`.
 
 - **Anchors** can be used to pass points to the footprint other than the position it will be placed at.
   Ergogen resolves them starting from the footprint's own point, so an anchor with just a `shift` and no `ref` lands relative to the footprint.
@@ -97,9 +97,7 @@ Ergogen fills in templates as text, so it uses the parameter's type to decide ho
 - For an ***array***, ***object***, or ***anchor***, Ergogen reads the text as YAML, so `"[{{row}}, 2]"` becomes a list.
 
 Ergogen skips templating and type conversion for a number, boolean, list, or object you write directly, like `10`, `true`, or `[1, 2]`.
-It also skips them for text that already reads as a plain number, like `"10"` or `2 * 3`, which then reaches the footprint as text.
-On an `mx` switch, that means `reverse: "0"` turns reversing on.
-Write `6` rather than `"6"` or `2 * 3`, and `false` rather than `"0"`.
+Write a boolean as `true` or `false` and a plain number as the number itself, like `6`, without quotes.
 
 A footprint's `params` can also hold a `mirror` object.
 Its values override the normal ones whenever the footprint lands on a [mirrored point](./points.md#mirroring), just like the key-level `mirror` attribute does for points.
@@ -143,7 +141,7 @@ From this point on, we can either trust an auto-router program to try and figure
 
 :::tip
 Keyboards tend to incorporate lots of keys, while microcontrollers tend to lack that many general purpose I/O pins.
-The most common solution is matrix wiring, which you can learn about [**here**](http://blog.komar.be/how-to-make-a-keyboard-the-matrix/) or [**here**](https://www.dairequinlan.com/2020/12/the-keyboard-part-2-the-matrix/).
+The most common solution is matrix wiring, which you can learn about [**here**](https://komar.blog/posts/how-to-make-a-keyboard-the-matrix/) or [**here**](https://www.dairequinlan.com/2020/12/the-keyboard-part-2-the-matrix/).
 Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-part-1---preparations)'s a very good introductory KiCad tutorial covering most bases.
 :::
 
@@ -160,10 +158,10 @@ Additionally, [**here**](https://wiki.ai03.com/books/pcb-design/page/pcb-guide-p
 <details>
 <summary>Simple Keys + MCU</summary>
 
-Here we put a switch and a diode at every key of a small mirrored board, plus a ProMicro between the two halves.
+Here we put a switch and a diode at every key of a small mirrored board, plus a Pro Micro between the two halves.
 Each half has three columns and two rows, and the `board` outline (the key rectangles plus a bridge) becomes the edge cut.
 The bridge and the controller both sit at the average of the two index home keys, right on the mirror line.
-Without rotation, the ProMicro's USB port would face the left index key, and the plug would hit that key.
+Without rotation, the Pro Micro's USB port would face the left index key, and the plug would hit that key.
 So `adjust` turns the controller 90° clockwise (`rotate: -90`) to point the port up at the top edge, and the bridge is 36 mm tall to fit it.
 
 The switch and diode nets come from templating.
@@ -255,7 +253,7 @@ pcbs:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Un-routed PCB for a mirrored board: an edge cut around both halves, a switch with a diode below its pins at every key, a ProMicro between the halves with its USB port facing up, and one enlarged pinky home key with its pinky_home, pinky, and home nets](./assets/pcbs_simple.png)
+![Un-routed PCB for a mirrored board: an edge cut around both halves, a switch with a diode below its pins at every key, a Pro Micro between the halves with its USB port facing up, and one enlarged pinky home key with its pinky_home, pinky, and home nets](./assets/pcbs_simple.png)
 
 </div>
 
@@ -281,7 +279,7 @@ Inside the inset, the dashed lines show what will connect when we route the boar
 
 ## Footprints
 
-Ergogen provides a set of default, built-in footprints for the most common use-cases (again, found and documented in [this folder](https://github.com/ergogen/ergogen/tree/master/src/footprints)), designers might want to (or need to) extend this set with custom footprints.
+Ergogen provides a set of default, built-in footprints for the most common use-cases (again, found and documented in [this folder](https://github.com/ergogen/ergogen/tree/v4.3.0/src/footprints)), but designers might want to (or need to) extend this set with custom footprints.
 And while they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), they do need to provide an "Ergogen-ized" version of the raw KiCad footprint file.
 <!-- Note auto-parse option here once it's available -->
 
@@ -318,7 +316,7 @@ module.exports = {
 }
 ```
 
-So the main export is an object containing A) a `params` sub-object declaring what can be / should be supplied to this footprint as a parameter (as well as default values for these, hinging at the type of the param), and then a `body` function that gets the parsed (and potentially, user-overridden) parameters and spits out a KiCad module that can be inserted into a template as a raw string.
+So the main export is an object containing A) a `params` sub-object declaring what can be / should be supplied to this footprint as a parameter (as well as default values for these, hinting at the type of the param), and then B) a `body` function that gets the parsed (and potentially, user-overridden) parameters and spits out a KiCad module that can be inserted into a template as a raw string.
 
 Of the `params`, only the `designator` is shared among all footprint types, as the footprint needs to be called *something* on the generated PCB. By default, it's just an underscore (`_`). This then acts as a prefix that gets a number suffix to make the name for each footprint of this kind unique. All other parameters are optional and footprint-specific, which users can override in their configs.
 
@@ -406,7 +404,10 @@ All four of these are used in the form `[i/e][s/a]xy(x, y)` - so, a function cal
 
 ## Templates
 
-Besides footprints, Ergogen also provides a set of default, built-in templates for different KiCad versions (found in [this folder](https://github.com/ergogen/ergogen/tree/master/src/templates)). But, again, designers might want a custom template. And, again, they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), only supply a `.js` file that looks something like the following:
+Besides footprints, Ergogen also provides a set of default, built-in templates for different KiCad versions (found in [this folder](https://github.com/ergogen/ergogen/tree/v4.3.0/src/templates)).
+`kicad5`, the default, writes the PCB file in KiCad 5's format, and `kicad8` writes it in KiCad 8's format.
+But, again, designers might want a custom template.
+And, again, they don't have to modify the Ergogen codebase to achieve this (see [bundles](./formats.md#bundles)), only supply a `.js` file that looks something like the following:
 
 ```js
 module.exports = {
@@ -437,5 +438,5 @@ Ergogen's outlines are made of MakerJS `line`, `arc`, and `circle` paths (fillet
 - `custom`: This field holds any other parameters you set in `pcbs.<pcb_name>.params`.
 
 :::tip
-As with footprints, your best bet is looking at [existing PCB templates](https://github.com/ergogen/ergogen/tree/master/src/templates) when creating your own. There you will see how a conversion from MakerJS happens, and how the final PCB is laid out (both of which you can then modify according to the new format you're targeting).
+As with footprints, your best bet is looking at [existing PCB templates](https://github.com/ergogen/ergogen/tree/v4.3.0/src/templates) when creating your own. There you will see how a conversion from MakerJS happens, and how the final PCB is laid out (both of which you can then modify according to the new format you're targeting).
 :::
