@@ -16,34 +16,10 @@ To get acquainted with Ergogen quickly, your best bet is following these steps i
     </div>
 
 1. Read the docs, starting with the [config overview](./config-overview.md).
-   D'uuh.
    They might be a bit dense and dry, but they do walk you through the full functionality and contain plenty of examples.
 
 1. Try one of the web-based deployments: the [main release](https://ergogen.xyz), or the [experimental (dev) release](https://ergogen.ceoloide.com/) to preview in-development features.
    There's no need to download the CLI unless you want to A) use custom modifications or B) contribute code.
-   To start small, choose Empty Configuration and replace the text in the editor with this config:
-
-   ```yaml
-   points:
-     zones:
-       matrix:
-         columns:
-           pinky:
-           ring.key.stagger: 5
-           index.key.stagger: 2
-         rows:
-           bottom:
-           home:
-   outlines:
-     board:
-       - what: rectangle
-         where: true
-         size: 18
-         bound: true
-   ```
-
-   The preview shows the six keys as separate squares in three columns, each column a bit higher than the one to its left.
-   Choose `board.dxf` under Outputs to see the `board` outline: an 18 mm square on each key, joined into one shape by `bound: true`.
    Click things, look at outputs; see if things start to make sense.
 
 1. Search the [`#ergogen`](https://github.com/topics/ergogen) topic on GitHub to look at (and reverse engineer) a variety of real-life configs using Ergogen.
