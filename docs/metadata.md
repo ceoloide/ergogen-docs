@@ -26,7 +26,7 @@ The only fields Ergogen interprets and uses from it are:
 
   :::caution
   Quote the shorter forms.
-  YAML reads unquoted `engine: 4.3` and `engine: 5` as numbers, and `engine` has to be text.
+  YAML reads unquoted `engine: 4.3` and `engine: 5` as numbers, and `engine` has to be a string.
   A full `4.3.0` is safe without quotes, because it isn't a valid number.
   :::
 
