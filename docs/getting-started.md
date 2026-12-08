@@ -10,6 +10,7 @@ slug: /
 To get acquainted with Ergogen quickly, your best bet is following these steps in order:
 
 1. Check out the introductory talk by Dénes Bán, Ergogen's author, on core concepts and background to get a quick overview of what's waiting for you here.
+   It's from May 2022, before v4, so some of the config syntax has changed since, but the principles still apply.
     
     <div style={{textAlign: 'center'}}>
         <iframe width="560" height="315" src="https://www.youtube.com/embed/5tERUZ_BSPM" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
