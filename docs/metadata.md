@@ -4,13 +4,13 @@ sidebar_position: 3
 
 # Metadata
 
-The `meta` top level key can contain arbitrary metadata documenting the keyboard in question, from e-mail addresses and GitHub links to your Nan's favorite pie recipe.
+The `meta` top-level key can contain arbitrary metadata documenting the keyboard in question, from e-mail addresses and GitHub links to your Nan's favorite pie recipe.
 A `meta` block looks something like the following:
 
 ```yaml
 meta:
   engine: 4.3.0
-  version: 0.2
+  version: v0.2
   author: Jane Doe
   url: https://example.com/my-board   # ignored by Ergogen
 ```
@@ -26,7 +26,7 @@ The only fields Ergogen interprets and uses from it are:
 
   :::caution
   Quote the shorter forms.
-  YAML reads unquoted `engine: 4.3` and `engine: 5` as numbers, so Ergogen stops with `TypeError: str.split is not a function`, an error that doesn't name `meta.engine`.
+  YAML reads unquoted `engine: 4.3` and `engine: 5` as numbers, and `engine` has to be a string.
   A full `4.3.0` is safe without quotes, because it isn't a valid number.
   :::
 

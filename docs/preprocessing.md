@@ -17,7 +17,7 @@ This consists of four steps, run in order, each working on the result of the one
 
 ## Unnesting
 
-Any object key containing dots (as in, `.`s) will be unnested. This allows the use of the so called "dot notation". For example, `nested.key.definition: value` will turn into `{nested: {key: {definition: value}}}` in the preprocessed config object.
+Any object key containing dots (as in, `.`s) will be unnested. This allows the use of the so-called "dot notation". For example, `nested.key.definition: value` will turn into `{nested: {key: {definition: value}}}` in the preprocessed config object.
 
 ## Inheritance
 
@@ -31,7 +31,7 @@ Extension happens according to the following rules, checked in this order:
 5. If both values are arrays, Ergogen applies these same rules to each index, so a `null` element keeps the old element in its slot.
 6. If both values are plain values of the same type (two numbers, say), the new one wins.
 
-The actual value of the `$extends` key should be the full absolute path of the declaration we wish to inherit from (using the above mentioned, nested "dot notation" if necessary). For example:
+The actual value of the `$extends` key should be the full absolute path of the declaration we wish to inherit from (using the above-mentioned, nested "dot notation" if necessary). For example:
 
 ```yaml
 top:
@@ -59,7 +59,7 @@ child:
 ```
 
 `child.list` ends up as `[x, b, c]`.
-Ergogen never appends items when merging arrays.
+Ergogen merges lists slot by slot, so a child list with more items than its parent's makes the list longer.
 
 `$extends` can take a list of targets, so we can layer thumb-key settings over a set of key defaults.
 Ergogen applies the targets from left to right, with later targets overriding earlier ones.
@@ -129,7 +129,7 @@ Here's when Ergogen drops a declaration or stops with an error:
 - If `$params` and `$args` have different lengths, Ergogen stops with an error.
 - If a replacement leaves invalid JSON (say, because an argument contains a `"`), Ergogen stops with an error.
 
-Skipping also happens during this step: you can use `$skip` anywhere to, well, skip (or "comment out") an entire declaration.
+Skipping also happens during this step: you can use `$skip` on any named declaration to, well, skip (or "comment out") it entirely.
 This comes in handy when a parent supplies some of the arguments and its child supplies the rest:
 
 ```yaml
@@ -153,7 +153,7 @@ Ergogen inherits arrays slot by slot, and `null` never overrides an inherited va
 So `child` keeps the parent's `value1` in the first slot and fills the second with `value2`.
 The child inherits `$skip` too, so we set it back to `false` to keep `child` in the result.
 Ergogen drops `grandparent` as an unused template because it declares `$params` without `$args`.
-The result contains only `child`, with `a: value1`, `b: value2`, and `$skip: false`.
+The result contains only `child`, with `a: value1` and `b: value2`.
 
 ## Concatenation
 
@@ -320,5 +320,3 @@ pcbs:
 
 In `canonical.yaml`, `points.zones.matrix` expands into nested keys.
 Under `pcbs.tiny_wireless.footprints`, the only entries are `switch` and `battery`.
-
-Otherwise, we can begin with the actual keyboard-related layout...

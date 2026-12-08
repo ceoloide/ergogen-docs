@@ -30,13 +30,14 @@ units:
 ```
 
 Ergogen works through the units from top to bottom: the predefined ones first, then yours in the order you wrote them.
-So a formula can only use names that come before it (put `b` above `a` and Ergogen stops with `Undefined symbol a`).
+So a formula can only use names that come before it.
 Overriding a predefined unit keeps it in its original place, so everything computed from it picks up the new value.
 If the same name shows up in both `units` and `variables`, the value in `variables` wins.
 To see the resolved values, use the `ergogen` command with `-d` (debug mode) and open `points/units.yaml` in the output folder.
 
 Ergogen also has a few internal variables that set the defaults for key-level attributes (see the [points section](./points.md)), and you can override them like any other unit.
 Four of them are built on `u`, so `u: 20` alone also turns `$default_spread` and `$default_padding` into `20`, and `$default_height` and `$default_width` into `19`.
+Ergogen works them out before your own units, so a default can't use one of yours: to space the columns by your own `kx`, set `points.key.spread: kx` instead.
 Here are all seven internal variables with their default values:
 
 ```yaml
@@ -99,6 +100,9 @@ $default_autobind: 10
 </Tabs>
 
 ## Functions
+
+Formulas are [mathjs](https://mathjs.org/docs/reference/functions.html) expressions, so they can use its functions, such as `sqrt` or `max`.
+Its trigonometry uses radians, so `sin(90)` gives `0.894`, while `sin(90 deg)` gives `1`.
 
 Formulas can also solve triangles for us, which helps when a part of the keyboard is easier to describe by its lengths than by its angles.
 Take a thumb fan on a fixed radius: we know how far apart the keys should sit and how far away the pivot is, but the `splay` between neighboring keys takes a bit of trigonometry.
