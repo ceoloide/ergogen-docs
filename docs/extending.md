@@ -2,6 +2,9 @@
 sidebar_position: 11
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Extending Ergogen
 
 When the built-in shapes, footprints, and PCB templates don't cover something on our board, we can write our own in JavaScript, without modifying the Ergogen codebase.
@@ -151,6 +154,70 @@ All four of these are used in the form `[i/e][s/a]xy(x, y)`, a function call wit
 
 - `x`/`y` for the properly calculated coordinate values for the given use-case, and
 - `str` containing both `x` and `y` in string form, similarly to how the footprint's global position was supplied via `parsed_params.xy`, defined as `${x} ${y}` (and this is also the default string representation of the whole object, if printed directly).
+
+<details>
+<summary>One spot, four helpers</summary>
+
+This footprint marks one spot, 6 mm to the right of its center and 4 mm up, with each of the four helpers.
+KiCad's y points down, so up is `-4`.
+The internal helpers place two pads inside the module, and the external ones place two vias outside it, on the board itself.
+We put it on a thumb key turned by `-15` and on its mirrored copy, with the board's origin halfway between them.
+
+All four land on the same spot on the left key.
+On the mirrored key, `isxy` and `esxy` land on the mirror image of that spot, while `iaxy` and `eaxy` keep the offset as written, so that pair ends up asymmetric.
+The pad from `isxy` lands right on the via from `esxy`, and the same goes for `iaxy` and `eaxy`, even though the pads get an offset in the module's own turned frame and the vias get a position on the board.
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+Saved as `footprints/coords.js` in the bundle:
+
+```js
+module.exports = {
+  params: {},
+  body: p => `
+    (module coords (layer F.Cu) ${p.at}
+      (pad 1 smd circle (at ${p.isxy(6, -4)}) (size 1.5 1.5) (layers F.Cu))
+      (pad 2 smd circle (at ${p.iaxy(6, -4)}) (size 1.5 1.5) (layers F.Cu))
+    )
+    (via (at ${p.esxy(6, -4)}) (size 1.2) (drill 0.6) (layers F.Cu B.Cu) (net 0))
+    (via (at ${p.eaxy(6, -4)}) (size 1.2) (drill 0.6) (layers F.Cu B.Cu) (net 0))
+  `
+}
+```
+
+And placed by the config:
+
+```yaml
+points:
+  zones:
+    thumb:
+      anchor:
+        shift: [-25, 0]
+        rotate: -15
+  mirror:
+    ref: thumb
+    distance: 50
+pcbs:
+  coords:
+    footprints:
+      marks:
+        what: coords
+        where: true
+```
+
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+
+<div style={{textAlign: 'center'}}>
+
+![Two panels, each with a thumb key turned clockwise on the left and its mirrored copy on the right. In the top panel, inside the module, each key has its own x axis and downward y axis, turned with the key. The isxy and iaxy pads share one spot to the upper right of the left key's center, but on the mirrored key the isxy pad lands on the mirror image of that spot, to the upper left, while the iaxy pad stays to the upper right. In the bottom panel, outside the module, the board's origin sits between the keys with x pointing right, y pointing down, and point.y pointing up, and the esxy and eaxy vias land on the same spots as the isxy and iaxy pads above.](./assets/extending_footprint_coordinates.png)
+
+</div>
+
+</TabItem>
+</Tabs>
+</details>
 
 ## Templates
 

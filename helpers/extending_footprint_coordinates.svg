@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Extending Ergogen, "One spot, four helpers" (docs/extending.md, Footprint coordinates): the footprint and config of that example,
+     run as a bundle on Ergogen 4.3.0 with -d. Drawn from pcbs/coords.kicad_pcb: each
+     module's (at x y r), its pads turned by the module's angle as KiCad places them, and the vias as written.
+     Keys are the points' width and height. Both panels map KiCad mm to px at 7 px per mm,
+     px = (300 + 7 * kx, y0 + 7 * ky), with y0 = 143.16 in the top panel and 415.48 in the bottom one.
+     Red: the pads (top) and vias (bottom) the four helpers place. Black: axes and labels. Light gray: keys.
+     Export at 600 x 549. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="549" viewBox="0 0 600 549">
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect id="background" x="0" y="0" width="600" height="549" fill="#ffffff"/>
+  <g id="pads">
+    <rect x="62" y="80.16" width="126" height="126" fill="none" stroke="#b5b5b5" stroke-width="1.5" transform="rotate(15 125 143.16)"/>
+    <rect x="412" y="80.16" width="126" height="126" fill="none" stroke="#b5b5b5" stroke-width="1.5" transform="rotate(-15 475 143.16)"/>
+    <line x1="125" y1="143.16" x2="158.81" y2="152.22" stroke="#000000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <text x="170.98" y="161.24" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">x</text>
+    <line x1="125" y1="143.16" x2="115.94" y2="176.97" stroke="#000000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <text x="112.68" y="194.9" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">y</text>
+    <line x1="475" y1="143.16" x2="508.81" y2="134.1" stroke="#000000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <text x="520.98" y="136.6" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">x</text>
+    <line x1="475" y1="143.16" x2="484.06" y2="176.97" stroke="#000000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <text x="487.32" y="194.9" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">y</text>
+    <circle cx="172.82" cy="126.98" r="5.25" fill="#ff2626"/>
+    <text x="172.82" y="32" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">isxy, iaxy</text>
+    <line x1="172.82" y1="39" x2="172.82" y2="119.73" stroke="#000000" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+    <circle cx="427.18" cy="126.98" r="5.25" fill="#ff2626"/>
+    <text x="427.18" y="32" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">isxy</text>
+    <line x1="427.18" y1="39" x2="427.18" y2="119.73" stroke="#000000" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+    <circle cx="508.32" cy="105.24" r="5.25" fill="#ff2626"/>
+    <text x="508.32" y="32" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">iaxy</text>
+    <line x1="508.32" y1="39" x2="508.32" y2="97.99" stroke="#000000" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+    <text x="300" y="262.32" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">Inside the module</text>
+  </g>
+  <g id="vias">
+    <rect x="62" y="352.48" width="126" height="126" fill="none" stroke="#b5b5b5" stroke-width="1.5" transform="rotate(15 125 415.48)"/>
+    <rect x="412" y="352.48" width="126" height="126" fill="none" stroke="#b5b5b5" stroke-width="1.5" transform="rotate(-15 475 415.48)"/>
+    <line x1="300" y1="415.48" x2="335" y2="415.48" stroke="#000000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <text x="347.6" y="421.24" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">x</text>
+    <line x1="300" y1="415.48" x2="300" y2="450.48" stroke="#000000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <text x="300" y="468.84" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">y</text>
+    <line x1="300" y1="415.48" x2="300" y2="380.48" stroke="#000000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <text x="300" y="373.64" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">point.y</text>
+    <text x="292" y="421.24" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:end">[0, 0]</text>
+    <circle cx="172.82" cy="399.3" r="4.2" fill="#ff2626"/>
+    <circle cx="172.82" cy="399.3" r="2.1" fill="#ffffff"/>
+    <text x="172.82" y="304.32" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">esxy, eaxy</text>
+    <line x1="172.82" y1="311.32" x2="172.82" y2="393.1" stroke="#000000" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+    <circle cx="427.18" cy="399.3" r="4.2" fill="#ff2626"/>
+    <circle cx="427.18" cy="399.3" r="2.1" fill="#ffffff"/>
+    <text x="427.18" y="304.32" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">esxy</text>
+    <line x1="427.18" y1="311.32" x2="427.18" y2="393.1" stroke="#000000" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+    <circle cx="508.32" cy="377.56" r="4.2" fill="#ff2626"/>
+    <circle cx="508.32" cy="377.56" r="2.1" fill="#ffffff"/>
+    <text x="508.32" y="304.32" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">eaxy</text>
+    <line x1="508.32" y1="311.32" x2="508.32" y2="371.36" stroke="#000000" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+    <text x="300" y="534.64" style="font-size:16px;font-family:'DejaVu Sans', sans-serif;fill:#000000;text-anchor:middle">Outside the module</text>
+  </g>
+</svg>
