@@ -8,6 +8,14 @@ Read the [published documentation](https://docs.ergogen.xyz).
 To submit improvements and fixes to the documentation: fork this repository and make your changes in [/docs](./docs).
 Preview your changes locally with `yarn start`. GitHub Actions builds the site for each pull request.
 
+### Versions
+
+Each docs folder has an `_engine.json` that names the Ergogen `repository`, `release`, and latest checked `commit`. While `docs/` tracks an unreleased build, `docs/_engine.json` also sets `branch`. The navbar shows the `release` from that file.
+
+- **Snapshot a finished line.** Run `yarn docusaurus docs:version 4.3` to copy `docs/` to `versioned_docs/version-4.3/`. In the same pull request, point `docs/_engine.json` at the next release and add its `branch`. The snapshot stays at `/`, and `docs/` moves to `/next/` with an unreleased banner.
+- **Publish the next release.** Set `repository`, `release`, and `commit` in `docs/_engine.json` to the release tag and remove `branch`. The site shows `docs/` at `/` again, and older snapshots move to `/<line>/`.
+- **Patch releases.** Edit `docs/` or `versioned_docs/version-<line>/` in place, then update `release` and `commit` in its `_engine.json`.
+
 ### Deployment
 
 On pushes to `main`, GitHub Actions builds the site for the configured Pages URL, publishes the files to `gh-pages`, and requests a Pages build.
