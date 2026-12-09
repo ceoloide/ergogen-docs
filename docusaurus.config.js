@@ -3,14 +3,42 @@ const path = require('node:path');
 const {themes} = require('prism-react-renderer');
 
 function readEngineVersion(folder) {
-  const {release, branch} = JSON.parse(
+  const {repository, release, commit, branch} = JSON.parse(
     readFileSync(path.join(__dirname, folder, '_engine.json'), 'utf8'),
   );
-  const match = /^v((\d+\.\d+)\.\d+)$/.exec(release);
+  if (typeof repository !== 'string' || !/^[^/\s]+\/[^/\s]+$/.test(repository)) {
+    throw new Error(`${folder}/_engine.json needs "repository" like "ergogen/ergogen".`);
+  }
+  const match = /^v((\d+)\.(\d+)\.(\d+))$/.exec(release);
   if (!match) {
     throw new Error(`${folder}/_engine.json needs "release" like "v4.3.0".`);
   }
-  return {label: match[1], line: match[2], unreleased: Boolean(branch)};
+  if (typeof commit !== 'string' || !/^[0-9a-f]{7,40}$/i.test(commit)) {
+    throw new Error(`${folder}/_engine.json needs a git "commit" hash.`);
+  }
+  if (branch !== undefined && (typeof branch !== 'string' || branch.trim() === '')) {
+    throw new Error(`${folder}/_engine.json "branch" must be a non-empty string when set.`);
+  }
+  const version = match[1];
+  const major = Number(match[2]);
+  const minorNum = Number(match[3]);
+  const patchNum = Number(match[4]);
+  const line = `${major}.${minorNum}`;
+  const unreleased = Boolean(branch);
+  const tokens = {
+    repository,
+    release,
+    version,
+    major: String(major),
+    minor: line,
+    nextMajor: `${major + 1}.0.0`,
+    nextMinor: `${major}.${minorNum + 1}.0`,
+    nextPatch: `${major}.${minorNum}.${patchNum + 1}`,
+    commit,
+    ref: unreleased ? commit : release,
+    ...(unreleased && {branch}),
+  };
+  return {label: version, line, unreleased, tokens};
 }
 
 const current = readEngineVersion('docs');
@@ -33,14 +61,28 @@ if (current.unreleased && snapshots.length === 0) {
 const versions = {
   current: {label: current.label, ...(current.unreleased && {noIndex: true})},
 };
+const engineTokensByFolder = new Map([['docs', current.tokens]]);
 for (const name of snapshots) {
-  const snapshot = readEngineVersion(`versioned_docs/version-${name}`);
+  const folder = `versioned_docs/version-${name}`;
+  const snapshot = readEngineVersion(folder);
   if (snapshot.line !== name) {
     throw new Error(
-      `versioned_docs/version-${name}/_engine.json names v${snapshot.label}, outside line ${name}.`,
+      `${folder}/_engine.json names v${snapshot.label}, outside line ${name}.`,
     );
   }
   versions[name] = {label: snapshot.label};
+  engineTokensByFolder.set(folder, snapshot.tokens);
+}
+
+function engineTokensForFile(filePath) {
+  const rel = path.relative(__dirname, path.resolve(__dirname, filePath)).split(path.sep);
+  if (rel[0] === 'docs') {
+    return engineTokensByFolder.get('docs');
+  }
+  if (rel[0] === 'versioned_docs' && rel[1]) {
+    return engineTokensByFolder.get(`versioned_docs/${rel[1]}`);
+  }
+  return undefined;
 }
 
 const lastVersion = current.unreleased ? snapshots[0] : 'current';
@@ -56,6 +98,18 @@ const lastVersion = current.unreleased ? snapshots[0] : 'current';
   markdown: {
     hooks: {
       onBrokenMarkdownLinks: 'warn',
+    },
+    preprocessor({filePath, fileContent}) {
+      const tokens = engineTokensForFile(filePath);
+      if (!tokens) {
+        return fileContent;
+      }
+      return fileContent.replace(/\{\{engine\.(\w+)\}\}/g, (match, key) => {
+        if (!Object.prototype.hasOwnProperty.call(tokens, key)) {
+          throw new Error(`Unknown engine token "${match}" in ${filePath}.`);
+        }
+        return tokens[key];
+      });
     },
   },
   favicon: 'img/ergogen.png',

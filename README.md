@@ -16,6 +16,8 @@ Each docs folder has an `_engine.json` that names the Ergogen `repository`, `rel
 - **Publish the next release.** Set `repository`, `release`, and `commit` in `docs/_engine.json` to the release tag and remove `branch`. The site shows `docs/` at `/` again, and older snapshots move to `/<line>/`.
 - **Patch releases.** Edit `docs/` or `versioned_docs/version-<line>/` in place, then update `release` and `commit` in its `_engine.json`.
 
+Markdown pages can reference their folder's `_engine.json` with `{{engine.<field>}}` tokens, which Docusaurus replaces before parsing: `repository`, `release` (`v4.3.0`), `version` (`4.3.0`), `major` (`4`), `minor` (`4.3`), `nextMajor` (`5.0.0`), `nextMinor` (`4.4.0`), `nextPatch` (`4.3.1`), `commit`, `ref` (`release` on a released folder, `commit` when `branch` is set), and `branch` (when set).
+
 ### Deployment
 
 On pushes to `main`, GitHub Actions builds the site for the configured Pages URL, publishes the files to `gh-pages`, and requests a Pages build.
