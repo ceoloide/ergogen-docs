@@ -9,7 +9,7 @@ function readEngineVersion(folder) {
   if (typeof repository !== 'string' || !/^[^/\s]+\/[^/\s]+$/.test(repository)) {
     throw new Error(`${folder}/_engine.json needs "repository" like "ergogen/ergogen".`);
   }
-  const match = /^v((\d+)\.(\d+)\.(\d+))$/.exec(release);
+  const match = typeof release === 'string' && /^v((\d+)\.(\d+)\.(\d+))$/.exec(release);
   if (!match) {
     throw new Error(`${folder}/_engine.json needs "release" like "v4.3.0".`);
   }
@@ -65,6 +65,9 @@ const engineTokensByFolder = new Map([['docs', current.tokens]]);
 for (const name of snapshots) {
   const folder = `versioned_docs/version-${name}`;
   const snapshot = readEngineVersion(folder);
+  if (snapshot.unreleased) {
+    throw new Error(`${folder}/_engine.json cannot set "branch" on a released snapshot.`);
+  }
   if (snapshot.line !== name) {
     throw new Error(
       `${folder}/_engine.json names v${snapshot.label}, outside line ${name}.`,
@@ -104,7 +107,7 @@ const lastVersion = current.unreleased ? snapshots[0] : 'current';
       if (!tokens) {
         return fileContent;
       }
-      return fileContent.replace(/\{\{engine\.(\w+)\}\}/g, (match, key) => {
+      return fileContent.replace(/\{\{engine\.([^}]*)\}\}/g, (match, key) => {
         if (!Object.prototype.hasOwnProperty.call(tokens, key)) {
           throw new Error(`Unknown engine token "${match}" in ${filePath}.`);
         }
