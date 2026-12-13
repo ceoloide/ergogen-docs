@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Cross-repo GitHub Actions enforcement architecture and daily drift loop.
+     Exported to workflow_architecture.png at 860x324. Dashed gray = read-only public API check. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="324" viewBox="0 0 860 324">
+  <defs>
+    <marker id="arr-black" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.8 L 8.6 5 L 1 8.2 z" fill="#000000"/></marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.8 L 8.6 5 L 1 8.2 z" fill="#808080"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.8 L 8.6 5 L 1 8.2 z" fill="#c27803"/></marker>
+  </defs>
+  <rect id="background" x="0" y="0" width="860" height="324" fill="#ffffff"/>
+  <rect x="20" y="20" width="336" height="170" rx="9" fill="#f5f6f7" stroke="#d0d5da" stroke-width="1.4"/>
+  <text x="36" y="44" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700" fill="#000000">ergogen</text>
+  <rect x="36" y="56" width="304" height="36" rx="6" fill="#ffffff" stroke="#d0d5da" stroke-width="1.2"/>
+  <text x="48" y="79" font-family="'DejaVu Sans', sans-serif" font-size="11.5" fill="#4a4a4a">Existing: <tspan font-family="'DejaVu Sans Mono', monospace" font-size="11" fill="#000000">Tests (Node 24 + 26)</tspan></text>
+  <rect x="36" y="102" width="304" height="74" rx="8" fill="#ffe3e3" stroke="#ff2626" stroke-width="1.8"/>
+  <text x="48" y="127" font-family="'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#000000">Docs impact (required)</text>
+  <text x="48" y="148" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">Open docs PR or valid label</text>
+  <text x="48" y="166" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="400" fill="#000000">read-only GITHUB_TOKEN</text>
+  <rect x="504" y="20" width="336" height="170" rx="9" fill="#f5f6f7" stroke="#d0d5da" stroke-width="1.4"/>
+  <text x="520" y="44" font-family="'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700" fill="#000000">ergogen-docs</text>
+  <rect x="520" y="56" width="304" height="36" rx="6" fill="#ffffff" stroke="#d0d5da" stroke-width="1.2"/>
+  <text x="532" y="79" font-family="'DejaVu Sans', sans-serif" font-size="11.5" fill="#4a4a4a">Existing: <tspan font-family="'DejaVu Sans Mono', monospace" font-size="11" fill="#000000">Pages build &amp; deploy</tspan></text>
+  <rect x="520" y="102" width="304" height="74" rx="8" fill="#e6f3fc" stroke="#0589de" stroke-width="1.8"/>
+  <text x="532" y="127" font-family="'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#000000">Engine dependency (required)</text>
+  <text x="532" y="148" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">Holds until engine PR merged</text>
+  <text x="532" y="166" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">+ tag SHA match on release</text>
+  <path d="M 356 122 L 501 122" fill="none" stroke="#808080" stroke-width="1.6" stroke-dasharray="5 3.5" marker-end="url(#arr-gray)"/>
+  <text x="430" y="113" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4a4a4a">read docs PR + diff</text>
+  <path d="M 504 156 L 359 156" fill="none" stroke="#808080" stroke-width="1.6" stroke-dasharray="5 3.5" marker-end="url(#arr-gray)"/>
+  <text x="430" y="174" text-anchor="middle" font-family="'DejaVu Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4a4a4a">read merged + tag</text>
+  <rect x="20" y="214" width="820" height="56" rx="9" fill="#fef4df" stroke="#c27803" stroke-width="1.8"/>
+  <text x="36" y="237" font-family="'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#000000">Docs drift (in ergogen-docs: daily, push to main, manual)</text>
+  <text x="36" y="256" font-family="'DejaVu Sans', sans-serif" font-size="11.2" fill="#4a4a4a">Compares <tspan font-family="'DejaVu Sans Mono', monospace" font-size="10.8" fill="#000000">_engine.json</tspan> against upstream tags &amp; staging branch; maintains 1 tracking issue.</text>
+  <path d="M 188 190 L 188 211" fill="none" stroke="#808080" stroke-width="1.6" stroke-dasharray="5 3.5" marker-end="url(#arr-gray)"/>
+  <path d="M 672 190 L 672 211" fill="none" stroke="#808080" stroke-width="1.6" stroke-dasharray="5 3.5" marker-end="url(#arr-gray)"/>
+  <line x1="20" y1="290" x2="840" y2="290" stroke="#d0d5da" stroke-width="1"/>
+  <rect x="22.0" y="297" width="12" height="10" rx="2.5" fill="#ffe3e3" stroke="#ff2626" stroke-width="1.5"/>
+  <text x="39.0" y="306" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#4a4a4a">Engine PR gate</text>
+  <rect x="137.0" y="297" width="12" height="10" rx="2.5" fill="#e6f3fc" stroke="#0589de" stroke-width="1.5"/>
+  <text x="154.0" y="306" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#4a4a4a">Docs PR gate</text>
+  <rect x="241.7" y="297" width="12" height="10" rx="2.5" fill="#fef4df" stroke="#c27803" stroke-width="1.5"/>
+  <text x="258.7" y="306" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#4a4a4a">Scheduled drift check</text>
+  <path d="M 390.6 302 L 412.6 302" fill="none" stroke="#808080" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+  <text x="418.6" y="306" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#4a4a4a">Public read-only GitHub API</text>
+</svg>
