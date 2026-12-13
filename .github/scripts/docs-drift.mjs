@@ -14,6 +14,7 @@ import {
   UPSTREAM,
   commitInfo,
   createGitHub,
+  encodeRef,
   escapeAnnotation,
   parseRelease,
   resolveTagCommit,
@@ -143,13 +144,34 @@ function listCommits(repository, commits, total) {
   return lines;
 }
 
+// Whether a branch exists. A 404, a 422, or a list of refs that only start with
+// the branch's name means it is gone; any other failure stops the run.
+async function branchExists(gh, repository, branch) {
+  const path = `/repos/${repository}/git/ref/heads/${encodeRef(branch)}`;
+  const response = await gh.read(path, {allow: [404, 422]});
+  if (response.status === 404 || response.status === 422) return false;
+  const name = `refs/heads/${branch}`;
+  if (Array.isArray(response.data)) return response.data.some((entry) => entry?.ref === name);
+  if (response.data?.ref === name) return true;
+  throw new GitHubError(`GET ${path} returned an unexpected ref.`, {path});
+}
+
 export async function checkBranchFolder(gh, folder, tags) {
   const {engine} = folder;
   const {repository, branch, commit} = engine;
   const items = [];
-  const compareUrl = `https://github.com/${repository}/compare/${commit}...${branch}`;
-  const compare = await gh.read(`/repos/${repository}/compare/${commit}...${branch}`, {allow: [404]});
-  if (compare.status === 404) {
+  const tagged = tags.some((t) => t.name === engine.release);
+  const compareUrl = `https://github.com/${repository}/compare/${commit}...${encodeRef(branch)}`;
+  const compare = await gh.read(`/repos/${repository}/compare/${commit}...${encodeRef(branch)}`, {allow: [404, 422]});
+  const missing = compare.status === 404 || compare.status === 422;
+  if (missing && !(await branchExists(gh, repository, branch))) {
+    items.push([
+      `\`${branch}\` no longer exists on ${repository}.` +
+        (tagged
+          ? ''
+          : ` ${engine.release} is not tagged on ${UPSTREAM} yet, so point \`branch\` at the branch that carries it.`),
+    ]);
+  } else if (missing) {
     // The checked commit is no longer in the branch's history (or never was).
     const trees = await treesMatch(gh, {repository, ref: commit}, {repository, ref: branch});
     items.push([
@@ -194,7 +216,7 @@ export async function checkBranchFolder(gh, folder, tags) {
       throw new GitHubError(`The comparison of ${commit}...${branch} on ${repository} has unknown status ${status}.`);
     }
   }
-  if (tags.some((t) => t.name === engine.release)) {
+  if (tagged) {
     const tag = await resolveTagCommit(gh, UPSTREAM, engine.release);
     if (!tag.found) throw new GitHubError(`Tag ${engine.release} disappeared from ${UPSTREAM} during the run.`);
     const published = `${tagLink(engine.release)} is published on ${UPSTREAM} at ${commitLink(UPSTREAM, tag.sha)}`;
@@ -272,23 +294,28 @@ async function ensureLabel(gh, repository) {
   });
 }
 
-async function pinIssue(gh, nodeId, warn) {
+// Pin or unpin an issue. Best effort: a failure is a warning, since a pinned
+// issue is a convenience and GITHUB_TOKEN may not be allowed to pin.
+async function setPinned(gh, nodeId, pinned, failure, warn) {
+  const mutation = pinned ? 'pinIssue' : 'unpinIssue';
   try {
     const response = await gh.request('POST', '/graphql', {
       body: {
-        query: 'mutation($id: ID!) { pinIssue(input: {issueId: $id}) { issue { number } } }',
+        query: `mutation($id: ID!) { ${mutation}(input: {issueId: $id}) { issue { number } } }`,
         variables: {id: nodeId},
       },
     });
     if (response.data?.errors?.length) throw new Error(response.data.errors[0]?.message ?? 'GraphQL error');
   } catch (error) {
-    warn(`Created the tracking issue, but could not pin it: ${error.message}`);
+    warn(`${failure}: ${error.message}`);
   }
 }
 
+// Only issues that carry MARKER are the tracking issue: an issue someone else
+// filed with the same label is never edited or closed.
 export async function syncIssue({gh, repository, report, warn = () => {}}) {
   const open = (await gh.paginate(`/repos/${repository}/issues?state=open&labels=${LABEL}&per_page=100`, {own: true}))
-    .filter((issue) => !issue.pull_request)
+    .filter((issue) => !issue.pull_request && String(issue.body ?? '').includes(MARKER))
     .sort((a, b) => a.number - b.number);
   if (!report.drift) {
     for (const issue of open) {
@@ -298,6 +325,9 @@ export async function syncIssue({gh, repository, report, warn = () => {}}) {
       await gh.request('PATCH', `/repos/${repository}/issues/${issue.number}`, {
         body: {state: 'closed', state_reason: 'completed'},
       });
+      if (typeof issue.node_id === 'string') {
+        await setPinned(gh, issue.node_id, false, `Closed #${issue.number}, but could not unpin it`, warn);
+      }
     }
     return {action: open.length ? 'closed' : 'none', numbers: open.map((i) => i.number)};
   }
@@ -307,7 +337,9 @@ export async function syncIssue({gh, repository, report, warn = () => {}}) {
     const created = await gh.request('POST', `/repos/${repository}/issues`, {
       body: {title: TITLE, body, labels: [LABEL]},
     });
-    if (typeof created.data?.node_id === 'string') await pinIssue(gh, created.data.node_id, warn);
+    if (typeof created.data?.node_id === 'string') {
+      await setPinned(gh, created.data.node_id, true, 'Created the tracking issue, but could not pin it', warn);
+    }
     return {action: 'created', numbers: [created.data?.number]};
   }
   const [issue] = open;

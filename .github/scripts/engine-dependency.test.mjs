@@ -88,9 +88,77 @@ describe('parseCompanions', () => {
   });
 
   test('an inline backtick run inside a fence opener is not a fence', () => {
-    const {errors} = parseCompanions('```Companion to `x``` and Companion to nowhere');
+    const {errors} = parseCompanions('```Companion to `x``` and\nCompanion to nowhere');
     assert.equal(errors.length, 1);
     assert.match(errors[0], /`Companion to nowhere`/);
+  });
+
+  test('an unmatched backtick stays in its paragraph', () => {
+    const body = 'Fixed typo in `foo\n\nCompanion to https://github.com/ergogen/ergogen/pull/999\n\nAlso fixed `bar';
+    assert.deepEqual(parseCompanions(body).links.map((l) => l.number), [999]);
+    const wrapped = 'A `span that\nwraps` once.\nCompanion to https://github.com/ergogen/ergogen/pull/5';
+    assert.deepEqual(parseCompanions(wrapped).links.map((l) => l.number), [5]);
+    assert.deepEqual(parseCompanions('An escaped \\` tick.\nCompanion to https://github.com/ergogen/ergogen/pull/6 `x`').links.map((l) => l.number), [6]);
+  });
+
+  test('a backtick inside an HTML comment opens no code span', () => {
+    const body = "<!-- Don't use ` here -->\nCompanion to https://github.com/ergogen/ergogen/pull/999\n`code`";
+    assert.deepEqual(parseCompanions(body), {
+      links: [{repository: 'ergogen/ergogen', number: 999, url: 'https://github.com/ergogen/ergogen/pull/999'}],
+      errors: [],
+    });
+    assert.deepEqual(parseCompanions('Write `<!--` to open a comment.\nCompanion to https://github.com/ergogen/ergogen/pull/7').links.length, 1);
+  });
+
+  test('reads line-start declarations behind list, quote, and emphasis markers', () => {
+    const body = [
+      '- Companion to https://github.com/ergogen/ergogen/pull/1',
+      '  * Companion to https://github.com/ergogen/ergogen/pull/2',
+      '+ Companion to https://github.com/ergogen/ergogen/pull/3',
+      '1. Companion to https://github.com/ergogen/ergogen/pull/4',
+      '> Companion to https://github.com/ergogen/ergogen/pull/5',
+      '**Companion to:** https://github.com/ergogen/ergogen/pull/6',
+      '_Companion to_ https://github.com/ergogen/ergogen/pull/7',
+    ].join('\n');
+    const {links, errors} = parseCompanions(body);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(links.map((l) => l.number), [1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  test('leaves "companion to" in ordinary prose alone', () => {
+    for (const body of [
+      'This page is a companion to the outlines guide.',
+      'PR 2 of the workflow, a companion to the engine check.',
+      'The cases page is a companion to [the outlines page](outlines.md).',
+    ]) {
+      assert.deepEqual(parseCompanions(body), {links: [], errors: []}, body);
+    }
+  });
+
+  test('still checks a line-start declaration that names no link', () => {
+    for (const body of ['Companion to the outlines guide.', '- Companion to the engine change', '> **Companion to** nothing']) {
+      const {errors} = parseCompanions(body);
+      assert.equal(errors.length, 1, body);
+      assert.match(errors[0], /is not a link to an engine pull request/, body);
+    }
+  });
+
+  test('still checks a link or reference inside a sentence', () => {
+    for (const [body, error] of [
+      ['This is a companion to https://github.com/ergogen/ergogen/issues/4.', /points at an issue/],
+      ['This is a companion to <https://example.com/pull/1>.', /is not a link to an engine pull request/],
+      ['This is a companion to [the PR](https://github.com/ceoloide/ergogen-docs/pull/3).', /can only be a companion to/],
+      ['This is a companion to #194.', /is not a link to an engine pull request/],
+      ['This is a companion to ergogen/ergogen#194.', /is not a link to an engine pull request/],
+      ['This is a companion to http://github.com/ergogen/ergogen/pull/1.', /is not a link to an engine pull request/],
+    ]) {
+      const {links, errors} = parseCompanions(body);
+      assert.deepEqual(links, [], body);
+      assert.equal(errors.length, 1, body);
+      assert.match(errors[0], error, body);
+    }
+    const valid = parseCompanions('This is a companion to https://github.com/ergogen/ergogen/pull/9.');
+    assert.deepEqual(valid.links.map((l) => l.number), [9]);
   });
 
   test('rejects issue links', () => {
@@ -260,8 +328,22 @@ describe('resolveTagCommit', () => {
     const broken = tagRoutes('ergogen/ergogen', 'v1.0.0', sha('a'), [sha('b')]);
     broken[`GET /repos/ergogen/ergogen/git/tags/${sha('b')}`] = {status: 404, json: {}};
     await assert.rejects(resolveTagCommit(gh(broken).gh, 'ergogen/ergogen', 'v1.0.0'), /HTTP 404/);
-    const list = {'GET /repos/ergogen/ergogen/git/ref/tags/v1.0.0': {json: [{ref: 'refs/tags/v1.0.0x'}]}};
-    await assert.rejects(resolveTagCommit(gh(list).gh, 'ergogen/ergogen', 'v1.0.0'), /unexpected ref/);
+    const other = {'GET /repos/ergogen/ergogen/git/ref/tags/v1.0.0': {json: {ref: 'refs/tags/v1.0.0x', object: {type: 'commit', sha: sha('a')}}}};
+    await assert.rejects(resolveTagCommit(gh(other).gh, 'ergogen/ergogen', 'v1.0.0'), /unexpected ref/);
+  });
+
+  test('reads a list of prefix matches as not found, unless it holds the tag itself', async () => {
+    const prefix = {'GET /repos/ergogen/ergogen/git/ref/tags/v4.4.0': {json: [{ref: 'refs/tags/v4.4.0-rc1', object: {type: 'commit', sha: sha('b')}}]}};
+    assert.deepEqual(await resolveTagCommit(gh(prefix).gh, 'ergogen/ergogen', 'v4.4.0'), {found: false});
+    const exact = {
+      'GET /repos/ergogen/ergogen/git/ref/tags/v4.4.0': {
+        json: [
+          {ref: 'refs/tags/v4.4.0', object: {type: 'commit', sha: sha('a')}},
+          {ref: 'refs/tags/v4.4.0-rc1', object: {type: 'commit', sha: sha('b')}},
+        ],
+      },
+    };
+    assert.deepEqual(await resolveTagCommit(gh(exact).gh, 'ergogen/ergogen', 'v4.4.0'), {found: true, sha: sha('a'), annotated: false});
   });
 });
 
@@ -293,6 +375,29 @@ describe('releasedChanges', () => {
       change('versioned_docs/version-4.3/_engine.json', released('v4.3.0', sha('a')), released('v4.3.0', sha('A'))),
     ]);
     assert.deepEqual(verify, []);
+  });
+
+  test('verifies a released folder whose repository alone changed', () => {
+    const {verify} = releasedChanges([
+      change(
+        'versioned_docs/version-4.3/_engine.json',
+        {value: {repository: 'ceoloide/ergogen', release: 'v4.3.0', commit: sha('a')}},
+        released('v4.3.0', sha('a')),
+      ),
+      change('versioned_docs/version-4.2/_engine.json', released('v4.2.0', sha('b')), {
+        value: {repository: 'Ergogen/Ergogen', release: 'v4.2.0', commit: sha('b')},
+      }),
+    ]);
+    assert.deepEqual(verify.map((v) => v.path), ['versioned_docs/version-4.3/_engine.json']);
+  });
+
+  test('reports a malformed branch instead of treating it as a branch folder', () => {
+    for (const branch of [true, 1, '', '   ', null]) {
+      const {verify, errors} = releasedChanges([change('docs/_engine.json', null, released('v4.4.0', sha('a'), {branch}))]);
+      assert.deepEqual(verify, [], String(branch));
+      assert.equal(errors.length, 1, String(branch));
+      assert.match(errors[0], /^docs\/_engine\.json has a malformed `branch`/, String(branch));
+    }
   });
 
   test('reports an unreadable head file', () => {
@@ -341,6 +446,11 @@ describe('verifyReleasedFolder', () => {
       folder(engine),
     );
     assert.match(missing.error, /not tagged on ergogen\/ergogen yet\. Keep `branch`/);
+    const prefixOnly = await verifyReleasedFolder(
+      gh({'GET /repos/ergogen/ergogen/git/ref/tags/v4.3.1': {json: [{ref: 'refs/tags/v4.3.1-rc1', object: {type: 'commit', sha: sha('a')}}]}}).gh,
+      folder(engine),
+    );
+    assert.match(prefixOnly.error, /is not tagged on ergogen\/ergogen yet/);
     const down = await verifyReleasedFolder(
       gh({'GET /repos/ergogen/ergogen/git/ref/tags/v4.3.1': {status: 500, json: {}}}).gh,
       folder(engine),

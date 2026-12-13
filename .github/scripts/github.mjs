@@ -144,13 +144,18 @@ export function encodeRef(ref) {
 }
 
 // Resolve a tag to the commit it names, following annotated tags (and tags of tags).
-// Returns {found: false} only when GitHub answers 404 for the tag ref itself.
+// Returns {found: false} only when GitHub answers 404 for the tag ref itself, or
+// lists refs that merely start with the tag's name (`v4.4.0-rc1` for `v4.4.0`).
 export async function resolveTagCommit(gh, repository, tag) {
   const path = `/repos/${repository}/git/ref/tags/${encodeRef(tag)}`;
   const response = await gh.read(path, {allow: [404]});
   if (response.status === 404) return {found: false};
-  const ref = response.data;
-  if (!ref || Array.isArray(ref) || ref.ref !== `refs/tags/${tag}` || !ref.object) {
+  let ref = response.data;
+  if (Array.isArray(ref)) {
+    ref = ref.find((entry) => entry?.ref === `refs/tags/${tag}`);
+    if (!ref) return {found: false};
+  }
+  if (!ref || ref.ref !== `refs/tags/${tag}` || !ref.object) {
     throw new GitHubError(`GET ${path} returned an unexpected ref.`, {path});
   }
   let object = ref.object;

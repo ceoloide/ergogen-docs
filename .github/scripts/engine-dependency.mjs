@@ -49,10 +49,60 @@ export function stripCode(markdown) {
     }
     kept.push(line);
   }
-  return kept
-    .join('\n')
-    .replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, ' ')
-    .replace(/<!--[\s\S]*?(?:-->|$)/g, ' ');
+  return stripInline(kept.join('\n'));
+}
+
+// Where the backtick run of `length` that closes a code span opened before
+// `from` starts, or -1 when the paragraph (or the text) ends first.
+function closingRun(text, from, length) {
+  const blankLine = /\n[ \t]*(?:\n|$)/y;
+  for (let i = from; i < text.length; ) {
+    if (text[i] === '`') {
+      let end = i;
+      while (text[end] === '`') end++;
+      if (end - i === length) return i;
+      i = end;
+    } else {
+      blankLine.lastIndex = i;
+      if (text[i] === '\n' && blankLine.test(text)) return -1;
+      i++;
+    }
+  }
+  return -1;
+}
+
+// One left-to-right pass, so whichever of a code span or a comment opens first
+// hides the other: a backtick inside a comment opens no code span, and `<!--`
+// inside a code span opens no comment. A backtick run with no closing run in
+// its paragraph is plain text, as in CommonMark. A comment without `-->` hides
+// the rest of the text.
+function stripInline(text) {
+  let out = '';
+  for (let i = 0; i < text.length; ) {
+    if (text.startsWith('<!--', i)) {
+      const end = text.indexOf('-->', i + 4);
+      out += ' ';
+      i = end === -1 ? text.length : end + 3;
+    } else if (text[i] === '\\' && text[i + 1] === '`') {
+      out += '\\`';
+      i += 2;
+    } else if (text[i] === '`') {
+      let end = i;
+      while (text[end] === '`') end++;
+      const close = closingRun(text, end, end - i);
+      if (close === -1) {
+        out += text.slice(i, end);
+        i = end;
+      } else {
+        out += ' ';
+        i = close + (end - i);
+      }
+    } else {
+      out += text[i];
+      i++;
+    }
+  }
+  return out;
 }
 
 // Shorten and defuse untrusted text before it goes into a message.
@@ -62,6 +112,8 @@ export function show(text) {
 }
 
 function readTarget(rest) {
+  // Closing emphasis around the label, as in `**Companion to:** <link>`.
+  rest = rest.replace(/^[*_]+:?(?=\s|$)[ \t]*(?:\n[ \t]*)?/, '');
   let match = /^<([^<>\s]*)>/.exec(rest);
   if (match) return match[1];
   match = /^\[[^\]\n]*\]\(\s*<?([^()<>\s]*)>?(?:\s+"[^"\n]*")?\s*\)/.exec(rest);
@@ -110,12 +162,24 @@ export function classifyTarget(target) {
   return {error: `${shown} is not a plain engine pull request link. Write it as ${EXAMPLE}.`};
 }
 
+// Text before `Companion to` that still leaves it at the start of its line:
+// indentation, blockquote and list markers, and opening emphasis.
+const LINE_START = /^[ \t]*(?:(?:>|[-*+]|\d{1,9}[.)])[ \t]*)*[*_]{0,3}$/;
+// A target that is meant as a link or a reference, so a `companion to` inside
+// a sentence still gets checked when it names one.
+const REFERENCE = /^(?:[a-z][a-z0-9+.-]*:\/\/|www\.|#\d+$|[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+#\d+$)/i;
+
+// A `Companion to` at the start of a line is always a declaration. One inside
+// a sentence counts only when it names a link or a reference, so prose like
+// "a companion to the outlines guide" stays independent.
 export function parseCompanions(body) {
   const text = stripCode(typeof body === 'string' ? body : '');
   const links = new Map();
   const errors = [];
-  for (const match of text.matchAll(/\bcompanion\s+to\b:?[ \t]*(?:\n[ \t]*)?/gi)) {
+  for (const match of text.matchAll(/(?<![a-z0-9])companion\s+to(?![a-z0-9]):?[ \t]*(?:\n[ \t]*)?/gi)) {
     const target = readTarget(text.slice(match.index + match[0].length));
+    const lineStart = text.lastIndexOf('\n', match.index - 1) + 1;
+    if (!LINE_START.test(text.slice(lineStart, match.index)) && !REFERENCE.test(target)) continue;
     const result = classifyTarget(target);
     if (result.error) {
       if (!errors.includes(result.error)) errors.push(result.error);
@@ -176,12 +240,18 @@ export function releasedChanges(changes) {
       continue;
     }
     const head = change.head.value;
-    if (head.branch) continue;
+    if (head.branch !== undefined) {
+      if (typeof head.branch !== 'string' || head.branch.trim() === '') {
+        errors.push(`${change.path} has a malformed \`branch\`. Name the engine branch, or remove \`branch\` once the release is tagged.`);
+      }
+      continue;
+    }
     const base = change.base?.value ?? null;
     const lower = (value) => (typeof value === 'string' ? value.toLowerCase() : value);
     const promoted =
       !base ||
-      Boolean(base.branch) ||
+      base.branch !== undefined ||
+      lower(base.repository) !== lower(head.repository) ||
       base.release !== head.release ||
       lower(base.commit) !== lower(head.commit);
     if (promoted) verify.push({path: change.path, engine: head});

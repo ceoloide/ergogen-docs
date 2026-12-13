@@ -44,6 +44,10 @@ const branchFolder = (release, commit, branch = release) => ({
 const compareRoute = (base, head, data, repository = FORK) => ({
   [`GET /repos/${repository}/compare/${base}...${head}`]: data,
 });
+const branchRoute = (branch, data, repository = FORK) => ({
+  [`GET /repos/${repository}/git/ref/heads/${branch}`]: data,
+});
+const branchExists = (branch) => branchRoute(branch, {json: {ref: `refs/heads/${branch}`, object: {type: 'commit', sha: sha('b')}}});
 const commits = (count) =>
   Array.from({length: count}, (_, i) => ({
     sha: sha(String(i % 10)),
@@ -271,22 +275,78 @@ describe('branch folders', () => {
   test('compares trees when the checked commit was rebased away', async () => {
     const same = client({
       ...compareRoute(sha('a'), 'v4.4.0', {status: 404, json: {message: 'Not Found'}}),
+      ...branchExists('v4.4.0'),
       ...commitRoute(FORK, sha('a'), sha('a'), sha('e')),
       ...commitRoute(FORK, 'v4.4.0', sha('b'), sha('e')),
     });
     assert.match((await checkBranchFolder(same.gh, folder, []))[0][0], /is not in the history of `v4\.4\.0`, but .* identical tree/);
     const differs = client({
       ...compareRoute(sha('a'), 'v4.4.0', {status: 404, json: {message: 'Not Found'}}),
+      ...branchExists('v4.4.0'),
       ...commitRoute(FORK, sha('a'), sha('a'), sha('e')),
       ...commitRoute(FORK, 'v4.4.0', sha('b'), sha('f')),
     });
     assert.match((await checkBranchFolder(differs.gh, folder, []))[0][0], /has a different tree/);
     const gone = client({
       ...compareRoute(sha('a'), 'v4.4.0', {status: 404, json: {message: 'Not Found'}}),
+      ...branchExists('v4.4.0'),
       [`GET /repos/${FORK}/commits/${sha('a')}`]: {status: 422, json: {message: 'No commit found'}},
       ...commitRoute(FORK, 'v4.4.0', sha('b'), sha('f')),
     });
     await assert.rejects(checkBranchFolder(gone.gh, folder, []), /HTTP 422/);
+  });
+
+  test('reports a deleted branch whose release is not tagged yet', async () => {
+    for (const [compare, ref] of [
+      [{status: 404, json: {message: 'Not Found'}}, {status: 404, json: {message: 'Not Found'}}],
+      [{status: 422, json: {message: 'Unprocessable'}}, {status: 422, json: {message: 'Unprocessable'}}],
+      [{status: 404, json: {message: 'Not Found'}}, {json: [{ref: 'refs/heads/v4.4.0-wip', object: {type: 'commit', sha: sha('c')}}]}],
+    ]) {
+      const mock = client({...compareRoute(sha('a'), 'v4.4.0', compare), ...branchRoute('v4.4.0', ref)});
+      const items = await checkBranchFolder(mock.gh, folder, tags('v4.3.1'));
+      assert.equal(items.length, 1);
+      assert.match(items[0][0], /^`v4\.4\.0` no longer exists on ceoloide\/ergogen\. v4\.4\.0 is not tagged on ergogen\/ergogen yet/);
+      assert.deepEqual(mock.unexpected, []);
+    }
+  });
+
+  test('reports a deleted branch and the release it was staging once tagged', async () => {
+    const mock = client({
+      ...compareRoute(sha('a'), 'v4.4.0', {status: 404, json: {message: 'Not Found'}}),
+      ...branchRoute('v4.4.0', {status: 404, json: {message: 'Not Found'}}),
+      ...tagRoutes(UP, 'v4.4.0', sha('a'), [sha('9')]),
+    });
+    const items = await checkBranchFolder(mock.gh, folder, tags('v4.4.0'));
+    assert.equal(items.length, 2);
+    assert.equal(items[0][0], '`v4.4.0` no longer exists on ceoloide/ergogen.');
+    assert.match(items[1][0], /is published on ergogen\/ergogen .*, the checked commit\. Remove `branch`/);
+    assert.deepEqual(mock.unexpected, []);
+  });
+
+  test('fails closed when the branch lookup fails', async () => {
+    const down = client({
+      ...compareRoute(sha('a'), 'v4.4.0', {status: 404, json: {message: 'Not Found'}}),
+      ...branchRoute('v4.4.0', {status: 503, json: {}}),
+    });
+    await assert.rejects(checkBranchFolder(down.gh, folder, tags('v4.4.0')), /HTTP 503/);
+    const limited = client({
+      ...compareRoute(sha('a'), 'v4.4.0', {status: 404, json: {message: 'Not Found'}}),
+      ...branchRoute('v4.4.0', {status: 429, json: {}}),
+    });
+    await assert.rejects(checkBranchFolder(limited.gh, folder, []), /rate limit/);
+    const odd = client({
+      ...compareRoute(sha('a'), 'v4.4.0', {status: 404, json: {message: 'Not Found'}}),
+      ...branchRoute('v4.4.0', {json: {ref: 'refs/heads/other'}}),
+    });
+    await assert.rejects(checkBranchFolder(odd.gh, folder, []), /unexpected ref/);
+  });
+
+  test('encodes the branch in the compare request', async () => {
+    const mock = client(
+      compareRoute(sha('a'), 'release/v4.4%2Bdocs', {json: {status: 'identical', ahead_by: 0, behind_by: 0, commits: []}}),
+    );
+    assert.deepEqual(await checkBranchFolder(mock.gh, branchFolder('v4.4.0', sha('a'), 'release/v4.4+docs'), []), []);
+    assert.deepEqual(mock.unexpected, []);
   });
 
   test('reports the target tag once it is published upstream', async () => {
@@ -419,7 +479,7 @@ describe('syncIssue', () => {
     assert.deepEqual(await syncIssue({gh: same.gh, repository: REPO, report: drift}), {action: 'unchanged', numbers: [2]});
     assert.equal(same.calls.length, 1);
     const changed = client({
-      ...list([{number: 5, title: TITLE, body: 'old'}, {number: 3, pull_request: {}, title: TITLE, body: 'pr'}]),
+      ...list([{number: 5, title: TITLE, body: `${MARKER}\nold`}, {number: 3, pull_request: {}, title: TITLE, body: MARKER}]),
       [`PATCH /repos/${REPO}/issues/5`]: {json: {number: 5}},
     });
     assert.deepEqual(await syncIssue({gh: changed.gh, repository: REPO, report: drift}), {action: 'updated', numbers: [5]});
@@ -428,13 +488,81 @@ describe('syncIssue', () => {
 
   test('comments on and closes open issues when caught up', async () => {
     const mock = client({
-      ...list([{number: 6, title: TITLE, body: 'x'}]),
+      ...list([{number: 6, title: TITLE, body: `${MARKER}\nx`}]),
       [`POST /repos/${REPO}/issues/6/comments`]: {status: 201, json: {}},
       [`PATCH /repos/${REPO}/issues/6`]: {json: {}},
     });
     assert.deepEqual(await syncIssue({gh: mock.gh, repository: REPO, report: clean}), {action: 'closed', numbers: [6]});
     assert.deepEqual(mock.calls.at(-1).body, {state: 'closed', state_reason: 'completed'});
     assert.ok(mock.calls.at(-2).body.body.length > 0);
+  });
+
+  test('unpins a closed tracking issue', async () => {
+    const warnings = [];
+    const mock = client({
+      ...list([{number: 6, node_id: 'I_6', title: TITLE, body: MARKER}]),
+      [`POST /repos/${REPO}/issues/6/comments`]: {status: 201, json: {}},
+      [`PATCH /repos/${REPO}/issues/6`]: {json: {}},
+      'POST /graphql': {json: {data: {unpinIssue: {issue: {number: 6}}}}},
+    });
+    await syncIssue({gh: mock.gh, repository: REPO, report: clean, warn: (w) => warnings.push(w)});
+    const unpin = mock.calls.at(-1);
+    assert.equal(unpin.key, 'POST /graphql');
+    assert.match(unpin.body.query, /unpinIssue\(input: \{issueId: \$id\}\)/);
+    assert.deepEqual(unpin.body.variables, {id: 'I_6'});
+    assert.equal(mock.calls.at(-2).key, `PATCH /repos/${REPO}/issues/6`);
+    assert.deepEqual(warnings, []);
+  });
+
+  test('still closes the issue when unpinning fails', async () => {
+    for (const route of [
+      {json: {errors: [{message: 'Resource not accessible by integration'}]}},
+      {status: 502, json: {message: 'Bad Gateway'}},
+    ]) {
+      const warnings = [];
+      const mock = client({
+        ...list([{number: 6, node_id: 'I_6', title: TITLE, body: MARKER}]),
+        [`POST /repos/${REPO}/issues/6/comments`]: {status: 201, json: {}},
+        [`PATCH /repos/${REPO}/issues/6`]: {json: {}},
+        'POST /graphql': route,
+      });
+      const result = await syncIssue({gh: mock.gh, repository: REPO, report: clean, warn: (w) => warnings.push(w)});
+      assert.deepEqual(result, {action: 'closed', numbers: [6]});
+      assert.equal(warnings.length, 1);
+      assert.match(warnings[0], /^Closed #6, but could not unpin it: /);
+    }
+  });
+
+  test('leaves other issues with the label alone', async () => {
+    const unrelated = {number: 1, title: 'Drift in the KiCad page', body: 'Filed by hand.'};
+    const created = client({
+      ...list([unrelated]),
+      [`GET /repos/${REPO}/labels/${LABEL}`]: {json: {name: LABEL}},
+      [`POST /repos/${REPO}/issues`]: {status: 201, json: {number: 9}},
+    });
+    assert.deepEqual(await syncIssue({gh: created.gh, repository: REPO, report: drift}), {action: 'created', numbers: [9]});
+    assert.deepEqual(created.unexpected, []);
+    assert.ok(!created.calls.some((c) => c.key.includes('/issues/1')));
+
+    const updated = client({
+      ...list([unrelated, {number: 4, title: TITLE, body: `${MARKER}\nold`}]),
+      [`PATCH /repos/${REPO}/issues/4`]: {json: {number: 4}},
+    });
+    assert.deepEqual(await syncIssue({gh: updated.gh, repository: REPO, report: drift}), {action: 'updated', numbers: [4]});
+    assert.deepEqual(updated.unexpected, []);
+
+    const closed = client({
+      ...list([unrelated, {number: 4, title: TITLE, body: MARKER}]),
+      [`POST /repos/${REPO}/issues/4/comments`]: {status: 201, json: {}},
+      [`PATCH /repos/${REPO}/issues/4`]: {json: {}},
+    });
+    assert.deepEqual(await syncIssue({gh: closed.gh, repository: REPO, report: clean}), {action: 'closed', numbers: [4]});
+    assert.deepEqual(closed.unexpected, []);
+    assert.ok(!closed.calls.some((c) => c.key.includes('/issues/1')));
+
+    const alone = client(list([unrelated]));
+    assert.deepEqual(await syncIssue({gh: alone.gh, repository: REPO, report: clean}), {action: 'none', numbers: []});
+    assert.equal(alone.calls.length, 1);
   });
 
   test('does nothing when caught up with no open issue', async () => {
@@ -467,7 +595,7 @@ describe('main', () => {
     const mock = mockFetch({
       ...tagsRoute('v4.3.0'),
       ...tagRoutes(UP, 'v4.3.0', sha('a')),
-      [`GET /repos/${REPO}/issues?state=open&labels=${LABEL}&per_page=100`]: {json: [{number: 3, title: TITLE, body: 'x'}]},
+      [`GET /repos/${REPO}/issues?state=open&labels=${LABEL}&per_page=100`]: {json: [{number: 3, title: TITLE, body: MARKER}]},
       [`POST /repos/${REPO}/issues/3/comments`]: {status: 201, json: {}},
       [`PATCH /repos/${REPO}/issues/3`]: {json: {}},
     });
