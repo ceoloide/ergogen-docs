@@ -26,13 +26,13 @@ An engine change that builders will notice gets a companion pull request here. T
 Companion to https://github.com/ergogen/ergogen/pull/<number>
 ```
 
-Use the full link to a pull request of `ergogen/ergogen` or `ceoloide/ergogen`. A docs change that covers several engine changes gets one line for each. A pull request without a `Companion to` line is independent, like a typo fix. A `Companion to` line inside code, like the one above, doesn't count.
+Use the full link to a pull request of `ergogen/ergogen` or `ceoloide/ergogen`. A docs change that covers several engine changes gets one line for each. A pull request without a `Companion to` line is independent, like a typo fix. A `Companion to` line inside code, like the one above, doesn't count. Inside a sentence, "companion to" counts only when a link or a reference like `#194` follows it, so "a companion to the outlines page" leaves a pull request independent.
 
 ![The checks in each repository](./docs/assets/workflow_architecture.png)
 
 The `Engine dependency` check runs on each docs pull request and passes once every linked engine pull request has merged. It fails while one is still open, when one was closed without merging, and when a `Companion to` line names anything else, such as an issue. After the engine change merges, edit the description or re-run the check.
 
-The same check guards releases on every docs pull request, independent or not. When a pull request removes `branch` from an `_engine.json`, adds one without `branch`, or changes `release` or `commit` in one without `branch`, the check looks up the `release` tag on `ergogen/ergogen`. It fails unless the tag exists and points at `commit`, so a folder goes live as a release only once that release is tagged.
+The same check guards releases on every docs pull request, independent or not. When a pull request removes `branch` from an `_engine.json`, adds one without `branch`, or changes `repository`, `release`, or `commit` in one without `branch`, the check looks up the `release` tag on `ergogen/ergogen`. It fails unless the tag exists and points at `commit`, so a folder goes live as a release only once that release is tagged.
 
 A patch release goes through both repositories like this:
 
@@ -51,10 +51,10 @@ The engine's `Docs impact` check decides which engine pull requests need a compa
 The `Docs drift` workflow runs every day, on each push to `main`, and on demand from the Actions tab. It compares each `_engine.json` with the engine repositories:
 
 - A folder without `branch` is behind when `ergogen/ergogen` has a newer patch tag on its line, or when its `release` tag now points at another commit. For a moved tag, it says whether the files changed or the same files were only rebased.
-- A folder with `branch` is behind when the branch has commits after `commit`, or when its `release` is already tagged on `ergogen/ergogen` and the folder is ready to publish.
+- A folder with `branch` is behind when the branch has commits after `commit`, when the branch no longer exists, or when its `release` is already tagged on `ergogen/ergogen` and the folder is ready to publish.
 - A release line tagged on `ergogen/ergogen` that is newer than every folder has no docs yet.
 
-It lists what it finds in one open issue labeled `docs-drift`, edits the issue only when the list changes, and closes it on the first run that finds nothing. When a GitHub request fails, the run stops and leaves the issue as it was.
+It lists what it finds in one open issue labeled `docs-drift`, edits the issue only when the list changes, and closes it on the first run that finds nothing. It never edits or closes another issue that carries the label. When a GitHub request fails, the run stops and leaves the issue as it was.
 
 ### Deployment
 
