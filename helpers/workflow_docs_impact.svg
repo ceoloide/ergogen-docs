@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Ergogen Docs impact PR classification tree (low-friction mode).
+     Exported to workflow_docs_impact.png at 860x434. Solid black = decision flow, dashed amber = exemption branch. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="434" viewBox="0 0 860 434">
+  <defs>
+    <marker id="arr-black" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.8 L 8.6 5 L 1 8.2 z" fill="#000000"/></marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.8 L 8.6 5 L 1 8.2 z" fill="#808080"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.8 L 8.6 5 L 1 8.2 z" fill="#c27803"/></marker>
+  </defs>
+  <rect id="background" x="0" y="0" width="860" height="434" fill="#ffffff"/>
+  <rect x="20" y="156" width="118" height="86" rx="8" fill="#f5f6f7" stroke="#000000" stroke-width="1.8"/>
+  <text x="32" y="181" font-family="'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#000000">Engine PR</text>
+  <text x="32" y="202" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">open, edit,</text>
+  <text x="32" y="220" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">push, label</text>
+  <rect x="172" y="20" width="238" height="94" rx="8" fill="#eaf7e1" stroke="#52b413" stroke-width="1.8"/>
+  <text x="184" y="45" font-family="'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#000000">Non-user-facing</text>
+  <text x="184" y="66" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="400" fill="#000000">test/, .github/, README</text>
+  <text x="184" y="84" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="400" fill="#000000">devDependencies, lockfile</text>
+  <text x="184" y="102" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">Dependabot dev / Actions</text>
+  <rect x="172" y="134" width="238" height="102" rx="8" fill="#fef4df" stroke="#c27803" stroke-width="1.8"/>
+  <text x="184" y="159" font-family="'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#000000">Code, engines, Patch</text>
+  <text x="184" y="180" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="400" fill="#000000">src/** or engines / bin</text>
+  <text x="184" y="198" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">Patch (4.3.0 → 4.3.1)</text>
+  <text x="184" y="216" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">Major runtime dep bump</text>
+  <rect x="172" y="258" width="238" height="102" rx="8" fill="#ffe3e3" stroke="#ff2626" stroke-width="1.8"/>
+  <text x="184" y="283" font-family="'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#000000">Minor or Major bump</text>
+  <text x="184" y="304" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="400" fill="#000000">4.3.1 → 4.4.0 / 5.0.0</text>
+  <text x="184" y="322" font-family="'DejaVu Sans Mono', monospace" font-size="10.6" font-weight="700" fill="#ff2626">docs: not needed rejected</text>
+  <text x="184" y="340" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">Docs PR mandatory</text>
+  <rect x="456" y="28" width="384" height="78" rx="8" fill="#eaf7e1" stroke="#52b413" stroke-width="1.8"/>
+  <text x="468" y="53" font-family="'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#000000">AUTO-PASS</text>
+  <text x="468" y="74" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">No user-facing files or version changed</text>
+  <text x="468" y="92" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">No maintainer action needed</text>
+  <rect x="456" y="126" width="384" height="96" rx="8" fill="#fef4df" stroke="#c27803" stroke-width="1.8"/>
+  <text x="468" y="151" font-family="'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#000000">docs: not needed (maintainer label)</text>
+  <text x="468" y="172" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">Timeline check: labeled after latest push?</text>
+  <text x="468" y="190" font-family="'DejaVu Sans Mono', monospace" font-size="10.6" font-weight="700" fill="#c27803">YES → PASS  |  NO (pushed after) → FAIL</text>
+  <text x="468" y="208" font-family="'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="#4a4a4a">External authors cannot apply labels</text>
+  <rect x="456" y="240" width="384" height="140" rx="8" fill="#e6f3fc" stroke="#0589de" stroke-width="1.8"/>
+  <text x="470" y="265" font-family="'DejaVu Sans', sans-serif" font-size="12.5" font-weight="700" fill="#000000">Validate Companion Docs PR</text>
+  <text x="470" y="288" font-family="'DejaVu Sans', sans-serif" font-size="11.2" fill="#4a4a4a">1. Repo: <tspan font-family="'DejaVu Sans Mono', monospace" font-size="10.6" fill="#000000">ceoloide</tspan> or <tspan font-family="'DejaVu Sans Mono', monospace" font-size="10.6" fill="#000000">ergogen/ergogen-docs</tspan></text>
+  <text x="470" y="308" font-family="'DejaVu Sans', sans-serif" font-size="11.2" fill="#4a4a4a">2. State: <tspan font-family="'DejaVu Sans Mono', monospace" font-size="10.6" fill="#000000">open</tspan> (draft OK) or <tspan font-family="'DejaVu Sans Mono', monospace" font-size="10.6" fill="#000000">merged</tspan></text>
+  <text x="470" y="328" font-family="'DejaVu Sans', sans-serif" font-size="11.2" fill="#4a4a4a">3. Backlink: <tspan font-family="'DejaVu Sans Mono', monospace" font-size="10.6" fill="#000000">Companion to &lt;engine PR&gt;</tspan></text>
+  <text x="470" y="348" font-family="'DejaVu Sans', sans-serif" font-size="11.2" fill="#4a4a4a">4. Diff touches <tspan font-family="'DejaVu Sans Mono', monospace" font-size="10.6" fill="#000000">docs/</tspan> or <tspan font-family="'DejaVu Sans Mono', monospace" font-size="10.6" fill="#000000">versioned_docs/</tspan></text>
+  <text x="470" y="368" font-family="'DejaVu Sans Mono', monospace" font-size="10.6" font-weight="700"><tspan fill="#52b413">ALL 4 OK → PASS</tspan><tspan fill="#4a4a4a">  |  </tspan><tspan fill="#ff2626">ANY MISSING → FAIL</tspan></text>
+  <path d="M 138 199 L 154 199 L 154 67 L 169 67" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-black)"/>
+  <path d="M 138 199 L 169 199" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-black)"/>
+  <path d="M 138 199 L 154 199 L 154 309 L 169 309" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-black)"/>
+  <path d="M 410 67 L 453 67" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-black)"/>
+  <path d="M 410 174 L 453 174" fill="none" stroke="#c27803" stroke-width="1.7" stroke-dasharray="5 3.5" marker-end="url(#arr-amber)"/>
+  <path d="M 410 210 L 432 210 L 432 280 L 453 280" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-black)"/>
+  <path d="M 410 314 L 453 314" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arr-black)"/>
+  <line x1="20" y1="400" x2="840" y2="400" stroke="#d0d5da" stroke-width="1"/>
+  <rect x="22.0" y="407" width="12" height="10" rx="2.5" fill="#eaf7e1" stroke="#52b413" stroke-width="1.5"/>
+  <text x="39.0" y="416" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#4a4a4a">Auto-pass</text>
+  <rect x="109.4" y="407" width="12" height="10" rx="2.5" fill="#fef4df" stroke="#c27803" stroke-width="1.5"/>
+  <text x="126.4" y="416" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#4a4a4a">Exemption allowed</text>
+  <rect x="244.1" y="407" width="12" height="10" rx="2.5" fill="#ffe3e3" stroke="#ff2626" stroke-width="1.5"/>
+  <text x="261.1" y="416" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#4a4a4a">Mandatory docs PR</text>
+  <rect x="380.1" y="407" width="12" height="10" rx="2.5" fill="#e6f3fc" stroke="#0589de" stroke-width="1.5"/>
+  <text x="397.1" y="416" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#4a4a4a">Docs PR validator</text>
+  <path d="M 507.6 412 L 529.6 412" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr-black)"/>
+  <text x="535.6" y="416" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#4a4a4a">Decision flow</text>
+  <path d="M 623.3 412 L 645.3 412" fill="none" stroke="#c27803" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+  <text x="651.3" y="416" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#4a4a4a">Exemption branch</text>
+</svg>
