@@ -65,7 +65,8 @@ Each parameter's default value in the footprint also sets its type.
 
 - **Nets** have unique string names and internal numbers that tell KiCad which components to connect when you route the PCB.
   Some nets, like `from` and `to` on the built-in switch and diode footprints, have no default, so your config has to set them.
-  Ergogen rejects a net name that reads as a number, even in quotes, such as `"1"` or the unit `u`.
+  Ergogen keeps net text literal without evaluating math, so `"1"`, `u`, and `"1+2"` all work as net names.
+  Quote values that YAML would otherwise read as a number or boolean, like `"1"` or `"true"`, because unquoted `1` or `true` isn't text and Ergogen rejects it.
 
 - **Anchors** can be used to pass points to the footprint other than the position it will be placed at.
   Ergogen resolves them starting from the footprint's own point, so an anchor with just a `shift` and no `ref` lands relative to the footprint.
