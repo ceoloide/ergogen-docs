@@ -29,6 +29,7 @@ units:
   b: a * 1.5
 ```
 
+You also can't name a unit or variable after a built-in numeric or complex [mathjs constant](https://mathjs.org/docs/reference/constants.html), such as `e`, `pi`, `tau`, `phi`, or `i`.
 Ergogen works through the units from top to bottom: the predefined ones first, then yours in the order you wrote them.
 So a formula can only use names that come before it.
 Overriding a predefined unit keeps it in its original place, so everything computed from it picks up the new value.
