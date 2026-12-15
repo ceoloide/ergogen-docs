@@ -53,8 +53,10 @@ Simply reference one of the previously defined outlines through the `outline` se
 Additionally, the section can also be used to send arbitrary marks to other silk or user defined layers, if its `layer` setting is specified.
 
 Then comes the meat of the PCB declaration: placing footprints.
-The `where`/`asym`/`adjust` keys do the exact same thing they did for [Outlines](./outlines.md#common-attributes), only now the points they produce will be used to place the footprint selected by the `what` key.
-Since `where: true` matches the mirrored points too, a single declaration fills both halves of a split board.
+The `where`/`asym`/`adjust` keys do the exact same thing they did for [Outlines](./outlines.md#common-attributes), only now each distinct point they produce places the footprint selected by the `what` key.
+Because a condition filter (`true`, a name, tag, regex, full filter, or an array of those) sees mirrored points too, `where: true` with the default `asym: source` fills both halves of a split board.
+To place footprints on only the mirrored half, use `where: meta.mirrored ~ true` without changing `asym` (or `where: meta.mirrored ~ -true` for only non-mirrored points).
+For `asym: clone`, `asym: both`, and unpaired points, see [Outlines](./outlines.md#common-attributes); note that explicit anchors in `where` only require mirror counterparts for referenced points under `clone` or `both`, not under the default `source`.
 
 For a list of built-in footprints available, please check the contents of [this folder](https://github.com/{{engine.repository}}/tree/{{engine.ref}}/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
 As for what parameters the chosen footprint can take, please refer to the footprint file's top comment (or the `params` section within the module exports).
