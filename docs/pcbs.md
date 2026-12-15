@@ -97,7 +97,8 @@ Ergogen runs templating and conversion on any text value, using the parameter's 
   Other text that Ergogen can evaluate becomes `false`, including `"false"`, `"0"`, and empty text.
 - For an ***array***, ***object***, or ***anchor***, Ergogen reads the text as YAML, so `"[{{row}}, 2]"` becomes a list (for an ***anchor***, numeric text like `"1"` stays a point name).
 
-Ergogen skips templating and type conversion for a number, boolean, list, or object you write directly, like `10`, `true`, or `[1, 2]`.
+For a non-text value you write directly (like `10`, `true`, `[1, 2]`, or `{a: 1}`), Ergogen skips templating and conversion and checks that it matches the parameter's type, rejecting mismatches and `null`.
+Two exceptions stay allowed as written: a ***string*** parameter also accepts a direct number or boolean, and a ***boolean*** parameter also accepts a direct number (passed through without conversion).
 
 A footprint's `params` can also hold a `mirror` object.
 Its values override the normal ones whenever the footprint lands on a [mirrored point](./points.md#mirroring), just like the key-level `mirror` attribute does for points.
