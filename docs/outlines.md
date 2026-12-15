@@ -838,6 +838,8 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
     The points chain and mirror like `polygon` points, so a point without a `ref` starts from the previous one.
     If the last point doesn't land on the first, Ergogen joins the two with a straight line to close the shape.
+    A `bezier` segment also takes an optional `accuracy`, a positive, finite distance in millimeters that sets how closely Ergogen follows the curve.
+    By default it scales with the curve's length; set a smaller value for a closer fit (and slower unions).
 
 - **`hull`** wraps one outline around a group of keys, such as a whole half with its thumb cluster, without listing every corner the way a `polygon` would.
 
