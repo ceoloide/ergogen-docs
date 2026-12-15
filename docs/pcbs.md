@@ -87,18 +87,17 @@ pcbs.<pcb_name>.footprints:
 ```
 :::
 
-Ergogen fills in templates as text, so it uses the parameter's type to decide how to read a text value:
+Ergogen runs templating and conversion on any text value, using the parameter's type to decide how to read it:
 
 - For a ***string*** or ***net***, Ergogen keeps the text as is.
   A template with an unknown name fills in as empty text.
   For a net, that means "no net", so a typo like `{{form_net}}` leaves the pad unconnected without an error.
-- For a ***number***, Ergogen evaluates the text like any other number in the config, so you can use [units](./units.md) and math, like `2u` or `"{{width}} / 2"`.
-- For a ***boolean***, Ergogen uses `true` for the text `true` or anything that evaluates to `1`.
-  Other text that Ergogen can evaluate becomes `false`, including the text `false`, `0`, and empty text.
-- For an ***array***, ***object***, or ***anchor***, Ergogen reads the text as YAML, so `"[{{row}}, 2]"` becomes a list.
+- For a ***number***, Ergogen evaluates the text like any other number in the config, so [units](./units.md), unitless math, and quoted numbers all work, such as `2u`, `2 * 3`, `"6"`, or `"{{width}} / 2"`.
+- For a ***boolean***, Ergogen uses `true` for `"true"` or text that evaluates to `1` (such as `"1"`).
+  Other text that Ergogen can evaluate becomes `false`, including `"false"`, `"0"`, and empty text.
+- For an ***array***, ***object***, or ***anchor***, Ergogen reads the text as YAML, so `"[{{row}}, 2]"` becomes a list (for an ***anchor***, numeric text like `"1"` stays a point name).
 
 Ergogen skips templating and type conversion for a number, boolean, list, or object you write directly, like `10`, `true`, or `[1, 2]`.
-Write a boolean as `true` or `false` and a plain number as the number itself, like `6`, without quotes.
 
 A footprint's `params` can also hold a `mirror` object.
 Its values override the normal ones whenever the footprint lands on a [mirrored point](./points.md#mirroring), just like the key-level `mirror` attribute does for points.
