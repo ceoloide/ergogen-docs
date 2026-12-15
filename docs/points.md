@@ -1201,11 +1201,14 @@ But there's usually two sides to a board, so to save us the work of replicating 
 The mirror axis is always vertical.
 When we set `mirror` to a number or a formula with units, Ergogen uses the result as the x coordinate of the axis.
 For example, `mirror: 4u` puts the axis at `x = 76`.
-If we give an anchor object instead, it sets a reference point, and an extra `distance` field sets how far that point is from its mirror image.
-So the axis lands at the anchor's x plus half the `distance` (which defaults to `0`), and the anchor's y doesn't matter.
+If we give an [anchor](#anchors) instead (a point name, a multi-anchor list, or an anchor object), Ergogen places the axis at the anchor's x coordinate, and its y doesn't matter.
+For example, `mirror: matrix_index_bottom` puts the axis right through that key, while `mirror: [matrix_index_bottom, {shift: [2u, 0]}]` puts it `2u` to the right of an upright `matrix_index_bottom`.
+Only the anchor object form accepts a `distance` field (`0` by default), which moves the axis right by half that distance so the reference point and its mirror image sit `distance` apart.
+If a name matches both an existing point and a unit or variable, Ergogen mirrors across the point (write an expression like `+axis` to use the unit or variable instead).
 
 Each mirrored copy is named after its source with a `mirror_` prefix, so `matrix_pinky_home` becomes `mirror_matrix_pinky_home`.
 Its `colrow` gets the same prefix, and its `meta.mirrored` is `true` (`false` on the source).
+Points in a zone without `mirror`, when there is no global `points.mirror`, leave `meta.mirrored` unset.
 
 As with rotation, we can set `mirror` for a single zone or globally.
 The global `mirror` skips every point of a zone that has its own `mirror`, so nothing gets mirrored twice.
