@@ -20,7 +20,7 @@ units:
 ```
 
 But we can add any other (or modify these predefined ones), or even use an existing measure in calculating a new value (for example, `double: 2 u`).
-Ergogen evaluates every value in `units` as a math formula (see [Preprocessing](./preprocessing.md)).
+Ergogen evaluates every value in `units` as a math formula (see [Preprocessing](./preprocessing.md)), and each entry has to resolve to a single number (not a boolean, string, or coordinate pair).
 For example, these formulas give us `10` for `a` and `15` for `b`:
 
 ```yaml
