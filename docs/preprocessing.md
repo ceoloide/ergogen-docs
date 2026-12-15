@@ -124,12 +124,14 @@ Use a distinctive name like `__width__` to avoid replacing text you meant to kee
 
 Here's when Ergogen drops a declaration or stops with an error:
 
-- `$params` without `$args` marks an unused template, and Ergogen drops the whole declaration.
+- `$params` without `$args` marks an unused template, and Ergogen drops the whole declaration (omitting it from a list as well).
 - `$args` without `$params` stops Ergogen with an error.
 - If `$params` and `$args` have different lengths, Ergogen stops with an error.
 - If a replacement leaves invalid JSON (say, because an argument contains a `"`), Ergogen stops with an error.
 
-Skipping also happens during this step: you can use `$skip` on any named declaration to, well, skip (or "comment out") it entirely.
+Skipping also happens during this step: you can use `$skip` on any declaration (including items in a list) to, well, skip (or "comment out") it entirely.
+When Ergogen drops a skipped item or an unused template from a list, the remaining items shift up to close the gap.
+Because inheritance runs before this step and concatenation runs after it, `$extends` list indices use the original positions, while `$concat` list indices use the compacted positions.
 This comes in handy when a parent supplies some of the arguments and its child supplies the rest:
 
 ```yaml

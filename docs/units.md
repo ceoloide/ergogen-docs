@@ -20,7 +20,7 @@ units:
 ```
 
 But we can add any other (or modify these predefined ones), or even use an existing measure in calculating a new value (for example, `double: 2 u`).
-Ergogen evaluates every value in `units` as a math formula (see [Preprocessing](./preprocessing.md)).
+Ergogen evaluates every value in `units` as a math formula (see [Preprocessing](./preprocessing.md)), and each entry has to resolve to a single number (not a boolean, string, or coordinate pair).
 For example, these formulas give us `10` for `a` and `15` for `b`:
 
 ```yaml
@@ -29,6 +29,7 @@ units:
   b: a * 1.5
 ```
 
+You also can't name a unit or variable after a built-in numeric or complex [mathjs constant](https://mathjs.org/docs/reference/constants.html), such as `e`, `pi`, `tau`, `phi`, or `i`.
 Ergogen works through the units from top to bottom: the predefined ones first, then yours in the order you wrote them.
 So a formula can only use names that come before it.
 Overriding a predefined unit keeps it in its original place, so everything computed from it picks up the new value.

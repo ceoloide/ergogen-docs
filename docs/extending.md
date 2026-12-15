@@ -70,7 +70,8 @@ module.exports = {
 }
 ```
 
-So the main export is an object containing A) a `params` sub-object declaring what can be / should be supplied to this footprint as a parameter (as well as default values for these, hinting at the type of the param), and then B) a `body` function that gets the parsed (and potentially, user-overridden) parameters and spits out a KiCad module that can be inserted into a template as a raw string.
+So the main export is an object containing A) an optional `params` sub-object declaring what can be / should be supplied to this footprint as a parameter (as well as default values for these, hinting at the type of the param), and then B) a `body` function that gets the parsed (and potentially, user-overridden) parameters and spits out a KiCad module that can be inserted into a template as a raw string.
+When included, `params` has to be an object; if a footprint takes no parameters, you can leave `params` out altogether, and Ergogen still gives each instance the default `_` designator.
 
 Of the `params`, only the `designator` is shared among all footprint types, as the footprint needs to be called *something* on the generated PCB.
 By default, it's just an underscore (`_`).
