@@ -106,6 +106,8 @@ When we declare an anchor as an object, we can use the following fields:
   A sub-anchor without its own `ref` starts from the same point as the anchor it belongs to, before that anchor's own `ref` or `aggregate` takes effect.
   In a multi-anchor, that's the result of the previous step, not `[0, 0]`.
   To turn towards a fixed spot, use an existing point's name or give the sub-anchor its own `ref`.
+  If a name matches both an existing point (or its mirror counterpart when the anchor is mirrored by `asym`) and a unit or variable, Ergogen turns towards the point instead of using the angle.
+  Write an expression like `+thumb` to rotate by the unit or variable instead.
 
   :::note
   Orienting only affects the `r` value of the point we're calculating.
@@ -126,7 +128,7 @@ When we declare an anchor as an object, we can use the following fields:
   :::
 
 - **`rotate`** is a kind of *post*-rotation after shifting, as opposed to how `orient` was the *pre*-rotation.
-  Otherwise, it works the exact same way.
+  Otherwise, it works the exact same way, including sub-anchors and point-name precedence.
 
 - **`affect`** can specify an override to what fields we want to affect during the current anchor calculation.
   The value can be:
