@@ -21,7 +21,6 @@ units:
 
 But we can add any other (or modify these predefined ones), or even use an existing measure in calculating a new value (for example, `double: 2 u`).
 Ergogen evaluates every value in `units` as a math formula (see [Preprocessing](./preprocessing.md)).
-The predefined units always have to resolve to a single number, while your own entries in `units` or `variables` can resolve to a single number or a boolean flag (not a string, coordinate pair, or helper function).
 For example, these formulas give us `10` for `a` and `15` for `b`:
 
 ```yaml
@@ -30,6 +29,7 @@ units:
   b: a * 1.5
 ```
 
+The predefined units always have to resolve to a single number, while your own entries in `units` or `variables` can resolve to a single number or a boolean flag (not a string, coordinate pair, or helper function).
 Boolean flags work as literals or comparisons (like `u > 18` or `choc and not big`), so you can switch values with a ternary or pass a flag to a boolean [footprint parameter](./pcbs.md#usage):
 
 ```yaml

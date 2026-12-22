@@ -55,7 +55,7 @@ Ergogen ignores the first part's `operation`, since there's nothing to combine i
 That part simply becomes the starting solid.
 
 An outline with no shapes counts as empty in `cases`, and Ergogen skips it without an error.
-If a case has no parts left (for example, when every part is marked `$skip: true`) or ends up with no solid, Ergogen writes no `.jscad` file for it, though later cases can still refer to it as an empty part.
+If a case has no parts left (for example, when every part is marked `$skip: true` or uses an empty outline), Ergogen writes no `.jscad` file for it, though later cases can still refer to it as an empty part.
 
 If we only want to use an object as a building block for further objects, we can employ the same "start with an underscore" trick we learned at the outlines section to make it "private".
 Ergogen then leaves it out of the output folder unless you run in [debug mode](./formats.md#output), so you can still check a building block on its own.
