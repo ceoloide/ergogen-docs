@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Points | Ergogen docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ceoloide.github.io/ergogen-docs/points"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Points | Ergogen docs"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/ergogen-docs/img/ergogen.png"><link data-rh="true" rel="canonical" href="https://ceoloide.github.io/ergogen-docs/points"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/points" hreflang="en"><link data-rh="true" rel="alternate" href="https://ceoloide.github.io/ergogen-docs/points" hreflang="x-default"><link rel="stylesheet" href="/ergogen-docs/assets/css/styles.c626e90c.css">
-<script src="/ergogen-docs/assets/js/runtime~main.07cfb94c.js" defer="defer"></script>
+<script src="/ergogen-docs/assets/js/runtime~main.386254a8.js" defer="defer"></script>
 <script src="/ergogen-docs/assets/js/main.cd8e4759.js" defer="defer"></script>
 </head>
 <body>
@@ -77,7 +77,9 @@ The value can be:</p>
 </ul>
 <p>A sub-anchor without its own <code>ref</code> starts from the same point as the anchor it belongs to, before that anchor&#x27;s own <code>ref</code> or <code>aggregate</code> takes effect.
 In a multi-anchor, that&#x27;s the result of the previous step, not <code>[0, 0]</code>.
-To turn towards a fixed spot, use an existing point&#x27;s name or give the sub-anchor its own <code>ref</code>.</p>
+To turn towards a fixed spot, use an existing point&#x27;s name or give the sub-anchor its own <code>ref</code>.
+If a name matches both an existing point (or its mirror counterpart when the anchor is mirrored by <code>asym</code>) and a unit or variable, Ergogen turns towards the point instead of using the angle.
+Write an expression like <code>+thumb</code> to rotate by the unit or variable instead.</p>
 <div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>note</div><div class="admonitionContent_BuS1"><p>Orienting only affects the <code>r</code> value of the point we&#x27;re calculating.</p></div></div>
 </li>
 <li class="">
@@ -94,7 +96,7 @@ But if r=90° (so the point is &quot;looking left&quot;, as, remember, rotation 
 </li>
 <li class="">
 <p><strong><code>rotate</code></strong> is a kind of <em>post</em>-rotation after shifting, as opposed to how <code>orient</code> was the <em>pre</em>-rotation.
-Otherwise, it works the exact same way.</p>
+Otherwise, it works the exact same way, including sub-anchors and point-name precedence.</p>
 </li>
 <li class="">
 <p><strong><code>affect</code></strong> can specify an override to what fields we want to affect during the current anchor calculation.
@@ -376,10 +378,13 @@ But there&#x27;s usually two sides to a board, so to save us the work of replica
 <p>The mirror axis is always vertical.
 When we set <code>mirror</code> to a number or a formula with units, Ergogen uses the result as the x coordinate of the axis.
 For example, <code>mirror: 4u</code> puts the axis at <code>x = 76</code>.
-If we give an anchor object instead, it sets a reference point, and an extra <code>distance</code> field sets how far that point is from its mirror image.
-So the axis lands at the anchor&#x27;s x plus half the <code>distance</code> (which defaults to <code>0</code>), and the anchor&#x27;s y doesn&#x27;t matter.</p>
+If we give an <a href="#anchors" class="">anchor</a> instead (a point name, a multi-anchor list, or an anchor object), Ergogen places the axis at the anchor&#x27;s x coordinate, and its y doesn&#x27;t matter.
+Setting <code>mirror: encoder</code> puts the axis through a centered <code>encoder</code> point (give it <code>key.asym: source</code> so it isn&#x27;t mirrored onto itself), while <code>mirror: [matrix_index_bottom, {shift: [2u, 0]}]</code> puts it <code>2u</code> to the right of an upright <code>matrix_index_bottom</code>.
+Only the anchor object form accepts a <code>distance</code> field (<code>0</code> by default), which moves the axis right by half that distance so the reference point and its mirror image sit <code>distance</code> apart.
+If a name matches both an existing point and a unit or variable, Ergogen mirrors across the point (write an expression like <code>+axis</code> to use the unit or variable instead).</p>
 <p>Each mirrored copy is named after its source with a <code>mirror_</code> prefix, so <code>matrix_pinky_home</code> becomes <code>mirror_matrix_pinky_home</code>.
-Its <code>colrow</code> gets the same prefix, and its <code>meta.mirrored</code> is <code>true</code> (<code>false</code> on the source).</p>
+Its <code>colrow</code> gets the same prefix, and its <code>meta.mirrored</code> is <code>true</code> (<code>false</code> on the source).
+Points in a zone without <code>mirror</code>, when there is no global <code>points.mirror</code>, leave <code>meta.mirrored</code> unset.</p>
 <p>As with rotation, we can set <code>mirror</code> for a single zone or globally.
 The global <code>mirror</code> skips every point of a zone that has its own <code>mirror</code>, so nothing gets mirrored twice.</p>
 <div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>caution</div><div class="admonitionContent_BuS1"><p>The <code>mirror</code> field can have different meanings depending on its location in the config.
