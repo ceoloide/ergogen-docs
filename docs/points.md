@@ -1202,7 +1202,7 @@ The mirror axis is always vertical.
 When we set `mirror` to a number or a formula with units, Ergogen uses the result as the x coordinate of the axis.
 For example, `mirror: 4u` puts the axis at `x = 76`.
 If we give an [anchor](#anchors) instead (a point name, a multi-anchor list, or an anchor object), Ergogen places the axis at the anchor's x coordinate, and its y doesn't matter.
-For example, `mirror: matrix_index_bottom` puts the axis right through that key, while `mirror: [matrix_index_bottom, {shift: [2u, 0]}]` puts it `2u` to the right of an upright `matrix_index_bottom`.
+Setting `mirror: encoder` puts the axis through a centered `encoder` point (give it `key.asym: source` so it isn't mirrored onto itself), while `mirror: [matrix_index_bottom, {shift: [2u, 0]}]` puts it `2u` to the right of an upright `matrix_index_bottom`.
 Only the anchor object form accepts a `distance` field (`0` by default), which moves the axis right by half that distance so the reference point and its mirror image sit `distance` apart.
 If a name matches both an existing point and a unit or variable, Ergogen mirrors across the point (write an expression like `+axis` to use the unit or variable instead).
 

@@ -707,28 +707,22 @@ Options include:
   If `false` (the default), the shapes are placed as-is.
   If `true`, the corresponding binding rectangles are added to each relevant side of each shape and the results union'ed.
 
-- **`asym`**: this companion to `where` decides how filtering treats mirrored points, using the same `source`, `clone`, and `both` values (and aliases) from [Mirroring](./points.md#mirroring).
-  Unlike key-level `asym` (which decides which points get created when mirroring, defaulting to `both`), this `asym` only selects from the points that already exist and defaults to `source`.
-  A condition filter (`true`, a name, tag, regex, full filter, or an array of those) tests every point, original and mirrored alike.
-  Ergogen then applies `asym` to each match on its own, looking up its mirror counterpart in either direction (`matrix_pinky_home` pairs with `mirror_matrix_pinky_home`, and vice versa).
+- **`asym`**: this companion to `where` decides how filtering treats mirrored points, using the `source`, `clone`, and `both` values (and aliases) from [Mirroring](./points.md#mirroring).
+  Unlike key-level `asym`, it only selects from existing points and defaults to `source`.
+  Condition filters test every point (original and mirrored alike), and Ergogen applies `asym` to each match, pairing `matrix_pinky_home` with `mirror_matrix_pinky_home` in either direction.
 
-  - **`source`** (the default) keeps whatever points `where` matched, as they are, mirrored points included (so `where: mirror_matrix_pinky_home` keeps `mirror_matrix_pinky_home`).
-    Because `where` sees mirrored points too, `where: true` selects every point, and `where: meta.mirrored ~ true` selects only mirrored points (or `where: [[/pinky/, meta.mirrored ~ true]]` for a subset).
-    To select all non-mirrored points, use `where: meta.mirrored ~ -true`; unmirrored zones leave `meta.mirrored` unset, so `meta.mirrored ~ false` leaves them out.
+  - **`source`** (the default) keeps whatever `where` matched as is.
+    To select only mirrored points, use `where: meta.mirrored ~ true` (or `where: meta.mirrored ~ -true` for all non-mirrored points, including unmirrored zones).
 
-  - **`clone`** replaces each matched point with its mirror counterpart when one exists, and drops any unpaired point (one with no counterpart on the other side).
-    With `where: matrix_pinky_home`, `clone` switches to `mirror_matrix_pinky_home`, and with `where: mirror_matrix_pinky_home` it switches back to `matrix_pinky_home`.
-    If `where` matches both partners of a complete pair (such as `/pinky/` or `where: true`), each partner maps to the other, so `clone` returns both partners of every complete pair and drops any unpaired points.
+  - **`clone`** replaces each matched point with its mirror counterpart and drops any match that has none.
+    So `where: matrix_pinky_home` swaps to the other side, while `where: /pinky/` or `where: true` swaps each partner to the other and keeps every complete pair.
 
-  - **`both`** keeps every matched point and adds its mirror counterpart whenever one exists.
-    With `where: matrix_pinky_home` or `where: mirror_matrix_pinky_home`, `both` gives the pair once; on mixed matches, it keeps unpaired matches alongside the complete pairs.
-
-  When every matched point already has its partner in the match (like `/pinky/` on a mirrored matrix), `source`, `clone`, and `both` all produce the same set of points, without duplicates.
-  An explicit anchor that mirrors onto the same point (such as one with just a `shift`) produces a single point too.
+  - **`both`** keeps every matched point and adds its mirror counterpart if one exists, without duplicates.
+    With `where: matrix_pinky_home` you get both halves of the pair once, while unpaired matches stay as they are.
 
   :::caution
-  A bare name like `matrix_pinky_home` is a condition filter (matching names and tags permissively), so missing counterparts are simply skipped.
-  When `where` is an explicit [anchor](./points.md#anchors) (an object like `{ref: matrix_pinky_home}`, or an array containing an object), `clone` and `both` are ***strict***: Ergogen stops with an error if any referenced point has no mirror counterpart in either direction (the default `source` does not look up counterparts).
+  A bare name like `matrix_pinky_home` is a condition filter, so missing counterparts are skipped.
+  When `where` is an explicit [anchor](./points.md#anchors) (an object like `{ref: matrix_pinky_home}` or a list containing one), `clone` and `both` are ***strict***: Ergogen stops with an error if a referenced point has no mirror counterpart.
   :::
 
 - **`adjust`**: a relative anchor by which to adjust the position of each shape &ndash; similarly to the key-level `adjust` attribute.

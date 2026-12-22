@@ -41,7 +41,7 @@ units:
 Here `kx` resolves to `18`, and flipping `choc` to `false` switches `kx` to `19` (quote the ternary so YAML doesn't treat the colon as a key).
 A flag isn't a number on its own, so a field that expects a number won't take a bare flag directly, though math on it (like `choc * 2` or the ternary above) works fine.
 
-You also can't name a unit or variable after a built-in numeric or complex [mathjs constant](https://mathjs.org/docs/reference/constants.html) (such as `e`, `pi`, `tau`, `phi`, or `i`) or the reserved names `true`, `false`, `null`, `undefined`, and `end`.
+You also can't name a unit or variable after one of [mathjs's constants](https://mathjs.org/docs/reference/constants.html) (such as `e`, `pi`, `tau`, `phi`, or `i`) or the reserved names `true`, `false`, `null`, `undefined`, and `end`.
 Ergogen works through the units from top to bottom: the predefined ones first, then yours in the order you wrote them.
 So a formula can only use names that come before it.
 Overriding a predefined unit keeps it in its original place, so everything computed from it picks up the new value.

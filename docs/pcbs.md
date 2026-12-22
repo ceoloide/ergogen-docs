@@ -54,8 +54,8 @@ Additionally, the section can also be used to send arbitrary marks to other silk
 
 Then comes the meat of the PCB declaration: placing footprints.
 The `where`/`asym`/`adjust` keys do the exact same thing they did for [Outlines](./outlines.md#common-attributes), only now each point they produce places the footprint selected by the `what` key.
-Since `where: true` matches mirrored points too, a single declaration with the default `asym: source` fills both halves of a split board.
-To place a footprint only on the mirrored half, use `where: meta.mirrored ~ true` with the default `asym: source` (or `where: meta.mirrored ~ -true` for non-mirrored points); for `asym: clone`, `asym: both`, and explicit anchors, see [Outlines](./outlines.md#common-attributes).
+Since `where: true` matches mirrored points too, a single declaration fills both halves of a split board.
+To target only one half, see `asym` in [Outlines](./outlines.md#common-attributes).
 
 For a list of built-in footprints available, please check the contents of [this folder](https://github.com/{{engine.repository}}/tree/{{engine.ref}}/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
 As for what parameters the chosen footprint can take, please refer to the footprint file's top comment (or the `params` section within the module exports).
@@ -94,13 +94,13 @@ Ergogen runs templating and conversion on any text value, using the parameter's 
   A template with an unknown name fills in as empty text.
   For a net, that means "no net", so a typo like `{{form_net}}` leaves the pad unconnected without an error.
 - For a ***number***, Ergogen evaluates the text like any other number in the config, so [units](./units.md), unitless math, and quoted numbers all work, such as `2u`, `2 * 3`, `"6"`, or `"{{width}} / 2"`.
-  The result has to be a finite number.
 - For a ***boolean***, Ergogen evaluates the text as a math expression and uses `true` when it evaluates to `true` or `1` (such as a boolean flag like `choc`, a comparison like `w == 3`, `"true"`, or `"1"`).
   Other text that Ergogen can evaluate becomes `false`, including `"false"`, `"0"`, `"2"`, and empty text.
 - For an ***array***, ***object***, or ***anchor***, Ergogen reads the text as YAML, so `"[{{row}}, 2]"` becomes a list (for an ***anchor***, numeric text like `"1"` stays a point name).
 
-For a non-text value you write directly (like `10`, `true`, `[1, 2]`, or `{a: 1}`), Ergogen skips templating and conversion and checks that it matches the parameter's type, rejecting mismatches, `null`, and non-finite numbers.
+For a non-text value you write directly (like `10`, `true`, `[1, 2]`, or `{a: 1}`), Ergogen skips templating and conversion and checks that it matches the parameter's type, rejecting mismatches and `null`.
 Two exceptions pass through as written: a ***string*** parameter also accepts a direct number or boolean, and a ***boolean*** parameter also accepts a direct number.
+A ***number*** parameter always has to be finite, whether written directly or as a formula.
 
 A footprint's `params` can also hold a `mirror` object.
 Its values override the normal ones whenever the footprint lands on a [mirrored point](./points.md#mirroring), just like the key-level `mirror` attribute does for points.
