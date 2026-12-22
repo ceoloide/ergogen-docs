@@ -41,7 +41,7 @@ cases:
 
 When the `what` is `outline`, `name` specifies which outline to import onto the xy plane, while `extrude` specifies how much it should be extruded along the z axis.
 An `extrude` of `0` isn't a valid height.
-To leave one part out of a multi-part case, mark it [`$skip: true`](./preprocessing.md#parameterization) instead (leave at least one part active, or remove the case if you don't want it at all).
+To leave a part out, mark it [`$skip: true`](./preprocessing.md#parameterization) instead.
 
 When the `what` is `case`, `name` specifies which case to reuse.
 Ergogen builds cases from top to bottom, so that case has to appear earlier in the config.
@@ -53,6 +53,11 @@ So `rotate: [0, 0, 90]` spins a part in place instead of swinging it around the 
 Both `rotate` and `shift` accept [units and formulas](./units.md), so `shift: [1u, 0, 2]` slides a wall one `u` (19 mm by default) along x and lifts it 2 mm.
 Ergogen ignores the first part's `operation`, since there's nothing to combine it with yet.
 That part simply becomes the starting solid.
+
+If a case has no parts left (for example, when every part is marked `$skip: true`) or ends up with no solid, Ergogen writes no `.jscad` file for it, though later cases can still refer to it.
+An outline with no shapes counts as empty in `cases` too, while one made only of open paths can't be extruded.
+Adding or subtracting an empty case or outline changes nothing.
+Intersecting with one clears what came before, and subtracting or intersecting when nothing is left stays empty until a later `add` part starts a new solid.
 
 If we only want to use an object as a building block for further objects, we can employ the same "start with an underscore" trick we learned at the outlines section to make it "private".
 Ergogen then leaves it out of the output folder unless you run in [debug mode](./formats.md#output), so you can still check a building block on its own.
