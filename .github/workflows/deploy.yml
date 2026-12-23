@@ -73,6 +73,27 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.site-url }}
           BASE_URL: ${{ steps.pages.outputs.base-url }}
 
+      - name: Check release tags
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          folders=(docs)
+          if [ -e versions.json ]; then
+            while IFS= read -r name; do
+              folders+=("versioned_docs/version-$name")
+            done < <(jq -r '.[]' versions.json)
+          fi
+          for folder in "${folders[@]}"; do
+            tag=$(jq -r .release "$folder/_engine.json")
+            if [[ ! $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::A release in _engine.json is not like v4.3.0."
+              exit 1
+            fi
+            git ls-remote --exit-code --tags https://github.com/ergogen/ergogen "refs/tags/$tag" > /dev/null || {
+              [ $? -eq 2 ] && echo "::error::$tag is not a tag of ergogen/ergogen."
+              exit 1
+            }
+          done
+
       # static/CNAME names the upstream custom domain. Publishing it from a
       # repository with another domain, or none, would claim that domain.
       - name: Match CNAME to the Pages site
