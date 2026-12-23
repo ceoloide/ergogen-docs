@@ -83,6 +83,9 @@ jobs:
             done < <(jq -r '.[]' versions.json)
           fi
           for folder in "${folders[@]}"; do
+            if [ -n "$(jq -r '.branch // empty' "$folder/_engine.json")" ]; then
+              continue
+            fi
             tag=$(jq -r .release "$folder/_engine.json")
             if [[ ! $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
               echo "::error::A release in _engine.json is not like v4.3.0."
