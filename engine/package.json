@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "dependencies": {
+    "ergogen": "4.3.0"
+  }
+}

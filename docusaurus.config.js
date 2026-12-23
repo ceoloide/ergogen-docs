@@ -1,6 +1,7 @@
 const {existsSync} = require('node:fs');
 const path = require('node:path');
 const {themes} = require('prism-react-renderer');
+const {ergogen} = require('./engine/package.json').dependencies;
 
 // With JSDoc @type annotations, IDEs can provide config autocompletion
 /** @type {import('@docusaurus/types').Config} */
@@ -13,6 +14,14 @@ const {themes} = require('prism-react-renderer');
   markdown: {
     hooks: {
       onBrokenMarkdownLinks: 'warn',
+    },
+    // Point links into the engine repository at the release each page describes.
+    preprocessor({filePath, fileContent}) {
+      const [, version = ergogen] = filePath.match(/versioned_docs[\\/]version-([^\\/]+)/) ?? [];
+      return fileContent.replace(
+        /(github\.com\/ergogen\/ergogen\/(?:blob|tree)\/)[^/\s)]+/g,
+        `$1v${version}`,
+      );
     },
   },
   favicon: 'img/ergogen.png',
@@ -29,6 +38,8 @@ const {themes} = require('prism-react-renderer');
           sidebarPath: require.resolve('./sidebars.js'),
           routeBasePath: '/',
           breadcrumbs: false,
+          lastVersion: 'current',
+          versions: {current: {label: ergogen}},
           // Please change this to your repo.
           editUrl: 'https://github.com/ergogen/ergogen-docs/edit/main/',
         },
@@ -53,6 +64,7 @@ const {themes} = require('prism-react-renderer');
           src: 'img/ergogen.png',
         },
         items: [
+          {type: 'docsVersionDropdown', position: 'right'},
         ],
       },
       footer: {
