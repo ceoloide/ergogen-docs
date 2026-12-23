@@ -16,6 +16,8 @@ Each docs folder describes one released Ergogen version. Its `_engine.json` name
 - **Minor or major release.** On a branch from `main`, first run `yarn docusaurus docs:version <old line>`, for example `4.3`, to copy `docs/` to `versioned_docs/version-<old line>/`. Then update `docs/` and `docs/_engine.json` for the new release, all in one pull request.
 - **Unreleased changes.** Keep their docs on a branch or in a draft pull request until Ergogen tags the release.
 
+Pull request builds check that the `release` of every active `_engine.json` is a tag of `ergogen/ergogen`, so a pull request fails until its release is tagged.
+
 Markdown pages can use these tokens, which Docusaurus replaces with values from their folder's `_engine.json`:
 
 | Token | Example |
