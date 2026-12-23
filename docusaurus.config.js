@@ -2,24 +2,26 @@ const {existsSync, readFileSync} = require('node:fs');
 const path = require('node:path');
 const {themes} = require('prism-react-renderer');
 
-const RELEASE = /^v((\d+)\.(\d+)\.\d+)$/;
+const RELEASE = /^v((\d+)\.(\d+)\.(\d+))$/;
 
 // Each docs folder names the Ergogen release it describes in its `_engine.json`.
 function readEngine(folder) {
   const {release} = JSON.parse(
     readFileSync(path.join(__dirname, folder, '_engine.json'), 'utf8'),
   );
-  const match = RELEASE.exec(release);
+  const match = typeof release === 'string' && RELEASE.exec(release);
   if (!match) {
     throw new Error(`${folder}/_engine.json needs "release" like "v4.3.0".`);
   }
-  const [, version, major, minor] = match;
+  const [, version, major, minor, patch] = match;
   return {
     release,
     version,
     major,
     minor: `${major}.${minor}`,
     nextMajor: `${Number(major) + 1}.0.0`,
+    nextMinor: `${major}.${Number(minor) + 1}.0`,
+    nextPatch: `${major}.${minor}.${Number(patch) + 1}`,
   };
 }
 

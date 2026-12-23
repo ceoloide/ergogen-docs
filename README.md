@@ -25,6 +25,8 @@ Markdown pages can use these tokens, which Docusaurus replaces with values from 
 | `{{engine.major}}` | `4` |
 | `{{engine.minor}}` | `4.3` |
 | `{{engine.nextMajor}}` | `5.0.0` |
+| `{{engine.nextMinor}}` | `4.4.0` |
+| `{{engine.nextPatch}}` | `4.3.1` |
 
 ### Deployment
 
