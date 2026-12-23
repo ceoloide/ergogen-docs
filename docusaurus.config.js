@@ -2,93 +2,54 @@ const {existsSync, readFileSync} = require('node:fs');
 const path = require('node:path');
 const {themes} = require('prism-react-renderer');
 
-function readEngineVersion(folder) {
-  const {repository, release, commit, branch} = JSON.parse(
+const RELEASE = /^v((\d+)\.(\d+)\.\d+)$/;
+
+// Each docs folder names the Ergogen release it describes in its `_engine.json`.
+function readEngine(folder) {
+  const {release} = JSON.parse(
     readFileSync(path.join(__dirname, folder, '_engine.json'), 'utf8'),
   );
-  if (typeof repository !== 'string' || !/^[^/\s]+\/[^/\s]+$/.test(repository)) {
-    throw new Error(`${folder}/_engine.json needs "repository" like "ergogen/ergogen".`);
-  }
-  const match = typeof release === 'string' && /^v((\d+)\.(\d+)\.(\d+))$/.exec(release);
+  const match = RELEASE.exec(release);
   if (!match) {
     throw new Error(`${folder}/_engine.json needs "release" like "v4.3.0".`);
   }
-  if (typeof commit !== 'string' || !/^[0-9a-f]{7,40}$/i.test(commit)) {
-    throw new Error(`${folder}/_engine.json needs a git "commit" hash.`);
-  }
-  if (branch !== undefined && (typeof branch !== 'string' || branch.trim() === '')) {
-    throw new Error(`${folder}/_engine.json "branch" must be a non-empty string when set.`);
-  }
-  const version = match[1];
-  const major = Number(match[2]);
-  const minorNum = Number(match[3]);
-  const patchNum = Number(match[4]);
-  const line = `${major}.${minorNum}`;
-  const unreleased = Boolean(branch);
-  const tokens = {
-    repository,
+  const [, version, major, minor] = match;
+  return {
     release,
     version,
-    major: String(major),
-    minor: line,
-    nextMajor: `${major + 1}.0.0`,
-    nextMinor: `${major}.${minorNum + 1}.0`,
-    nextPatch: `${major}.${minorNum}.${patchNum + 1}`,
-    commit,
-    ref: unreleased ? commit : release,
-    ...(unreleased && {branch}),
+    major,
+    minor: `${major}.${minor}`,
+    nextMajor: `${Number(major) + 1}.0.0`,
   };
-  return {label: version, line, unreleased, tokens};
 }
 
-const current = readEngineVersion('docs');
 const versionsFile = path.join(__dirname, 'versions.json');
 const snapshots = existsSync(versionsFile)
   ? JSON.parse(readFileSync(versionsFile, 'utf8'))
   : [];
 
-if (snapshots.includes(current.line)) {
-  throw new Error(
-    `docs/_engine.json still names v${current.label}, which is already snapshotted.`,
-  );
+const current = readEngine('docs');
+if (snapshots.includes(current.minor)) {
+  throw new Error(`docs/_engine.json names ${current.release}, but ${current.minor} is already snapshotted.`);
 }
-if (current.unreleased && snapshots.length === 0) {
-  throw new Error(
-    'docs/_engine.json sets "branch" without a released snapshot in versions.json.',
-  );
-}
-
-const versions = {
-  current: {label: current.label, ...(current.unreleased && {noIndex: true})},
-};
-const engineTokensByFolder = new Map([['docs', current.tokens]]);
+const engines = new Map([['docs', current]]);
+const versions = {current: {label: current.version}};
 for (const name of snapshots) {
   const folder = `versioned_docs/version-${name}`;
-  const snapshot = readEngineVersion(folder);
-  if (snapshot.unreleased) {
-    throw new Error(`${folder}/_engine.json cannot set "branch" on a released snapshot.`);
+  const engine = readEngine(folder);
+  if (engine.minor !== name) {
+    throw new Error(`${folder}/_engine.json names ${engine.release}, outside line ${name}.`);
   }
-  if (snapshot.line !== name) {
-    throw new Error(
-      `${folder}/_engine.json names v${snapshot.label}, outside line ${name}.`,
-    );
-  }
-  versions[name] = {label: snapshot.label};
-  engineTokensByFolder.set(folder, snapshot.tokens);
+  engines.set(folder, engine);
+  versions[name] = {label: engine.version};
 }
 
-function engineTokensForFile(filePath) {
-  const rel = path.relative(__dirname, path.resolve(__dirname, filePath)).split(path.sep);
-  if (rel[0] === 'docs') {
-    return engineTokensByFolder.get('docs');
-  }
-  if (rel[0] === 'versioned_docs' && rel[1]) {
-    return engineTokensByFolder.get(`versioned_docs/${rel[1]}`);
-  }
-  return undefined;
+function engineForFile(filePath) {
+  const [root, version] = path
+    .relative(__dirname, path.resolve(__dirname, filePath))
+    .split(path.sep);
+  return engines.get(root === 'versioned_docs' ? `${root}/${version}` : root);
 }
-
-const lastVersion = current.unreleased ? snapshots[0] : 'current';
 
 // With JSDoc @type annotations, IDEs can provide config autocompletion
 /** @type {import('@docusaurus/types').Config} */
@@ -103,15 +64,15 @@ const lastVersion = current.unreleased ? snapshots[0] : 'current';
       onBrokenMarkdownLinks: 'warn',
     },
     preprocessor({filePath, fileContent}) {
-      const tokens = engineTokensForFile(filePath);
-      if (!tokens) {
+      const engine = engineForFile(filePath);
+      if (!engine) {
         return fileContent;
       }
       return fileContent.replace(/\{\{engine\.([^}]*)\}\}/g, (match, key) => {
-        if (!Object.prototype.hasOwnProperty.call(tokens, key)) {
+        if (!Object.prototype.hasOwnProperty.call(engine, key)) {
           throw new Error(`Unknown engine token "${match}" in ${filePath}.`);
         }
-        return tokens[key];
+        return engine[key];
       });
     },
   },
@@ -129,7 +90,7 @@ const lastVersion = current.unreleased ? snapshots[0] : 'current';
           sidebarPath: require.resolve('./sidebars.js'),
           routeBasePath: '/',
           breadcrumbs: false,
-          lastVersion,
+          lastVersion: 'current',
           versions,
           // Please change this to your repo.
           editUrl: 'https://github.com/ergogen/ergogen-docs/edit/main/',
@@ -159,12 +120,6 @@ const lastVersion = current.unreleased ? snapshots[0] : 'current';
             type: 'docsVersionDropdown',
             position: 'right',
             dropdownActiveClassDisabled: true,
-            ...(current.unreleased && {
-              versions: {
-                current: {label: `${current.label} (unreleased)`},
-                ...Object.fromEntries(snapshots.map(name => [name, {}])),
-              },
-            }),
           },
         ],
       },
