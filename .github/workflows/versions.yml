@@ -1,0 +1,44 @@
+name: Docs versions
+
+on:
+  pull_request:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check Ergogen releases
+        run: |
+          node <<'JS'
+          const {execSync} = require('node:child_process');
+          const {existsSync} = require('node:fs');
+          const {ergogenVersion: current} = require('./package.json');
+          const snapshots = existsSync('versions.json') ? require('./versions.json') : [];
+
+          const tags = execSync('git ls-remote --tags --refs --sort=-version:refname https://github.com/ergogen/ergogen.git');
+          const releases = [...tags.toString().matchAll(/refs\/tags\/v(\d+\.\d+\.\d+)$/gm)].map(match => match[1]);
+          for (const version of [current, ...snapshots]) {
+            if (!releases.includes(version)) throw new Error(`No stable Ergogen tag for ${version}`);
+          }
+          if (snapshots.includes(current)) throw new Error(`The current version ${current} is also archived`);
+
+          if (process.env.GITHUB_EVENT_NAME === 'pull_request') {
+            const previous = JSON.parse(execSync('git show HEAD^:package.json')).ergogenVersion;
+            if (previous && previous !== current && !snapshots.includes(previous)) {
+              throw new Error(`Run yarn docusaurus docs:version ${previous} before updating docs/`);
+            }
+          } else if (current !== releases[0]) {
+            throw new Error(`The docs cover ${current}. Update them for Ergogen ${releases[0]}.`);
+          }
+          JS

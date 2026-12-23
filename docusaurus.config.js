@@ -28,6 +28,8 @@ const {themes} = require('prism-react-renderer');
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
           routeBasePath: '/',
+          lastVersion: 'current',
+          versions: {current: {label: require('./package.json').ergogenVersion}},
           breadcrumbs: false,
           // Please change this to your repo.
           editUrl: 'https://github.com/ergogen/ergogen-docs/edit/main/',
@@ -53,6 +55,7 @@ const {themes} = require('prism-react-renderer');
           src: 'img/ergogen.png',
         },
         items: [
+          {type: 'docsVersionDropdown', position: 'right'},
         ],
       },
       footer: {
