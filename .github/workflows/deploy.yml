@@ -27,6 +27,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
+
+      - name: Require a snapshot of the replaced release line
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          old=$(git show HEAD^1:engine/package.json | jq -r .dependencies.ergogen)
+          new=$(jq -r .dependencies.ergogen engine/package.json)
+          if [ -n "$old" ] && [ "${old%.*}" != "${new%.*}" ] &&
+             ! jq -e --arg old "$old" 'index($old)' versions.json &> /dev/null; then
+            echo "::error::Run 'yarn docusaurus docs:version $old' to keep the $old docs, then update docs/ for $new."
+            exit 1
+          fi
 
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
