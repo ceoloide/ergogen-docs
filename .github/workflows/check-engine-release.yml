@@ -1,0 +1,73 @@
+name: Check Ergogen release
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check latest Ergogen tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          current_version=$(jq -r .version package.json)
+          if [[ ! $current_version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::package.json version ($current_version) is not a semver release like 4.3.0."
+            exit 1
+          fi
+          current="v$current_version"
+
+          raw_tags=$(git ls-remote --tags --refs https://github.com/ergogen/ergogen 'refs/tags/v*')
+          latest=$(awk '{sub("^refs/tags/", "", $2); print $2}' <<< "$raw_tags" \
+            | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' \
+            | sort -V \
+            | tail -n 1)
+          if [ -z "$latest" ]; then
+            echo "::error::Could not find any semver tags on ergogen/ergogen."
+            exit 1
+          fi
+
+          if [ "$latest" = "$current" ] || [ "$(printf '%s\n%s\n' "$current" "$latest" | sort -V | tail -n 1)" != "$latest" ]; then
+            echo "Docs ($current) are up to date with Ergogen ($latest)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          title="Update documentation for Ergogen $latest"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 100 --search "\"$title\" in:title" --json number,title \
+            | jq -r --arg t "$title" '.[] | select(.title == $t) | .number' \
+            | head -n 1)
+          if [ -n "$existing" ]; then
+            echo "Issue #$existing already tracks Ergogen $latest." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          current_minor="${current_version%.*}"
+          latest_version="${latest#v}"
+          latest_minor="${latest_version%.*}"
+          if [ "$current_minor" = "$latest_minor" ]; then
+            steps="- Review the changes and update \`docs/\` in place.\n- Set \`\"version\": \"$latest_version\"\` in \`package.json\`."
+          else
+            steps="- Snapshot the previous release with \`yarn docusaurus docs:version $current_version\` (or \`$current_minor\` with a label entry in \`docusaurus.config.js\`).\n- Update \`docs/\` for $latest and set \`\"version\": \"$latest_version\"\` in \`package.json\`."
+          fi
+
+          body=$(printf 'Ergogen [%s](https://github.com/ergogen/ergogen/tree/%s) has been tagged, while the docs currently target `%s`.\n\nChanges since `%s`: https://github.com/ergogen/ergogen/compare/%s...%s\n\n### Next steps\n\n%b\n' \
+            "$latest" "$latest" "$current" "$current" "$current" "$latest" "$steps")
+
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body")
+          echo "Opened $url for Ergogen $latest (docs currently at $current)." >> "$GITHUB_STEP_SUMMARY"

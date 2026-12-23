@@ -73,6 +73,48 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.site-url }}
           BASE_URL: ${{ steps.pages.outputs.base-url }}
 
+      - name: Check release tags
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          tags=$(node <<'EOF'
+          const fs = require('node:fs');
+          const config = require('./docusaurus.config.js');
+          const versions = config.presets[0][1].docs.versions ?? {};
+          const snapshots = fs.existsSync('versions.json')
+            ? JSON.parse(fs.readFileSync('versions.json', 'utf8'))
+            : [];
+          const seen = new Set();
+          for (const name of ['current', ...snapshots]) {
+            const label = versions[name]?.label ?? name;
+            const match = /^v?(\d+\.\d+\.\d+)$/.exec(label);
+            if (!match) {
+              console.error(`::error::Docs version "${name}" needs a semver label like "4.3.0" (got "${label}").`);
+              process.exit(1);
+            }
+            const tag = `v${match[1]}`;
+            if (seen.has(tag)) {
+              console.error(`::error::Duplicate Ergogen release tag ${tag} across docs versions.`);
+              process.exit(1);
+            }
+            seen.add(tag);
+            console.log(tag);
+          }
+          EOF
+          )
+          raw_tags=$(git ls-remote --tags --refs https://github.com/ergogen/ergogen 'refs/tags/v*')
+          remote_tags=$(awk '{sub("^refs/tags/", "", $2); print $2}' <<< "$raw_tags" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$')
+          while IFS= read -r tag; do
+            if ! grep -Fxq "$tag" <<< "$remote_tags"; then
+              echo "::error::$tag is not a tag of ergogen/ergogen."
+              exit 1
+            fi
+          done <<< "$tags"
+          current=$(head -n 1 <<< "$tags")
+          latest=$(sort -V <<< "$remote_tags" | tail -n 1)
+          if [ -n "$latest" ] && [ "$latest" != "$current" ] && [ "$(printf '%s\n%s\n' "$current" "$latest" | sort -V | tail -n 1)" = "$latest" ]; then
+            echo "::notice::Ergogen $latest is available, while docs currently target $current."
+          fi
+
       # static/CNAME names the upstream custom domain. Publishing it from a
       # repository with another domain, or none, would claim that domain.
       - name: Match CNAME to the Pages site
