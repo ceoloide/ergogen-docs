@@ -90,7 +90,7 @@ npm test
 For a coverage report as well, use `npm run coverage` instead.
 It prints a summary table and writes a browsable HTML report to the `coverage` folder.
 
-If you'd like to contribute a change, the [contributions](https://github.com/ergogen/ergogen#contributions) section of the README asks for three things, so the Git history stays linear and the test suite comprehensive:
+If you'd like to contribute a change, the [contributions](https://github.com/ergogen/ergogen/blob/develop/README.md#contributions) section of the README asks for three things, so the Git history stays linear and the test suite comprehensive:
 
 - Keep the commits a straight chain.
 - Rebase them on the current `develop`.
